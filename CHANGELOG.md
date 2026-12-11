@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Reel for Chrome is on the [Chrome Web Store](https://chromewebstore.google.com/detail/reel-screen-recorder/lmdomjmfmkecgolgeiolpohelcffkaam), and the website's Reel for Chrome card now adds it to Chrome from there instead of downloading the zip.
+
 ## 0.2.1
 
 - The desktop app is unchanged in this release; it fixes Reel for Chrome. Until it is on the Chrome Web Store, download `reel-chrome-0.2.1.zip` from this release, unzip it and load the folder at `chrome://extensions` with Developer mode on, or replace the 0.2.0 folder and press Reload there.
