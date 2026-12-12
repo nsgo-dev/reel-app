@@ -27,7 +27,8 @@ jobs:
           - macos-latest
           - windows-latest
           - ubuntu-latest
-    runs-on: ${{ matrix.os }}
+    # The repository variable WINDOWS_RUNNER=cirun-windows moves the Windows leg to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners, whose image runs the runner in a logged-on desktop session; fork pull requests get no repository variables and keep matrix.os.
+    runs-on: ${{ matrix.os == 'windows-latest' && vars.WINDOWS_RUNNER && format('{0}--{1}', vars.WINDOWS_RUNNER, github.run_id) || matrix.os }}
     defaults:
       run:
         working-directory: apps/reel
@@ -47,7 +48,7 @@ jobs:
         run: |
           go test ./output -run '^TestNamingGolden$' -update
           git diff --exit-code -- output/testdata
-      # The hosted Windows runner has an interactive desktop, so the real Windows Graphics Capture and mouse hook run here; the capture tests run three times as their failures can be intermittent, and the binary runs directly so its exit code is reported even when it ends without output.
+      # The Windows runner, hosted or Cirun's, has an interactive desktop, so the real Windows Graphics Capture and mouse hook run here; the capture tests run three times as their failures can be intermittent, and the binary runs directly so its exit code is reported even when it ends without output.
       - name: Capture integration
         if: runner.os == 'Windows'
         run: |
