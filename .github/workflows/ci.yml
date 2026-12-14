@@ -27,8 +27,8 @@ jobs:
           - macos-latest
           - windows-latest
           - ubuntu-latest
-    # The repository variable WINDOWS_RUNNER=cirun-windows moves the Windows leg to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners, whose image runs the runner in a logged-on desktop session; fork pull requests get no repository variables and keep matrix.os.
-    runs-on: ${{ matrix.os == 'windows-latest' && vars.WINDOWS_RUNNER && format('{0}--{1}', vars.WINDOWS_RUNNER, github.run_id) || matrix.os }}
+    # The repository variables LINUX_RUNNER=cirun-linux-qq and WINDOWS_RUNNER=cirun-windows move the Linux and Windows legs to GCP Spot VMs defined in nsgo-dev/.cirun, outside the organization's shared hosted runners (the Windows image runs the runner in a logged-on desktop session); fork pull requests get no repository variables and keep matrix.os.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || matrix.os == 'windows-latest' && vars.WINDOWS_RUNNER && format('{0}--{1}', vars.WINDOWS_RUNNER, github.run_id) || matrix.os }}
     defaults:
       run:
         working-directory: apps/reel
@@ -78,7 +78,8 @@ jobs:
 
   # Captures a real X server (Xvfb) and a real PipeWire stream on Linux: the MIT-SHM, RandR, XFixes and XInput 2 bindings, and the SPA pods and stream callbacks the portal recorder uses, fed by a GStreamer test source. It also records a second of Xvfb through the FFmpeg encoder the app links in and probes the file. The ScreenCast portal itself needs a desktop session and is checked by hand.
   integration-linux:
-    runs-on: ubuntu-latest
+    # LINUX_RUNNER=cirun-linux-qq moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep ubuntu-latest.
+    runs-on: ${{ vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: apps/reel
@@ -122,7 +123,8 @@ jobs:
             target: windows_x64
           - os: ubuntu-latest
             target: linux_x64
-    runs-on: ${{ matrix.os }}
+    # LINUX_RUNNER=cirun-linux-qq moves the Linux leg to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep matrix.os.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || matrix.os }}
     defaults:
       run:
         shell: bash

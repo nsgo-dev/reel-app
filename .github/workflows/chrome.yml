@@ -49,7 +49,8 @@ concurrency:
 jobs:
   extension:
     name: Extension
-    runs-on: ubuntu-latest
+    # LINUX_RUNNER=cirun-linux-qq moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep ubuntu-latest.
+    runs-on: ${{ vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || 'ubuntu-latest' }}
     timeout-minutes: 25
     outputs:
       version: ${{ steps.zip.outputs.version }}
