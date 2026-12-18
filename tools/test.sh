@@ -1,5 +1,5 @@
 #!/bin/bash
-# Tests the release tooling: tools/ffmpeg.sh against a natives file of its own, tools/publish-release.sh against a stand-in gh that keeps a release's state in files, with Reel for Chrome's zip among the installers, tools/assert-latest.sh against one that keeps several releases and which is latest, and the workflows' wiring that keeps a tag whose checks or extension tests fail from publishing and puts the tested extension on the release (yq). CI runs it in its tools job, and so does every release through the checks job.
+# Tests the release tooling: tools/release-notes.sh against a changelog of its own, tools/ffmpeg.sh against a natives file of its own, tools/publish-release.sh against a stand-in gh that keeps a release's state in files, with Reel for Chrome's zip among the installers, tools/assert-latest.sh against one that keeps several releases and which is latest, and the workflows' wiring that keeps a tag whose checks or extension tests fail from publishing and puts the tested extension on the release (yq). CI runs it in its tools job, and so does every release through the checks job.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -304,6 +304,35 @@ if assert_latest; then
 	fail "assert-latest.sh passes when there is no desktop release"
 fi
 unset GH_STATE
+
+# ---- tools/release-notes.sh ----
+
+# A section is found under "## [<version>]" or "## <version>", with or without a date, and never under a longer version that starts the same.
+cat >"$work/CHANGELOG.md" <<'EOF2'
+# Changelog
+
+## [0.3.0] - 2026-12-18
+
+- Bracketed.
+
+## 0.2.10
+
+- Not this one.
+
+## 0.2.1
+
+- Plain.
+EOF2
+notes() { CHANGELOG="$work/CHANGELOG.md" "$root/tools/release-notes.sh" "$1" 2>/dev/null; }
+if [ "$(notes 0.3.0)" != "- Bracketed." ]; then
+	fail "release-notes.sh does not read a \"## [<version>] - <date>\" section"
+fi
+if [ "$(notes 0.2.1)" != "- Plain." ]; then
+	fail "release-notes.sh does not read a \"## <version>\" section"
+fi
+if notes 0.2 >/dev/null; then
+	fail "release-notes.sh passes for a version without a section"
+fi
 
 # ---- the workflows ----
 

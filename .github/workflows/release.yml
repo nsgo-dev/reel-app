@@ -1,8 +1,8 @@
 name: Release
 
-# Builds Reel's installers from apps/reel with nsgo build (go tool nsgo, the version apps/reel/go.mod pins) and publishes them on the GitHub release of the tag: the macOS disk image on a macOS runner, signed with the organization's Developer ID and notarized so Gatekeeper opens it without a warning; the Linux packages (.deb, .pkg.tar.gz and the AppImage) on Ubuntu with nsgo build's install scripts; and the Windows installer on Ubuntu too, with NSIS, as Reel's Windows build needs no cgo. The Windows and Linux builds carry NSGo Media's FFmpeg libraries, which nsgo build downloads and puts beside the executable, so every release also attaches the source files of the nsgo-media FFmpeg release they come from, as the LGPL asks (ARCHITECTURE.md, Releasing Windows and Linux builds). Reel for Chrome releases with it: the chrome job runs chrome.yml on the tagged commit, whose extension job typechecks, tests, builds, packs and runs the E2E tests on apps/chrome, and its tested zip, reel-chrome-<version>.zip, is published beside the installers.
+# Builds Reel's installers from apps/reel with nsgo build (go tool nsgo, the version apps/reel/go.mod pins) and publishes them on the GitHub release of the tag: the macOS disk image on a macOS runner, signed with the organization's Developer ID and notarized so Gatekeeper opens it without a warning; the Linux packages (.deb, .pkg.tar.gz and the AppImage) on Ubuntu with nsgo build's install scripts; and the Windows installer on Ubuntu too, with NSIS, as Reel's Windows build needs no cgo. The Windows and Linux builds carry NSGo Media's FFmpeg libraries, which nsgo build downloads and puts beside the executable, so every release also attaches the source files of the nsgo-media FFmpeg release they come from, as the LGPL asks (docs/architecture/desktop-platforms.md, Windows and Linux releases). Reel for Chrome releases with it: the chrome job runs chrome.yml on the tagged commit, whose extension job typechecks, tests, builds, packs and runs the E2E tests on apps/chrome, and its tested zip, reel-chrome-<version>.zip, is published beside the installers.
 #
-# Push a tag v<version>, matching version in apps/reel/nsgo.yaml and in apps/chrome/package.json, to release. The release's notes are CHANGELOG.md's section for the version (tools/release-notes.sh), which also goes into the appcasts; a tag without that section fails before anything builds. The checks job runs CI (ci.yml) and the chrome job the extension's checks (chrome.yml) on the tagged commit beside the builds, and nothing is published unless every one of their jobs passes, as installed copies update themselves to whatever is published. Publishing can be re-run (tools/publish-release.sh): it finishes a draft a failed run left, uploading every file again, and on a release already published uploads only the files it lacks. A pull request that changes this file, or a run by hand (Actions › Release › Run workflow), builds and signs the same packages without publishing them, keeping them as the run's artifacts.
+# Push a tag v<version>, matching version in apps/reel/nsgo.yaml and in apps/chrome/package.json, to release. The release's notes are CHANGELOG.md's section for the version (tools/release-notes.sh), which also goes into the appcasts; a tag without that section, or with changelog.d fragments not yet collected into it, fails before anything builds. The checks job runs CI (ci.yml) and the chrome job the extension's checks (chrome.yml) on the tagged commit beside the builds, and nothing is published unless every one of their jobs passes, as installed copies update themselves to whatever is published. Publishing can be re-run (tools/publish-release.sh): it finishes a draft a failed run left, uploading every file again, and on a release already published uploads only the files it lacks. A pull request that changes this file, or a run by hand (Actions › Release › Run workflow), builds and signs the same packages without publishing them, keeping them as the run's artifacts.
 #
 # macOS signing takes the organization's secrets: MACOS_CERTIFICATE, the Developer ID Application certificate and its key as a base64 PKCS#12, MACOS_CERTIFICATE_PASSWORD, and the App Store Connect API key that notarizes, APPSTORE_API_KEY_P8 (base64), APPSTORE_API_KEY_ID and APPSTORE_API_ISSUER_ID, which nsgo build reads as NSGO_NOTARY_KEY, NSGO_NOTARY_KEY_ID and NSGO_NOTARY_ISSUER. The identity is the organization's MACOS_SIGNING_IDENTITY variable.
 #
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # A tag that does not match the version in nsgo.yaml or apps/chrome/package.json would publish packages named for another version, one without notes a release that says nothing, and one without the updates key installers no copy updates to.
+      # A tag that does not match the version in nsgo.yaml or apps/chrome/package.json would publish packages named for another version, one without notes (or with fragments left out of them) a release that says less than it should, and one without the updates key installers no copy updates to.
       - name: Check the version
         if: env.TAGGED == 'true'
         env:
@@ -83,6 +83,11 @@ jobs:
           fi
           if ! ../../tools/release-notes.sh "$version" >/dev/null; then
             echo "::error::CHANGELOG.md has no section for $version."
+            exit 1
+          fi
+          left=$(find ../../changelog.d -maxdepth 1 -type f -name '*.md' ! -name README.md)
+          if [ -n "$left" ]; then
+            echo "::error::changelog.d has fragments CHANGELOG.md does not carry yet: $left"
             exit 1
           fi
           if [ "$HAS_UPDATES_KEY" != true ]; then
