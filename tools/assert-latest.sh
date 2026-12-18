@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks that the repository's latest release is a desktop release (v<version>), whose appcasts installed copies of the desktop app read to update themselves. When it is not, as after a Reel for Chrome release was marked latest by mistake, it marks the newest published desktop release latest again and fails, so the run that caused it shows red. GITHUB_REPOSITORY names the repository.
+# Checks that the repository's latest release is a desktop release (v<version>), whose update manifest and appcasts installed copies of the desktop app read to update themselves. When it is not, as after a Reel for Chrome release was marked latest by mistake, it marks the newest published desktop release latest again and fails, so the run that caused it shows red. GITHUB_REPOSITORY names the repository.
 set -euo pipefail
 
 repo=${GITHUB_REPOSITORY:?GITHUB_REPOSITORY names the repository}

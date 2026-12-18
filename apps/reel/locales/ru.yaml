@@ -303,6 +303,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Предметы"
   emojiCategorySymbols: "Символы"
   emojiCategoryFlags: "Флаги"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value} из {max} звёзд"
+  listResults: "{n, plural, =0 {Нет результатов} one {# результат} few {# результата} many {# результатов} other {# результата}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Примечание"
@@ -389,6 +393,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "нажато"
   stateBusy: "занято"
   spokenSeparator: ", "
+  ok: "ОК"
+  roleTreeGrid: "древовидная таблица"
+  roleRowHeader: "заголовок строки"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "Пробел"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Новое"

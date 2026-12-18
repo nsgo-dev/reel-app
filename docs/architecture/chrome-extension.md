@@ -61,7 +61,7 @@ A kept recording opens in the editor (`editor.html?id=<id>`), which previews a b
 Reel for Chrome releases with the desktop app from one `v<version>` tag, matching `apps/chrome/package.json` and `apps/reel/nsgo.yaml`.
 
 - `release.yml` runs `chrome.yml` on the tagged commit and attaches its tested `reel-chrome-<version>.zip` to the release beside the installers.
-- The release stays the latest desktop release, whose appcasts installed desktop copies read. `tools/assert-latest.sh` fails, and marks the newest desktop release latest again, should `releases/latest` not be a `v*` release.
+- The release stays the latest desktop release, whose update manifest and appcasts installed desktop copies read. `tools/assert-latest.sh` fails, and marks the newest desktop release latest again, should `releases/latest` not be a `v*` release.
 - The retired `chrome-v<version>` tags stay; `chrome-v0.1.0` was published with `--latest=false`.
 - The Chrome Web Store upload is manual, from the zip, `store/listing.md` and the `reel-chrome-store-<version>` images.
 - The website's Chrome card links to the listing, `CHROME_STORE_URL` in `apps/website/src/i18n/index.ts`.

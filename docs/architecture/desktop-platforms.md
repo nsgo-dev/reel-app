@@ -48,6 +48,14 @@ Under Wayland the portal's picker may cast another display than the one Reel ask
 
 A recording that ends by itself because something failed (an unplugged display, a closed window, a full disk, an encoder error) is finished and opened in the processing panel with a notice. It is deleted only when no frame reached it or the file does not play. An encoder error ends the recording at once rather than dropping every later frame while the timer runs on.
 
+## Updates
+
+Installed copies update through NSGo's built-in updater, which reads the signed `nsgo-update.yaml` of the latest release.
+
+- `release.yml` builds each platform on its own runner, so its `manifest` job merges the rows' manifests with `nsgo sign updates` and checks the release with `nsgo publish preflight updates`.
+- Releases keep writing the Sparkle appcasts (`updates.legacy_appcasts`) that copies of Reel 0.2.1 and earlier update through.
+- On macOS, `updates_darwin.go` hands the updater Go's HTTP client, as NSGo v0.7.0 installs no transport for reading the manifest in an app without images or audio ([nsgo#4971](https://github.com/nsgo-dev/nsgo/issues/4971)). Go's client follows the proxy environment variables, not the system's proxy settings.
+
 ## Windows and Linux releases
 
 Those builds ship FFmpeg's libraries from nsgo-media, which `nsgo build` puts beside the executable with their notices, shown in Settings › About › Acknowledgements.

@@ -64,7 +64,7 @@ Change both shortcuts in Settings.
 
 ## Development
 
-The desktop app needs Go 1.27.4 or later; run its commands from `apps/reel`.
+The desktop app needs Go 1.27.5 or later; run its commands from `apps/reel`.
 
 ```sh
 cd apps/reel

@@ -40,7 +40,7 @@ Reel is three apps in one repository: the desktop recorder in `apps/reel` (Go an
 
 **Threads.** The Controller and the views run on NSGo's graph goroutine. Blocking work runs on goroutines that hand results back with `core.Scope.Post`. Capture callbacks arrive on their own queues and only signal channels or `Post`; the few AppKit calls Reel makes itself go through `apple.OnMain`. See [Desktop platforms](docs/architecture/desktop-platforms.md#threads).
 
-**Release.** A `v<version>` tag must match `apps/reel/nsgo.yaml` and `apps/chrome/package.json`. `release.yml` runs CI and the extension's checks on the tagged commit, builds and signs the installers, and publishes them with Reel for Chrome's zip only when every job passes. Installed copies update themselves from the latest release.
+**Release.** A `v<version>` tag must match `apps/reel/nsgo.yaml` and `apps/chrome/package.json`. `release.yml` runs CI and the extension's checks on the tagged commit, builds and signs the installers, and publishes them with Reel for Chrome's zip only when every job passes. Installed copies update themselves from the latest release: NSGo's built-in updater reads its signed `nsgo-update.yaml`, which the `manifest` job merges from the build rows, and copies of Reel 0.2.1 and earlier read the legacy Sparkle appcasts beside it.
 
 ## Data and state
 
@@ -50,7 +50,7 @@ Reel is three apps in one repository: the desktop recorder in `apps/reel` (Go an
 | Saved recordings | `Reel` in the user's movies or videos folder (`output.DefaultDir`), or a folder the user chooses | `output` |
 | Preferences | NSGo storage under `settings.v1`; missing fields keep their defaults | `settings` |
 | Portal restore tokens (Linux) | `Reel/portal.json` in the user config directory | `internal/portalmsg` |
-| Release notes | `CHANGELOG.md`'s section for the version, which also goes into the appcasts | Maintainers, from `changelog.d/` |
+| Release notes | `CHANGELOG.md`'s section for the version, which also goes into the update manifest and appcasts | Maintainers, from `changelog.d/` |
 
 ## Verification
 
@@ -65,6 +65,6 @@ Reel is three apps in one repository: the desktop recorder in `apps/reel` (Go an
 
 | Document | When to read |
 | --- | --- |
-| [Desktop platforms](docs/architecture/desktop-platforms.md) | Changing capture, encoding, platform flows, threads or the Windows and Linux releases |
+| [Desktop platforms](docs/architecture/desktop-platforms.md) | Changing capture, encoding, platform flows, threads, updates or the Windows and Linux releases |
 | [Chrome extension](docs/architecture/chrome-extension.md) | Changing Reel for Chrome's recording, editor, settings, permissions or release |
 | [Chrome platform findings](docs/architecture/chrome-findings.md) | Relying on a Chrome behavior the extension's design depends on |

@@ -344,8 +344,15 @@ fi
 if [ "$(yq '.jobs.checks.uses' "$release")" != ./.github/workflows/ci.yml ]; then
 	fail "release.yml has no checks job running ci.yml"
 fi
-if [ "$(yq '.jobs.publish.needs | contains(["checks", "build", "sources"])' "$release")" != true ]; then
-	fail "release.yml's publish job does not need checks, build and sources"
+if [ "$(yq '.jobs.publish.needs | contains(["checks", "build", "manifest", "sources"])' "$release")" != true ]; then
+	fail "release.yml's publish job does not need checks, build, manifest and sources"
+fi
+# Installed copies built with NSGo 0.7 read one nsgo-update.yaml listing every target, so the manifest job merges the build rows' and checks it before publish attaches it.
+if ! grep -q 'nsgo sign updates' <<<"$(yq '.jobs.manifest.steps[].run' "$release")"; then
+	fail "release.yml's manifest job does not merge the rows' manifests with nsgo sign updates"
+fi
+if ! grep -q 'nsgo publish preflight updates' <<<"$(yq '.jobs.manifest.steps[].run' "$release")"; then
+	fail "release.yml's manifest job does not check the release with nsgo publish preflight updates"
 fi
 if ! grep -q 'tools/publish-release.sh' <<<"$(yq '.jobs.publish.steps[].run' "$release")"; then
 	fail "release.yml's publish job does not publish with tools/publish-release.sh"

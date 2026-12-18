@@ -301,6 +301,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Đồ vật"
   emojiCategorySymbols: "Biểu tượng"
   emojiCategoryFlags: "Cờ"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value}/{max} sao"
+  listResults: "{n, plural, =0 {Không có kết quả} other {# kết quả}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Ghi chú"
@@ -387,6 +391,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "đã nhấn"
   stateBusy: "đang bận"
   spokenSeparator: ", "
+  ok: "OK"
+  roleTreeGrid: "lưới dạng cây"
+  roleRowHeader: "tiêu đề hàng"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "Dấu cách"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Mới"

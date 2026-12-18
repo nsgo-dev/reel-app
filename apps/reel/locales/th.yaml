@@ -301,6 +301,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "วัตถุ"
   emojiCategorySymbols: "สัญลักษณ์"
   emojiCategoryFlags: "ธง"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value} จาก {max} ดาว"
+  listResults: "{n, plural, =0 {ไม่มีผลลัพธ์} other {# ผลลัพธ์}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "หมายเหตุ"
@@ -387,6 +391,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "กดอยู่"
   stateBusy: "ไม่ว่าง"
   spokenSeparator: " "
+  ok: "ตกลง"
+  roleTreeGrid: "ตารางแบบต้นไม้"
+  roleRowHeader: "ส่วนหัวของแถว"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "เว้นวรรค"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "ใหม่"

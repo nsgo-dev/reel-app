@@ -303,6 +303,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Nesneler"
   emojiCategorySymbols: "Semboller"
   emojiCategoryFlags: "Bayraklar"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{max} yıldız üzerinden {value}"
+  listResults: "{n, plural, =0 {Sonuç yok} one {# sonuç} other {# sonuç}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Not"
@@ -389,6 +393,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "basılı"
   stateBusy: "meşgul"
   spokenSeparator: ", "
+  ok: "Tamam"
+  roleTreeGrid: "ağaç ızgara"
+  roleRowHeader: "satır başlığı"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "Boşluk"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Yeni"

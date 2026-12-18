@@ -302,6 +302,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "사물"
   emojiCategorySymbols: "기호"
   emojiCategoryFlags: "깃발"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "별 {max}개 중 {value}개"
+  listResults: "{n, plural, =0 {결과 없음} other {결과 #개}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "참고"
@@ -388,6 +392,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "눌림"
   stateBusy: "사용 중"
   spokenSeparator: ", "
+  ok: "확인"
+  roleTreeGrid: "트리 그리드"
+  roleRowHeader: "행 머리글"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "스페이스"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "새 항목 있음"
