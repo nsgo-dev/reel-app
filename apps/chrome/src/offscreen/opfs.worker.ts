@@ -1,4 +1,4 @@
-// The recording's writer, a dedicated worker the offscreen document starts: only a worker can open a FileSystemSyncAccessHandle, which writes in place, so every chunk flushed is in the file itself when the browser crashes (a FileSystemWritableFileStream keeps everything in a swap file until close(); ARCHITECTURE.md, Chrome extension, 4).
+// The recording's writer, a dedicated worker the offscreen document starts: only a worker can open a FileSystemSyncAccessHandle, which writes in place, so every chunk flushed is in the file itself when the browser crashes (a FileSystemWritableFileStream keeps everything in a swap file until close(); docs/architecture/chrome-findings.md, 4).
 import type { WriterReply, WriterRequest } from "./opfs";
 
 // The DOM lib the extension is typechecked with has no worker-only OPFS types.

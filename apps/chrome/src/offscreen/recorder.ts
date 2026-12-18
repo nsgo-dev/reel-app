@@ -1,4 +1,4 @@
-// Records a stream with MediaRecorder into a Sink, one chunk a second. The pattern is the spike's (ARCHITECTURE.md, Chrome extension, 4): the chain of writes never rejects, so one failed write cannot silently skip every later chunk; the first error is kept and reported by stop().
+// Records a stream with MediaRecorder into a Sink, one chunk a second. The pattern is the spike's (docs/architecture/chrome-findings.md, 4): the chain of writes never rejects, so one failed write cannot silently skip every later chunk; the first error is kept and reported by stop().
 import type { Sink } from "./opfs";
 
 // The recording types to try, best first; WebM appends chunk by chunk, so what a crash leaves is still readable.

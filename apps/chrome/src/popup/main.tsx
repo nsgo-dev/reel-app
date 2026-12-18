@@ -10,7 +10,7 @@ import { activeId, parseState, readState, STATE_KEY, UNDO_MS, type RecState } fr
 import { recordingShortcut, SHORTCUTS_URL } from "../shared/shortcut";
 import { Popup, type PopupActions } from "./Popup";
 
-// Fire and forget: the worker reports through storage.session, and the popup may close before an answer would come (ARCHITECTURE.md, Chrome extension, 1).
+// Fire and forget: the worker reports through storage.session, and the popup may close before an answer would come (docs/architecture/chrome-extension.md).
 function send(msg: BackgroundMessage): Promise<unknown> {
   return chrome.runtime.sendMessage(msg).catch(() => undefined);
 }

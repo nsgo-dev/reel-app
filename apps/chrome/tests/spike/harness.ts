@@ -1,4 +1,4 @@
-// Launches Playwright's Chrome for Testing with the spike extension, a probe page and a browser-level CDP session, and records each probe's findings in spike-results/<platform>/ for ARCHITECTURE.md and CI artifacts.
+// Launches Playwright's Chrome for Testing with the spike extension, a probe page and a browser-level CDP session, and records each probe's findings in spike-results/<platform>/ for docs/architecture/chrome-findings.md and CI artifacts.
 
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";

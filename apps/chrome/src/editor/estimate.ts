@@ -4,7 +4,7 @@ import type { Translate } from "../shared/i18n";
 // A GIF estimated larger than this gets a warning before it is exported: big GIFs are slow to make and too large for most places they are pasted.
 export const GIF_WARN_BYTES = 50e6;
 
-// What a GIF of screen content takes per pixel, from the M0 spike's 15 s screen-like clip (ARCHITECTURE.md, Chrome extension, 5: 0.6–0.9 MB at 640×360, 15 fps): the first frame, written whole, about half a byte; every later one, which writes only the pixels that changed, took about 0.01 there, doubled here because real pages scroll and play video where the clip moved one block.
+// What a GIF of screen content takes per pixel, from the M0 spike's 15 s screen-like clip (docs/architecture/chrome-findings.md, 5: 0.6–0.9 MB at 640×360, 15 fps): the first frame, written whole, about half a byte; every later one, which writes only the pixels that changed, took about 0.01 there, doubled here because real pages scroll and play video where the clip moved one block.
 const GIF_FIRST_BYTES_PER_PIXEL = 0.5;
 const GIF_NEXT_BYTES_PER_PIXEL = 0.02;
 

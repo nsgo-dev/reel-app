@@ -1,4 +1,4 @@
-// The microphone permission. The offscreen document cannot ask for it (getUserMedia fails at once with "Permission dismissed"), so the permission page, a visible extension tab, asks once; the extension's origin then holds it for every context. A block only Chrome's site settings undo (ARCHITECTURE.md, Chrome extension, 3).
+// The microphone permission. The offscreen document cannot ask for it (getUserMedia fails at once with "Permission dismissed"), so the permission page, a visible extension tab, asks once; the extension's origin then holds it for every context. A block only Chrome's site settings undo (docs/architecture/chrome-findings.md, 3).
 
 export const PERMISSION_PAGE = "src/permission/index.html";
 

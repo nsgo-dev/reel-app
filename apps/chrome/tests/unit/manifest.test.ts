@@ -1,4 +1,4 @@
-// The manifest asks for the permissions ARCHITECTURE.md's Chrome extension section settles and nothing more: no host permissions, content scripts, scripting or tabs, which would add install warnings or a deeper Chrome Web Store review.
+// The manifest asks for the permissions docs/architecture/chrome-extension.md settles and nothing more: no host permissions, content scripts, scripting or tabs, which would add install warnings or a deeper Chrome Web Store review.
 import { expect, test } from "bun:test";
 import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
