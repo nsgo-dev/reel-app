@@ -14,10 +14,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // AppName names the default save directory, Reel in the user's videos directory: ~/Movies/Reel on macOS, ~/Videos/Reel on Windows and Linux.

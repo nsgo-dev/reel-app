@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 func TestAppendMoveCoalescesWithinABucket(t *testing.T) {

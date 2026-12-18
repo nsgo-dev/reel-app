@@ -9,8 +9,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
 )
 
 // Settings tune how clicks become segments and how the camera moves.

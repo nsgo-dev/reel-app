@@ -4176,7 +4176,7 @@ var textsEn = i18n.NewTexts(""+
 	"Back"+
 	"Next"+
 	"Finish and record"+
-	"Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases."+
 	"This build of Reel lists no third-party notices.",
 	[]uint16{
 		4,
@@ -4497,7 +4497,7 @@ var textsDe = i18n.NewTexts(""+
 	"Zurück"+
 	"Weiter"+
 	"Abschließen und aufnehmen"+
-	"Reel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/nsgo-reel/releases bei."+
+	"Reel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/reel-app/releases bei."+
 	"Dieser Build von Reel enthält keine Hinweise zu Drittanbieter-Software.",
 	[]uint16{
 		4,
@@ -4818,7 +4818,7 @@ var textsEs = i18n.NewTexts(""+
 	"Atrás"+
 	"Siguiente"+
 	"Terminar y grabar"+
-	"Reel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/reel-app/releases."+
 	"Esta compilación de Reel no incluye avisos de terceros.",
 	[]uint16{
 		4,
@@ -5139,7 +5139,7 @@ var textsFr = i18n.NewTexts(""+
 	"Retour"+
 	"Suivant"+
 	"Terminer et enregistrer"+
-	"Reel utilise des bibliothèques du projet FFmpeg (ffmpeg.org) sous la GNU Lesser General Public License 2.1, avec LAME lié à celles-ci sous la même licence, ainsi que libvpx, Opus, libxml2, libvpl d’Intel (Windows) et OpenH264 de Cisco (Linux) sous les licences BSD et MIT ci-dessous. Les bibliothèques sont fournies avec Reel sous forme de bibliothèques partagées, que vous pouvez remplacer par vos propres versions, et vous pouvez procéder à l’ingénierie inverse de Reel pour déboguer de telles modifications. Leur code source complet, les archives des versions de FFmpeg et de LAME avec le correctif appliqué à FFmpeg, est joint à chaque version de Reel pour Windows et Linux sur https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel utilise des bibliothèques du projet FFmpeg (ffmpeg.org) sous la GNU Lesser General Public License 2.1, avec LAME lié à celles-ci sous la même licence, ainsi que libvpx, Opus, libxml2, libvpl d’Intel (Windows) et OpenH264 de Cisco (Linux) sous les licences BSD et MIT ci-dessous. Les bibliothèques sont fournies avec Reel sous forme de bibliothèques partagées, que vous pouvez remplacer par vos propres versions, et vous pouvez procéder à l’ingénierie inverse de Reel pour déboguer de telles modifications. Leur code source complet, les archives des versions de FFmpeg et de LAME avec le correctif appliqué à FFmpeg, est joint à chaque version de Reel pour Windows et Linux sur https://github.com/nsgo-dev/reel-app/releases."+
 	"Cette version de Reel ne comporte aucune mention de tiers.",
 	[]uint16{
 		4,
@@ -5460,7 +5460,7 @@ var textsId = i18n.NewTexts(""+
 	"Kembali"+
 	"Lanjut"+
 	"Selesai dan rekam"+
-	"Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases."+
 	"Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga.",
 	[]uint16{
 		4,
@@ -5781,7 +5781,7 @@ var textsIt = i18n.NewTexts(""+
 	"Indietro"+
 	"Avanti"+
 	"Termina e registra"+
-	"Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases."+
 	"Questa build di Reel non elenca avvisi di terze parti.",
 	[]uint16{
 		4,
@@ -6102,7 +6102,7 @@ var textsJa = i18n.NewTexts(""+
 	"戻る"+
 	"次へ"+
 	"完了して録画"+
-	"Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/nsgo-reel/releases"+
+	"Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/reel-app/releases"+
 	"このビルドの Reel には、サードパーティの通知はありません。",
 	[]uint16{
 		4,
@@ -6423,7 +6423,7 @@ var textsKo = i18n.NewTexts(""+
 	"이전"+
 	"다음"+
 	"완료하고 녹화"+
-	"Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/nsgo-reel/releases"+
+	"Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/reel-app/releases"+
 	"이 Reel 빌드에는 제3자 고지 사항이 없습니다.",
 	[]uint16{
 		4,
@@ -6744,7 +6744,7 @@ var textsPl = i18n.NewTexts(""+
 	"Wstecz"+
 	"Dalej"+
 	"Zakończ i nagraj"+
-	"Reel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/reel-app/releases."+
 	"Ta kompilacja Reel nie zawiera informacji o oprogramowaniu innych firm.",
 	[]uint16{
 		4,
@@ -7065,7 +7065,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Voltar"+
 	"Próximo"+
 	"Concluir e gravar"+
-	"O Reel usa bibliotecas do projeto FFmpeg (ffmpeg.org) sob a GNU Lesser General Public License 2.1, com o LAME vinculado a elas sob a mesma licença, e libvpx, Opus, libxml2, libvpl da Intel (Windows) e OpenH264 da Cisco (Linux) sob as licenças BSD e MIT abaixo. As bibliotecas acompanham o Reel como bibliotecas compartilhadas, que você pode substituir por versões próprias, e você pode fazer engenharia reversa do Reel para depurar essas alterações. O código-fonte completo delas, os arquivos das versões do FFmpeg e do LAME com o patch aplicado ao FFmpeg, acompanha cada versão do Reel para Windows e Linux em https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"O Reel usa bibliotecas do projeto FFmpeg (ffmpeg.org) sob a GNU Lesser General Public License 2.1, com o LAME vinculado a elas sob a mesma licença, e libvpx, Opus, libxml2, libvpl da Intel (Windows) e OpenH264 da Cisco (Linux) sob as licenças BSD e MIT abaixo. As bibliotecas acompanham o Reel como bibliotecas compartilhadas, que você pode substituir por versões próprias, e você pode fazer engenharia reversa do Reel para depurar essas alterações. O código-fonte completo delas, os arquivos das versões do FFmpeg e do LAME com o patch aplicado ao FFmpeg, acompanha cada versão do Reel para Windows e Linux em https://github.com/nsgo-dev/reel-app/releases."+
 	"Esta compilação do Reel não lista avisos de terceiros.",
 	[]uint16{
 		4,
@@ -7386,7 +7386,7 @@ var textsRu = i18n.NewTexts(""+
 	"Назад"+
 	"Далее"+
 	"Готово, начать запись"+
-	"Reel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/reel-app/releases."+
 	"В этой сборке Reel нет уведомлений о стороннем ПО.",
 	[]uint16{
 		4,
@@ -7707,7 +7707,7 @@ var textsTh = i18n.NewTexts(""+
 	"ย้อนกลับ"+
 	"ถัดไป"+
 	"เสร็จแล้วเริ่มอัด"+
-	"Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/nsgo-reel/releases"+
+	"Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releases"+
 	"Reel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม",
 	[]uint16{
 		4,
@@ -8028,7 +8028,7 @@ var textsTr = i18n.NewTexts(""+
 	"Geri"+
 	"İleri"+
 	"Bitir ve kayda başla"+
-	"Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/nsgo-reel/releases adresinde eklenmiştir."+
+	"Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir."+
 	"Reel'in bu derlemesinde üçüncü taraf bildirimi yok.",
 	[]uint16{
 		4,
@@ -8349,7 +8349,7 @@ var textsVi = i18n.NewTexts(""+
 	"Quay lại"+
 	"Tiếp"+
 	"Hoàn tất và ghi"+
-	"Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/nsgo-reel/releases."+
+	"Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases."+
 	"Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba.",
 	[]uint16{
 		4,
@@ -8670,7 +8670,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"上一步"+
 	"下一步"+
 	"完成并开始录制"+
-	"Reel 使用 FFmpeg 项目（ffmpeg.org）的库，依据 GNU Lesser General Public License 2.1 授权，其中链接的 LAME 也依据同一许可证授权；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依据下方的 BSD 和 MIT 许可证授权。这些库以共享库的形式随 Reel 一同提供，你可以将其替换为自己的版本，也可以对 Reel 进行逆向工程以调试此类修改。它们的完整源代码，即 FFmpeg 和 LAME 的发布归档以及应用于 FFmpeg 的补丁，附在 Reel 每个 Windows 和 Linux 发布版本中：https://github.com/nsgo-dev/nsgo-reel/releases"+
+	"Reel 使用 FFmpeg 项目（ffmpeg.org）的库，依据 GNU Lesser General Public License 2.1 授权，其中链接的 LAME 也依据同一许可证授权；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依据下方的 BSD 和 MIT 许可证授权。这些库以共享库的形式随 Reel 一同提供，你可以将其替换为自己的版本，也可以对 Reel 进行逆向工程以调试此类修改。它们的完整源代码，即 FFmpeg 和 LAME 的发布归档以及应用于 FFmpeg 的补丁，附在 Reel 每个 Windows 和 Linux 发布版本中：https://github.com/nsgo-dev/reel-app/releases"+
 	"此 Reel 版本未列出任何第三方声明。",
 	[]uint16{
 		4,
@@ -8991,7 +8991,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"上一步"+
 	"下一步"+
 	"完成並開始錄影"+
-	"Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/nsgo-reel/releases"+
+	"Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/reel-app/releases"+
 	"此 Reel 版本未列出任何第三方聲明。",
 	[]uint16{
 		4,
@@ -14263,7 +14263,7 @@ func OnboardingFinish(cx *core.Scope) string { return For(cx).OnboardingFinish()
 // OnboardingFinish is the package's OnboardingFinish in the language of msgs.
 func (msgs Messages) OnboardingFinish() string { return msgs.text(textOnboardingFinish) }
 
-// NoticesFFmpeg says "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/nsgo-reel/releases."
+// NoticesFFmpeg says "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases."
 // in the language the app shows under cx.
 //
 // The license statement the LGPL 2.1 asks for, at the top of the acknowledgements window on Windows and Linux. Translate it faithfully; keep the project, library and license names, "GNU Lesser General Public License 2.1" and the URL exactly as they are.

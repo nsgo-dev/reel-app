@@ -8,16 +8,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/mediafake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/outputfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/recorderfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/output"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/mediafake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/outputfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/recorderfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/output"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 var desktopMac = nsgotest.Environment(core.Environment{OS: core.OSMacOS, Idiom: core.IdiomDesktop})

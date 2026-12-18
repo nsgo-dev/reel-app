@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/mediafake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/gif/enc"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/mediafake"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/gif/enc"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
 )
 
 // imageMedia is a media.Media whose frames are given images shown from given times. It ignores maxW, so the exporter scales.

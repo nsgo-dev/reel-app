@@ -1,4 +1,4 @@
-module github.com/nsgo-dev/nsgo-reel/apps/reel
+module github.com/nsgo-dev/reel-app/apps/reel
 
 go 1.27.4
 

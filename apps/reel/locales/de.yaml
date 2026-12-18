@@ -238,7 +238,7 @@ onboardingFinish: "Abschließen und aufnehmen"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/nsgo-reel/releases bei."
+noticesFFmpeg: "Reel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/reel-app/releases bei."
 noticesNone: "Dieser Build von Reel enthält keine Hinweise zu Drittanbieter-Software."
 
 # ---- NSGo packages ----

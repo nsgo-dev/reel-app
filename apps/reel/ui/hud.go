@@ -8,7 +8,7 @@ import (
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
 )
 
 // The recording HUD: a floating control bar while a recording starts, runs and stops, which collapses to a capsule, and the toast panel that shows the Controller's notices outside the editor. Both are panels that never take the keyboard and stay out of the recording.

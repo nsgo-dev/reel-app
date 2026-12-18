@@ -236,7 +236,7 @@ onboardingFinish: "Hoàn tất và ghi"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/nsgo-reel/releases."
+noticesFFmpeg: "Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba."
 
 # ---- NSGo ----

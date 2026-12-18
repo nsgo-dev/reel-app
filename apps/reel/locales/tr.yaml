@@ -238,7 +238,7 @@ onboardingFinish: "Bitir ve kayda başla"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/nsgo-reel/releases adresinde eklenmiştir."
+noticesFFmpeg: "Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir."
 noticesNone: "Reel'in bu derlemesinde üçüncü taraf bildirimi yok."
 
 # ---- NSGo packages ----

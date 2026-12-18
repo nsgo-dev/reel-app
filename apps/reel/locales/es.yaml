@@ -236,7 +236,7 @@ onboardingFinish: "Terminar y grabar"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/nsgo-reel/releases."
+noticesFFmpeg: "Reel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Esta compilación de Reel no incluye avisos de terceros."
 
 # ---- NSGo ----

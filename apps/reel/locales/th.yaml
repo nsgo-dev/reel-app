@@ -236,7 +236,7 @@ onboardingFinish: "เสร็จแล้วเริ่มอัด"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/nsgo-reel/releases"
+noticesFFmpeg: "Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releases"
 noticesNone: "Reel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม"
 
 # ---- NSGo ----

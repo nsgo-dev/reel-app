@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/recorderfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/recorderfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // The tests here drive the views over the recorder capabilities of each platform (recorderfake's Caps presets), so that Windows', X11's and Wayland's flows are checked on any machine.
@@ -513,7 +513,7 @@ func TestNoticesText(t *testing.T) {
 	}
 	for _, os := range []core.OS{core.OSWindows, core.OSLinux} {
 		got := noticesText(en, os, bundled)
-		for _, want := range []string{"FFmpeg", "Lesser General Public License 2.1", "LAME", "https://github.com/nsgo-dev/nsgo-reel/releases", bundled} {
+		for _, want := range []string{"FFmpeg", "Lesser General Public License 2.1", "LAME", "https://github.com/nsgo-dev/reel-app/releases", bundled} {
 			if !strings.Contains(got, want) {
 				t.Errorf("%v notices miss %q", os, want)
 			}

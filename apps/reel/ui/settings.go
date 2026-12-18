@@ -5,14 +5,14 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/output"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 	"github.com/nsgo-dev/nsgo/ui"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/output"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // SettingsWindow opens the settings window; app.go sets Views.OpenSettings to Open.

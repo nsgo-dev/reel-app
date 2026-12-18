@@ -8,7 +8,7 @@ import (
 
 	"github.com/ebitengine/purego"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/x11"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/x11"
 )
 
 // TestMonitorX11 drives the pointer of a real X server (Xvfb in CI, see .github/workflows/ci.yml) with XTest and checks that the monitor sees the move and the click where they happened, and that a zoom mark lands where the pointer is.

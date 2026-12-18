@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 func TestMain(m *testing.M) { nsgotest.Main(m) }

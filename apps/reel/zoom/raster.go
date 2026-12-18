@@ -6,7 +6,7 @@ import (
 	"golang.org/x/image/draw"
 	"golang.org/x/image/math/f64"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // Crop scales the part of src that the normalized viewport v covers to fill dst, with bilinear filtering at sub-pixel precision: the viewport is not snapped to whole pixels, which would make a slow pan move in steps. The exports that draw frames themselves (GIF, and video on platforms without a system compositor) share it.

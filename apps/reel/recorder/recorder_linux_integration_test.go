@@ -16,9 +16,9 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/x11"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/x11"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
 )
 
 // These tests read a real X server (Xvfb in CI) and a real PipeWire daemon. CI runs them as:

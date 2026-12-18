@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/ffsink"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/ffsink"
 )
 
 // The Windows and Linux recorders write their MP4 through ffsink, FFmpeg by way of nsgo-media. ffsink does not import this package, so the recorder registers it here itself and the app needs no extra import; tests register their own Encoder over it.

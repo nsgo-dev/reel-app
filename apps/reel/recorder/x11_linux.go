@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/x11"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/x11"
 )
 
 // x11Recorder records an X11 session without the ScreenCast portal: it reads the screen, or a redirected window's pixmap, with MIT-SHM at the frame rate and draws the XFixes cursor in. X11 cannot keep a client's windows out of what another client reads, so Reel's own windows are captured.

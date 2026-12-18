@@ -655,7 +655,7 @@ onboardingFinish:
 # ---- Acknowledgements ----
 
 noticesFFmpeg:
-  message: "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/nsgo-reel/releases."
+  message: "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases."
   description: The license statement the LGPL 2.1 asks for, at the top of the acknowledgements window on Windows and Linux. Translate it faithfully; keep the project, library and license names, "GNU Lesser General Public License 2.1" and the URL exactly as they are.
 noticesNone:
   message: This build of Reel lists no third-party notices.

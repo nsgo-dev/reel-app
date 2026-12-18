@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // Output is a fake ui.Output rooted at Dir. Its methods call done before they return, except SaveAs while HoldSaveAs is set.

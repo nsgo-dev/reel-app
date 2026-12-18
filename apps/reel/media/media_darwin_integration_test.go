@@ -18,8 +18,8 @@ import (
 	"github.com/ebitengine/purego/objc"
 	"github.com/nsgo-dev/nsgo/apple"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/objcx"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/objcx"
 )
 
 // These tests synthesize MP4 files with AVAssetWriter whose frames encode their index as 16 black or white blocks across the top, then read them back. Run them on a Mac with: go test -tags integration ./media

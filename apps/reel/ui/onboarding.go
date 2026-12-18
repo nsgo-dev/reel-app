@@ -12,7 +12,7 @@ import (
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
 )
 
 // onbStepCount is how many steps the onboarding has: welcome, Screen Recording and the shortcut.

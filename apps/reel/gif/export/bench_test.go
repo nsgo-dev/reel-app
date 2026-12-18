@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
 )
 
 // uiMedia is a synthetic 30 second 1440x900 screen recording: a window with a sidebar and a page of text that scrolls every five seconds, a cursor that moves for the first eight seconds and again from 15 to 20, typing from 8 to 15, a playing video thumbnail from 20 to 26, and nothing but a scroll in the last four seconds. Like a ScreenCaptureKit recording it has a frame only when something changed, at most 30 a second. It renders frames at the width Frames asks for, as AVFoundation scales while decoding.

@@ -19,10 +19,10 @@ import (
 	"github.com/ericpauley/go-quantize/quantize"
 	"golang.org/x/image/draw"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/gif/enc"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/zoom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/gif/enc"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/zoom"
 )
 
 // Defaults for the zero Options fields.

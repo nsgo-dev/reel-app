@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
 )
 
 // These tests capture the real screen through Windows Graphics Capture, so they need an interactive desktop session. The frames go to a counting encoder instead of FFmpeg, which keeps them about capture alone; the FFmpeg encoder has its own tests.

@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
 )
 
 // Media is a fake media.Media. Set its fields before use; its methods are safe from any goroutine.

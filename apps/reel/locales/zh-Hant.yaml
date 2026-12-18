@@ -237,7 +237,7 @@ onboardingFinish: "完成並開始錄影"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/nsgo-reel/releases"
+noticesFFmpeg: "Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/reel-app/releases"
 noticesNone: "此 Reel 版本未列出任何第三方聲明。"
 
 # ---- NSGo packages ----

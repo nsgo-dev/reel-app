@@ -7,8 +7,8 @@ import (
 	// The blank import links NSGo's platform test host, so that nsgo test -target macos runs this package's tests in real windows and saves their screenshots; without it the tool runs them headless, and says nothing (https://github.com/nsgo-dev/nsgo/issues/2878).
 	_ "github.com/nsgo-dev/nsgo"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // en says Reel's words in English, the language the tests run in, for the tests that look for them.

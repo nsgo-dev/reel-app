@@ -5,7 +5,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // The frame plumbing below is shared by the recorders that capture frames themselves and hand them to an encoder (Linux today), and is pure Go so that it is tested on every platform.

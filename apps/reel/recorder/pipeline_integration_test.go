@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/gif/export"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/gif/export"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
 )
 
 // TestPipeline runs what the app does with a recording, on the real screen: it records 3 s of a region, trims the middle second with AVFoundation and exports that second as a GIF at 15 fps and half size, logging the files' sizes and the export's time.

@@ -6,14 +6,14 @@ import (
 	"sort"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/zoom"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
+	"github.com/nsgo-dev/reel-app/apps/reel/zoom"
 )
 
 // The editor's zoom: the segments of the recording's zoom on a lane under the trim track, the switch that adds and removes the ones planned from clicks, the controls of the segment selected, and the preview zoomed as the export will be. Segments are in the recording file's time, independent of the trim; an export takes those that show within its range.

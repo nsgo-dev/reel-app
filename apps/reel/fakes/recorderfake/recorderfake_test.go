@@ -7,7 +7,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
 )
 
 func TestCaps(t *testing.T) {

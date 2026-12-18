@@ -237,7 +237,7 @@ onboardingFinish: "完了して録画"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/nsgo-reel/releases"
+noticesFFmpeg: "Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/reel-app/releases"
 noticesNone: "このビルドの Reel には、サードパーティの通知はありません。"
 
 # ---- NSGo packages ----

@@ -236,7 +236,7 @@ onboardingFinish: "Termina e registra"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/nsgo-reel/releases."
+noticesFFmpeg: "Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Questa build di Reel non elenca avvisi di terze parti."
 
 # ---- NSGo ----

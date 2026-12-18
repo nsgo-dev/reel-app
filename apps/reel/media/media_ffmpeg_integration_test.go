@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/ffsink"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/ffsink"
 )
 
 // These tests read and write through the real FFmpeg libraries: NSGO_MEDIA_FFMPEG names the directory holding them, as CI sets it.

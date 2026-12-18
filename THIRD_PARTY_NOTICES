@@ -13,7 +13,7 @@ Reel's Windows and Linux builds use libraries of the FFmpeg project (https://ffm
 - Windows: Intel's libvpl dispatcher, MIT License; the nv-codec-headers and AMF headers, MIT License.
 - Linux: Cisco's OpenH264, BSD 2-Clause License, built from source.
 
-The libraries ship beside Reel as replaceable shared libraries with their license texts. You may replace them with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives (ffmpeg-9.0.2.tar.xz, lame-3.100.tar.gz) and ffmpeg.patch, is attached to every Reel release with a Windows or Linux build at https://github.com/nsgo-dev/nsgo-reel/releases.
+The libraries ship beside Reel as replaceable shared libraries with their license texts. You may replace them with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives (ffmpeg-9.0.2.tar.xz, lame-3.100.tar.gz) and ffmpeg.patch, is attached to every Reel release with a Windows or Linux build at https://github.com/nsgo-dev/reel-app/releases.
 
 FFmpeg is a trademark of Fabrice Bellard; Reel is not affiliated with or endorsed by the FFmpeg project.
 

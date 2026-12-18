@@ -12,8 +12,8 @@ import (
 	"github.com/ebitengine/purego"
 	"golang.org/x/sys/unix"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/spa"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/x11"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/spa"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/x11"
 )
 
 // libpipewire-0.3, the client library of PipeWire 0.3 and 1.x, called through purego.
