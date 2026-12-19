@@ -15,6 +15,8 @@ on:
   push:
     tags: ["v*"]
   pull_request:
+    # A draft starts no job: its skipped checks count as passed, and marking it ready for review starts them. Converting it back to a draft cancels a run in progress.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths: [.github/workflows/release.yml]
   workflow_dispatch:
 
@@ -33,15 +35,18 @@ jobs:
   # The same vet, tests, integration tests and tool tests as every push to main, on the tagged commit, which need not have gone through main.
   checks:
     name: Checks
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     uses: ./.github/workflows/ci.yml
 
   # Reel for Chrome's typecheck, unit tests, build, zip and E2E tests on the tagged commit; the tested zip is its reel-chrome-<version> artifact, which publish attaches to the release.
   chrome:
     name: Chrome
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     uses: ./.github/workflows/chrome.yml
 
   build:
     name: Build (${{ matrix.name }})
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ${{ matrix.os }}
     # Notarizing the disk image can take Apple's service a while.
     timeout-minutes: ${{ matrix.name == 'macOS' && 60 || 30 }}
@@ -385,6 +390,7 @@ jobs:
   # The source files of the nsgo-media FFmpeg release whose libraries the Windows and Linux packages carry: the release that nsgo-natives.yaml of the nsgo-media version apps/reel/go.mod pins downloads them from (tools/ffmpeg.sh, which CI's FFmpeg tests use too), so they follow a bump of nsgo-media without an edit here.
   sources:
     name: FFmpeg sources
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:

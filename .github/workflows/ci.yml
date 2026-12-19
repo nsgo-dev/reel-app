@@ -7,6 +7,8 @@ on:
     branches:
       - main
   pull_request:
+    # A draft starts no job: its skipped checks count as passed, and marking it ready for review starts them. Converting it back to a draft cancels a run in progress.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_call:
 
 permissions:
@@ -15,11 +17,12 @@ permissions:
 # Called from the release workflow, github.workflow is the caller's name, so the release's checks never cancel or wait on this workflow's own run for the same ref.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     name: test (${{ matrix.os }})
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
@@ -61,6 +64,7 @@ jobs:
           exit $LASTEXITCODE
 
   cross-vet:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: macos-latest
     defaults:
       run:
@@ -78,6 +82,7 @@ jobs:
 
   # Captures a real X server (Xvfb) and a real PipeWire stream on Linux: the MIT-SHM, RandR, XFixes and XInput 2 bindings, and the SPA pods and stream callbacks the portal recorder uses, fed by a GStreamer test source. It also records a second of Xvfb through the FFmpeg encoder the app links in and probes the file. The ScreenCast portal itself needs a desktop session and is checked by hand.
   integration-linux:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     # LINUX_RUNNER=cirun-linux-qq moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep ubuntu-latest.
     runs-on: ${{ vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || 'ubuntu-latest' }}
     defaults:
@@ -115,6 +120,7 @@ jobs:
   # Encodes, probes, trims and renders through NSGo Media's FFmpeg libraries on Windows and Linux (internal/ffsink and the media backend), and packages each platform with them.
   integration:
     name: integration (${{ matrix.os }})
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:
@@ -155,6 +161,7 @@ jobs:
 
   # The release tooling: the FFmpeg libraries' one source, the re-runnable publish step and the release workflow's wiring that keeps a tag whose checks fail from publishing.
   tools:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
