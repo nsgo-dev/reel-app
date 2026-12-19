@@ -12,10 +12,10 @@ import (
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // Overlay colors: they draw over whatever is on screen, so they are fixed tokens rather than palette roles.

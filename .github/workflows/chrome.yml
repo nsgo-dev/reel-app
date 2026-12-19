@@ -4,7 +4,7 @@ name: Chrome
 #
 # Releases (release.yml) call it for the tagged commit, and publish only once it passes: the tested zip goes on the v<version> release beside the desktop installers, and release.yml checks that apps/chrome/package.json carries the tag's version. Uploading the zip to the Chrome Web Store is done by hand (store/listing.md).
 #
-# Run it by hand (Actions › Chrome › Run workflow) and tick "spike" to also run the spike of #41 (apps/chrome/spike, tests/spike) on macOS, Windows and Linux, whose findings ARCHITECTURE.md records, uploaded per platform as the spike-results-<os> artifact.
+# Run it by hand (Actions › Chrome › Run workflow) and tick "spike" to also run the spike of #41 (apps/chrome/spike, tests/spike) on macOS, Windows and Linux, whose findings docs/architecture/chrome-findings.md records, uploaded per platform as the spike-results-<os> artifact.
 
 on:
   push:

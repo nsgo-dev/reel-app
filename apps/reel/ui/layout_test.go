@@ -9,17 +9,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/mediafake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/outputfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/recorderfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/mediafake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/outputfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/recorderfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // TestEveryLanguageFits lays out the quick panel, the overlay's toolbar and countdown, the recording bar and its toast, the processing panel, the settings and the onboarding in every language Reel is translated to, measured with macOS's own text engine, and fails on a text that is cut, clipped or runs out of its window. REEL_LAYOUT_LANGS (comma-separated tags, such as en-XA,de) checks other languages instead, the pseudo locale included.
@@ -299,4 +299,3 @@ func (f fitCheck) misfit(v *nsgotest.View, window core.Bounds, inScroll bool) st
 	}
 	return ""
 }
-

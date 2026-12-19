@@ -3,7 +3,7 @@ package input
 import (
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // Raw is an event as the system reports it: Host on the platform's clock, Monitor.Now's, and P in global desktop coordinates (points on macOS, physical pixels on Windows, root window pixels on X11). The recorder turns Raw events into a Track, as only it knows when the movie's t=0 was and what part of the desktop was captured.

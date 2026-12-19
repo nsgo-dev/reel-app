@@ -21,8 +21,10 @@ icon:
 # Updates: key is the organization's public key that nsgo keygen printed; its secret key never goes in the repository, but in the organization's NSGO_UPDATES_KEY secret, where releases build (.github/workflows/release.yml).
 updates:
   key: 8+lMn9ixDn7sbqoWxwRKQDGiZ6wwtfjRXos/4GQNURk=
+  # Releases also write the appcasts that copies built before NSGo 0.7 (Reel 0.2.1 and earlier) update through; keep them until those copies have moved.
+  legacy_appcasts: true
 
-# The repository whose latest release holds the appcasts installed copies read and the AppImage's update information.
+# The repository whose latest release holds the update manifest and appcasts installed copies read and the AppImage's update information.
 release:
   github: nsgo-dev/reel-app
 

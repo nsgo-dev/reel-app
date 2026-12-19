@@ -9,10 +9,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
 )
 
 func TestMain(m *testing.M) { nsgotest.Main(m) }

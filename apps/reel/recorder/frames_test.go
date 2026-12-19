@@ -5,7 +5,7 @@ import (
 	"image"
 	"testing"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 func TestCropPixels(t *testing.T) {

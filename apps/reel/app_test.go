@@ -13,13 +13,13 @@ import (
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/mediafake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/outputfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/recorderfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/ui"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/mediafake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/outputfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/recorderfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
+	"github.com/nsgo-dev/reel-app/apps/reel/ui"
 )
 
 // TestMain gives the platform the main thread under nsgo test -target.

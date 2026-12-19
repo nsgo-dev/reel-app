@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // clickCounter numbers presses the way a system's double-click setting does, for a platform whose events carry no click count: a press of the same button within interval of the previous press, and within slop of where it was on each axis, continues its count; any other starts again at 1. Its zero value continues a count only for a press at the same instant and place.

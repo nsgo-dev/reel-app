@@ -238,7 +238,7 @@ onboardingFinish: "Bitir ve kayda başla"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/nsgo-reel/releases adresinde eklenmiştir."
+noticesFFmpeg: "Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir."
 noticesNone: "Reel'in bu derlemesinde üçüncü taraf bildirimi yok."
 
 # ---- NSGo packages ----
@@ -303,6 +303,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Nesneler"
   emojiCategorySymbols: "Semboller"
   emojiCategoryFlags: "Bayraklar"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{max} yıldız üzerinden {value}"
+  listResults: "{n, plural, =0 {Sonuç yok} one {# sonuç} other {# sonuç}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Not"
@@ -389,6 +393,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "basılı"
   stateBusy: "meşgul"
   spokenSeparator: ", "
+  ok: "Tamam"
+  roleTreeGrid: "ağaç ızgara"
+  roleRowHeader: "satır başlığı"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "Boşluk"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Yeni"

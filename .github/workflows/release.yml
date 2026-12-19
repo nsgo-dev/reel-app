@@ -1,16 +1,16 @@
 name: Release
 
-# Builds Reel's installers from apps/reel with nsgo build (go tool nsgo, the version apps/reel/go.mod pins) and publishes them on the GitHub release of the tag: the macOS disk image on a macOS runner, signed with the organization's Developer ID and notarized so Gatekeeper opens it without a warning; the Linux packages (.deb, .pkg.tar.gz and the AppImage) on Ubuntu with nsgo build's install scripts; and the Windows installer on Ubuntu too, with NSIS, as Reel's Windows build needs no cgo. The Windows and Linux builds carry NSGo Media's FFmpeg libraries, which nsgo build downloads and puts beside the executable, so every release also attaches the source files of the nsgo-media FFmpeg release they come from, as the LGPL asks (ARCHITECTURE.md, Releasing Windows and Linux builds). Reel for Chrome releases with it: the chrome job runs chrome.yml on the tagged commit, whose extension job typechecks, tests, builds, packs and runs the E2E tests on apps/chrome, and its tested zip, reel-chrome-<version>.zip, is published beside the installers.
+# Builds Reel's installers from apps/reel with nsgo build (go tool nsgo, the version apps/reel/go.mod pins) and publishes them on the GitHub release of the tag: the macOS disk image on a macOS runner, signed with the organization's Developer ID and notarized so Gatekeeper opens it without a warning; the Linux packages (.deb, .pkg.tar.gz and the AppImage) on Ubuntu with nsgo build's install scripts; and the Windows installer on Ubuntu too, with NSIS, as Reel's Windows build needs no cgo. The Windows and Linux builds carry NSGo Media's FFmpeg libraries, which nsgo build downloads and puts beside the executable, so every release also attaches the source files of the nsgo-media FFmpeg release they come from, as the LGPL asks (docs/architecture/desktop-platforms.md, Windows and Linux releases). Reel for Chrome releases with it: the chrome job runs chrome.yml on the tagged commit, whose extension job typechecks, tests, builds, packs and runs the E2E tests on apps/chrome, and its tested zip, reel-chrome-<version>.zip, is published beside the installers.
 #
-# Push a tag v<version>, matching version in apps/reel/nsgo.yaml and in apps/chrome/package.json, to release. The release's notes are CHANGELOG.md's section for the version (tools/release-notes.sh), which also goes into the appcasts; a tag without that section fails before anything builds. The checks job runs CI (ci.yml) and the chrome job the extension's checks (chrome.yml) on the tagged commit beside the builds, and nothing is published unless every one of their jobs passes, as installed copies update themselves to whatever is published. Publishing can be re-run (tools/publish-release.sh): it finishes a draft a failed run left, uploading every file again, and on a release already published uploads only the files it lacks. A pull request that changes this file, or a run by hand (Actions › Release › Run workflow), builds and signs the same packages without publishing them, keeping them as the run's artifacts.
+# Push a tag v<version>, matching version in apps/reel/nsgo.yaml and in apps/chrome/package.json, to release. The release's notes are CHANGELOG.md's section for the version (tools/release-notes.sh), which also goes into the appcasts; a tag without that section, or with changelog.d fragments not yet collected into it, fails before anything builds. The checks job runs CI (ci.yml) and the chrome job the extension's checks (chrome.yml) on the tagged commit beside the builds, and nothing is published unless every one of their jobs passes, as installed copies update themselves to whatever is published. Publishing can be re-run (tools/publish-release.sh): it finishes a draft a failed run left, uploading every file again, and on a release already published uploads only the files it lacks. A pull request that changes this file, or a run by hand (Actions › Release › Run workflow), builds and signs the same packages without publishing them, keeping them as the run's artifacts.
 #
 # macOS signing takes the organization's secrets: MACOS_CERTIFICATE, the Developer ID Application certificate and its key as a base64 PKCS#12, MACOS_CERTIFICATE_PASSWORD, and the App Store Connect API key that notarizes, APPSTORE_API_KEY_P8 (base64), APPSTORE_API_KEY_ID and APPSTORE_API_ISSUER_ID, which nsgo build reads as NSGO_NOTARY_KEY, NSGO_NOTARY_KEY_ID and NSGO_NOTARY_ISSUER. The identity is the organization's MACOS_SIGNING_IDENTITY variable.
 #
 # Windows signing: nsgo build runs ssign (github.com/Le-Syl21/ssign, built from a pinned commit) through -sign-command for the executable, the FFmpeg libraries and other programs beside it, the uninstaller and the installer, which signs each with the organization's Certum SimplySign code signing certificate in Certum's cloud, logging in with CERTUM_EMAIL and the authenticator's TOTP URI in CERTUM_OTP, and timestamps it with Certum's server. Certum takes each one-time code once, so the files are signed one at a time under a lock.
 #
-# Updates: NSGO_UPDATES_KEY, the organization's secret key of apps/reel/nsgo.yaml's updates.key, signs the installers and their appcasts; nsgo build refuses a key of another public key. Installed copies read the appcasts of the latest release, so every release carries one for each target.
+# Updates: NSGO_UPDATES_KEY, the organization's secret key of apps/reel/nsgo.yaml's updates.key, signs the installers, each build row's nsgo-update.yaml and the appcasts; nsgo build refuses a key of another public key. Installed copies read the latest release: copies built with NSGo 0.7 or later its nsgo-update.yaml, which the manifest job merges from the rows and checks with nsgo publish preflight, and earlier ones (Reel 0.2.1 and before) the appcast of their target, so every release carries both.
 #
-# A tag requires every secret. A pull request from a fork gets none, so its macOS package is signed ad hoc, its Windows files are unsigned and it makes no macOS or Windows appcast.
+# A tag requires every secret. A pull request from a fork gets none, so its macOS package is signed ad hoc, its Windows files are unsigned and it makes no update manifest and no macOS or Windows appcast.
 on:
   push:
     tags: ["v*"]
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # A tag that does not match the version in nsgo.yaml or apps/chrome/package.json would publish packages named for another version, one without notes a release that says nothing, and one without the updates key installers no copy updates to.
+      # A tag that does not match the version in nsgo.yaml or apps/chrome/package.json would publish packages named for another version, one without notes (or with fragments left out of them) a release that says less than it should, and one without the updates key installers no copy updates to.
       - name: Check the version
         if: env.TAGGED == 'true'
         env:
@@ -85,11 +85,16 @@ jobs:
             echo "::error::CHANGELOG.md has no section for $version."
             exit 1
           fi
+          left=$(find ../../changelog.d -maxdepth 1 -type f -name '*.md' ! -name README.md)
+          if [ -n "$left" ]; then
+            echo "::error::changelog.d has fragments CHANGELOG.md does not carry yet: $left"
+            exit 1
+          fi
           if [ "$HAS_UPDATES_KEY" != true ]; then
             echo "::error::NSGO_UPDATES_KEY is not set, so the installers cannot be signed for updates."
             exit 1
           fi
-      # The version's CHANGELOG section goes into each appcast, which Sparkle, WinSparkle and the Linux prompt show; a run without one, before the version has its section, builds appcasts without notes.
+      # The version's CHANGELOG section goes into the update manifest and each appcast, which the update prompt shows; a run without one, before the version has its section, builds appcasts without notes.
       - name: Write the release notes
         id: notes
         run: |
@@ -218,7 +223,7 @@ jobs:
             xcrun stapler validate "${dmgs[0]}"
             spctl --assess --type open --context context:primary-signature --verbose=2 "${dmgs[0]}"
           done
-      # What Windows checks: the executable, every program and library beside it (the FFmpeg libraries and WinSparkle among them) and the installer carry a valid, timestamped Authenticode signature.
+      # What Windows checks: the executable, every program and library beside it (the FFmpeg libraries among them) and the installer carry a valid, timestamped Authenticode signature.
       - name: Check the Windows signatures
         if: matrix.name == 'Windows' && env.CERTUM_SET == 'true'
         env:
@@ -246,9 +251,10 @@ jobs:
               echo "signed: ${file#"$RUNNER_TEMP"/packages/} by $subject"
             done
           done
-      # The files of nsgo build's releases folder: each target's installers and appcast with their .sha256, and from the Linux row the install scripts. Every installer the row's targets should make must be there, once, and on a tag every appcast, signed.
+      # The files of nsgo build's releases folder: each target's installers and appcast with their .sha256, and from the Linux row the install scripts. Every installer the row's targets should make must be there, once, and on a tag every appcast and the row's nsgo-update.yaml, signed. The row's manifest lists only its own targets, so it is kept apart for the manifest job to merge.
       - name: Collect the packages
         env:
+          NAME: ${{ matrix.name }}
           TARGETS: ${{ matrix.targets }}
           INSTALLERS: ${{ matrix.installers }}
           SCRIPTS: ${{ matrix.scripts && 'true' || '' }}
@@ -270,6 +276,14 @@ jobs:
               exit 1
             fi
           done
+          if [ "$TAGGED" = true ] && { [ ! -f nsgo-update.yaml ] || ! grep -q '^signatures:' nsgo-update.yaml; }; then
+            echo "::error::nsgo build made no signed nsgo-update.yaml"
+            exit 1
+          fi
+          if [ -f nsgo-update.yaml ]; then
+            mkdir "$RUNNER_TEMP/manifest"
+            cp nsgo-update.yaml "$RUNNER_TEMP/manifest/nsgo-update.$NAME.yaml"
+          fi
           if [ -n "$SCRIPTS" ] && { [ ! -f install.sh ] || [ ! -f install.ps1 ]; }; then
             echo "::error::nsgo build made no install.sh or install.ps1"
             exit 1
@@ -280,6 +294,7 @@ jobs:
             [ -f "$file" ] || continue
             case $file in
               install.sh | install.ps1) [ -n "$SCRIPTS" ] || continue ;;
+              nsgo-update.yaml | nsgo-update.yaml.sha256) continue ;;
             esac
             cp -- "$file" "$out/"
           done
@@ -291,6 +306,13 @@ jobs:
           path: ${{ runner.temp }}/out/
           retention-days: 7
           if-no-files-found: error
+      - name: Keep the update manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: manifest-${{ matrix.name }}
+          path: ${{ runner.temp }}/manifest/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Remove the signing keychain and the notary key
         if: always() && steps.signing.outputs.keychain != ''
         env:
@@ -299,6 +321,66 @@ jobs:
         run: |
           rm -f "$NOTARY_KEY"
           security delete-keychain "$KEYCHAIN"
+
+  # One nsgo-update.yaml for the release, merged from the build rows' manifests and signed with NSGO_UPDATES_KEY, then checked offline against the packages and appcasts by nsgo publish preflight. A run without the key, such as a fork's pull request, has no manifests and skips it; a tag fails without them.
+  manifest:
+    name: Update manifest
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/reel
+    env:
+      TAGGED: ${{ startsWith(github.ref, 'refs/tags/') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: apps/reel/go.mod
+          cache-dependency-path: apps/reel/go.sum
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: ${{ runner.temp }}/dist/releases
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: manifest-*
+          path: ${{ runner.temp }}/dist/releases
+          merge-multiple: true
+      - name: Merge and check the manifest
+        env:
+          NSGO_UPDATES_KEY: ${{ secrets.NSGO_UPDATES_KEY }}
+        run: |
+          shopt -s nullglob
+          dir=$RUNNER_TEMP/dist/releases
+          rows=("$dir"/nsgo-update.*.yaml)
+          if [ "${#rows[@]}" -ne 3 ]; then
+            if [ "$TAGGED" = true ]; then
+              echo "::error::The build rows made ${#rows[@]} update manifests, not 3"
+              exit 1
+            fi
+            echo "::warning::The build rows made ${#rows[@]} update manifests; without NSGO_UPDATES_KEY there is none to merge."
+            exit 0
+          fi
+          go tool nsgo sign updates -o "$dir/nsgo-update.yaml" "${rows[@]}"
+          rm -- "${rows[@]}"
+          version=$(sed -nE 's/^version: *"?([0-9.]+)"? *$/\1/p' nsgo.yaml)
+          go tool nsgo publish preflight updates -output "$RUNNER_TEMP/dist" -channel direct -installers -version "$version"
+          out=$RUNNER_TEMP/out
+          mkdir "$out"
+          cp "$dir/nsgo-update.yaml" "$out/"
+          (cd "$out" && sha256sum nsgo-update.yaml >nsgo-update.yaml.sha256)
+      - name: Keep the manifest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-manifest
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+          if-no-files-found: ignore
 
   # The source files of the nsgo-media FFmpeg release whose libraries the Windows and Linux packages carry: the release that nsgo-natives.yaml of the nsgo-media version apps/reel/go.mod pins downloads them from (tools/ffmpeg.sh, which CI's FFmpeg tests use too), so they follow a bump of nsgo-media without an edit here.
   sources:
@@ -342,7 +424,7 @@ jobs:
   # A job of its own holds the token that writes the release, so nsgo build and the tools it runs never see it. It needs checks and chrome, so a tagged commit whose vet or tests, or the extension's, fail is built but never published.
   publish:
     name: Publish
-    needs: [checks, chrome, build, sources]
+    needs: [checks, chrome, build, manifest, sources]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -386,6 +468,10 @@ jobs:
               exit 1
             fi
           done
+      - name: Check the update manifest
+        working-directory: ${{ runner.temp }}/packages
+        run: |
+          [ -f nsgo-update.yaml ] || { echo "::error::The manifest job made no nsgo-update.yaml"; exit 1; }
       # A table of the downloads, then CHANGELOG.md's notes and GitHub's list of the pull requests since the last release.
       - name: Write the release's notes
         working-directory: ${{ runner.temp }}/packages
@@ -425,10 +511,10 @@ jobs:
             "$GITHUB_WORKSPACE/tools/release-notes.sh" "$version"
           } > "$RUNNER_TEMP/notes.md"
           cat "$RUNNER_TEMP/notes.md"
-      # The release stays a draft until every file is there, so installed copies never read a latest release without its appcasts; then it is marked latest. A re-run finishes a draft a failed run left, uploading every file again over the one of its name; a release already published keeps its files and latest mark, and gets only the files it lacks.
+      # The release stays a draft until every file is there, so installed copies never read a latest release without its update manifest and appcasts; then it is marked latest. A re-run finishes a draft a failed run left, uploading every file again over the one of its name; a release already published keeps its files and latest mark, and gets only the files it lacks.
       - name: Publish the release
         run: tools/publish-release.sh "$TAG" "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/packages"
-      # Installed copies update from the latest release's appcasts, so it has to be a desktop (v*) release, not the older chrome-v0.1.0; tools/assert-latest.sh fails otherwise, marking the newest desktop release latest again.
+      # Installed copies update from the latest release's manifest and appcasts, so it has to be a desktop (v*) release, not the older chrome-v0.1.0; tools/assert-latest.sh fails otherwise, marking the newest desktop release latest again.
       - name: The latest release is a desktop one
         run: tools/assert-latest.sh
       # reel.nsgo.dev's structured data names the latest release's version and downloads, read when the site is built; a release made with the workflow's token starts no release event, so the website is rebuilt here.

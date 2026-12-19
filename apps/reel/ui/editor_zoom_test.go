@@ -6,13 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/zoom"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
+	"github.com/nsgo-dev/reel-app/apps/reel/zoom"
 )
 
 // openTracked opens the editor on a new recording with track as its pointer sidecar.

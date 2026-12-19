@@ -236,7 +236,7 @@ onboardingFinish: "เสร็จแล้วเริ่มอัด"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/nsgo-reel/releases"
+noticesFFmpeg: "Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releases"
 noticesNone: "Reel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม"
 
 # ---- NSGo ----
@@ -301,6 +301,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "วัตถุ"
   emojiCategorySymbols: "สัญลักษณ์"
   emojiCategoryFlags: "ธง"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value} จาก {max} ดาว"
+  listResults: "{n, plural, =0 {ไม่มีผลลัพธ์} other {# ผลลัพธ์}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "หมายเหตุ"
@@ -387,6 +391,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "กดอยู่"
   stateBusy: "ไม่ว่าง"
   spokenSeparator: " "
+  ok: "ตกลง"
+  roleTreeGrid: "ตารางแบบต้นไม้"
+  roleRowHeader: "ส่วนหัวของแถว"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "เว้นวรรค"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "ใหม่"

@@ -6,7 +6,7 @@ import (
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
 )
 
 // shipsFFmpeg reports whether Reel's build for os ships FFmpeg's libraries, through nsgo-media, as its Windows and Linux builds do; macOS records and encodes with the system's frameworks.

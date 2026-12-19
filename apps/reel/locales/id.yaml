@@ -236,7 +236,7 @@ onboardingFinish: "Selesai dan rekam"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/nsgo-reel/releases."
+noticesFFmpeg: "Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga."
 
 # ---- NSGo ----
@@ -301,6 +301,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Objek"
   emojiCategorySymbols: "Simbol"
   emojiCategoryFlags: "Bendera"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value} dari {max} bintang"
+  listResults: "{n, plural, =0 {Tidak ada hasil} other {# hasil}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Catatan"
@@ -387,6 +391,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "ditekan"
   stateBusy: "sibuk"
   spokenSeparator: ", "
+  ok: "OK"
+  roleTreeGrid: "kisi pohon"
+  roleRowHeader: "header baris"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "Spasi"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Baru"

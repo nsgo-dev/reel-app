@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // Range is a span of a recording, from Start to End, both measured from the start of the file. The zero Range, and any Range whose End is 0, runs to the end of the file.

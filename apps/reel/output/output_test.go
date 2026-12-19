@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 func TestMain(m *testing.M) { nsgotest.Main(m) }
@@ -335,8 +335,13 @@ func TestSaveUsesTheDirectoryToken(t *testing.T) {
 		t.Errorf("saved %q with token %q, want %q and no new token", got, token, want)
 	}
 
-	// A stale bookmark reopens with a new grant, which Save hands back to be stored.
-	app.PersistedDirectories["tok"] = core.Directory{Name: "Granted", Path: granted, Token: "tok2"}
+	// A stale bookmark reopens with a new grant, which Save hands back to be stored. PersistedDirectories always answers with the app's own token, so the platform's refreshed grant comes from the OpenDirectory hook.
+	app.OpenDirectory = func(token string) (core.Directory, error) {
+		if token != "tok" {
+			t.Errorf("reopened token %q, want tok", token)
+		}
+		return core.Directory{Name: "Granted", Path: granted, Token: "tok2"}, nil
+	}
 	if got, token := save(); filepath.Dir(got) != granted || token != "tok2" {
 		t.Errorf("saved %q with token %q, want in %s with token tok2", got, token, granted)
 	}

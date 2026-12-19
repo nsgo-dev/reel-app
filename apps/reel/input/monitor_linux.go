@@ -14,8 +14,8 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/x11"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/x11"
 )
 
 // The Linux monitor reads XInput 2 raw events from the root window of an X11 session, which every client may observe, and asks the server where the pointer is at each one. Under Wayland no client may observe the global pointer, so there Start returns errors.ErrUnsupported.

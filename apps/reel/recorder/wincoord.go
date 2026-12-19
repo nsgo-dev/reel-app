@@ -4,7 +4,7 @@ import (
 	"errors"
 	"math"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // This file holds the geometry the Windows recorder needs, in pure Go so its tests run on every platform: Win32 reports monitors and windows in physical pixels of the virtual desktop, NSGo places displays in points, and Windows Graphics Capture delivers each monitor's pixels with the origin at its top-left corner.

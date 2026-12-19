@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/mediafake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/outputfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/fakes/recorderfake"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/settings"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/mediafake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/outputfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/fakes/recorderfake"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
 
 // onbHarness runs a Controller with fakes whose onboarding is the real window and whose other views log what they open, as app.go wires them; it starts as app.go does.

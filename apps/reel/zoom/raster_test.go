@@ -5,7 +5,7 @@ import (
 	"image/color"
 	"testing"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // gradient returns a w×h image whose red grows to the right and green downwards, at an offset origin so that Crop must honor src.Bounds.

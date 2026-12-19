@@ -8,9 +8,9 @@ import (
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
 )
 
 // errNoStill is what a recorder claiming Caps.Still without implementing recorder.StillGrabber fails the selection with: a fault of the build, so its words are a developer's.

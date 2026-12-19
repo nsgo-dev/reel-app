@@ -3,8 +3,8 @@ package input
 import (
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/x11"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/x11"
 )
 
 // The X11 monitor's event logic, pure Go so that it is tested on every platform; monitor_linux.go feeds it.

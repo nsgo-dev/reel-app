@@ -11,9 +11,9 @@ import (
 	"github.com/nsgo-dev/nsgo/desktop"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/output"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/output"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
 )
 
 // panelModes are the mode choices in the panel's order, each with its label in tr's language and test ID.

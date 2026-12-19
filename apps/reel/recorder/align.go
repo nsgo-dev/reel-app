@@ -8,8 +8,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/input"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/input"
 )
 
 // This file holds the platform-neutral geometry of a capture: the source a region records, and the turning of what an input.Monitor saw during a recording into the sidecar's Track, with times from the movie's t=0 and positions normalized to its frame. It is pure Go so that every platform's recorder shares it and its tests run everywhere.

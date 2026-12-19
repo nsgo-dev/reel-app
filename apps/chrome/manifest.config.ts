@@ -1,4 +1,4 @@
-// The extension's manifest (Manifest V3), built by CRXJS into dist/manifest.json. Its words come from public/_locales, which tools/i18n.ts generates. The permissions are the ones ARCHITECTURE.md's Chrome extension section settles; tests/unit/manifest.test.ts keeps them to that list.
+// The extension's manifest (Manifest V3), built by CRXJS into dist/manifest.json. Its words come from public/_locales, which tools/i18n.ts generates. The permissions are the ones docs/architecture/chrome-extension.md settles; tests/unit/manifest.test.ts keeps them to that list.
 import { defineManifest } from "@crxjs/vite-plugin";
 import pkg from "./package.json" with { type: "json" };
 
@@ -26,7 +26,7 @@ export default defineManifest({
   },
   options_ui: { page: "src/options/index.html", open_in_tab: true },
   background: { service_worker: "src/background/index.ts", type: "module" },
-  // Alt+Shift+R would clash with desktop Reel's global shortcut and Chrome's reading mode on Windows and Linux; Alt+Shift+E is free on all three (ARCHITECTURE.md, Chrome extension, 6).
+  // Alt+Shift+R would clash with desktop Reel's global shortcut and Chrome's reading mode on Windows and Linux; Alt+Shift+E is free on all three (docs/architecture/chrome-findings.md, 6).
   commands: {
     "toggle-recording": {
       suggested_key: { default: "Alt+Shift+E" },

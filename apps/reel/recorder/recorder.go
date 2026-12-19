@@ -11,7 +11,7 @@ import (
 	"image"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // ErrPermission is returned, wrapped, by Start and Windows when the system refuses screen capture because the user has not granted Screen Recording to the app; the UI answers it with the permission window.

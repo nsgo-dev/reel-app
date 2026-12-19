@@ -6,7 +6,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // The camera's simulation step and the spacing of the centers it keeps; At interpolates between kept centers.

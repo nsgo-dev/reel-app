@@ -236,7 +236,7 @@ onboardingFinish: "Hoàn tất và ghi"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/nsgo-reel/releases."
+noticesFFmpeg: "Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba."
 
 # ---- NSGo ----
@@ -301,6 +301,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Đồ vật"
   emojiCategorySymbols: "Biểu tượng"
   emojiCategoryFlags: "Cờ"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value}/{max} sao"
+  listResults: "{n, plural, =0 {Không có kết quả} other {# kết quả}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Ghi chú"
@@ -387,6 +391,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "đã nhấn"
   stateBusy: "đang bận"
   spokenSeparator: ", "
+  ok: "OK"
+  roleTreeGrid: "lưới dạng cây"
+  roleRowHeader: "tiêu đề hàng"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "Dấu cách"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Mới"

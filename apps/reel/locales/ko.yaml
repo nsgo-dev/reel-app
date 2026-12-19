@@ -237,7 +237,7 @@ onboardingFinish: "완료하고 녹화"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/nsgo-reel/releases"
+noticesFFmpeg: "Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/reel-app/releases"
 noticesNone: "이 Reel 빌드에는 제3자 고지 사항이 없습니다."
 
 # ---- NSGo packages ----
@@ -302,6 +302,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "사물"
   emojiCategorySymbols: "기호"
   emojiCategoryFlags: "깃발"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "별 {max}개 중 {value}개"
+  listResults: "{n, plural, =0 {결과 없음} other {결과 #개}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "참고"
@@ -388,6 +392,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "눌림"
   stateBusy: "사용 중"
   spokenSeparator: ", "
+  ok: "확인"
+  roleTreeGrid: "트리 그리드"
+  roleRowHeader: "행 머리글"
+  keyEnter: "Enter"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Del"
+  keyHome: "Home"
+  keyEnd: "End"
+  keyPageUp: "PgUp"
+  keyPageDown: "PgDn"
+  keySpace: "스페이스"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "새 항목 있음"

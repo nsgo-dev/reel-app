@@ -14,7 +14,7 @@ import (
 
 	"github.com/godbus/dbus/v5"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/internal/portalmsg"
+	"github.com/nsgo-dev/reel-app/apps/reel/internal/portalmsg"
 )
 
 const (

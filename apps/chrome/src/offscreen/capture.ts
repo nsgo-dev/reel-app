@@ -1,4 +1,4 @@
-// Opens the streams a recording captures, in the offscreen document (ARCHITECTURE.md, Chrome extension, 1–3).
+// Opens the streams a recording captures, in the offscreen document (docs/architecture/chrome-findings.md, 1–3).
 import type { TabSize } from "../shared/messages";
 
 // The longest edge a tab is recorded at: a page larger than this in device pixels is scaled down to it.

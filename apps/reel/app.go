@@ -10,16 +10,17 @@ import (
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/gif/export"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/locales"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/media"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/output"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/recorder"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/ui"
+	"github.com/nsgo-dev/reel-app/apps/reel/gif/export"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
+	"github.com/nsgo-dev/reel-app/apps/reel/media"
+	"github.com/nsgo-dev/reel-app/apps/reel/output"
+	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
+	"github.com/nsgo-dev/reel-app/apps/reel/ui"
 )
 
 // main runs Reel on this platform's recorder and media reader, with no Dock icon.
 func main() {
+	useUpdaterHTTP()
 	nsgo.Run(App(ui.Deps{Recorder: recorder.New(), Media: media.New()}), nsgo.HideDock())
 }
 

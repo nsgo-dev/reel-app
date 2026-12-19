@@ -16,8 +16,8 @@ import (
 
 	"github.com/nsgo-dev/nsgo-media/mediafile"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/zoom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/zoom"
 )
 
 // New returns the Media of Windows and Linux, on NSGo Media's FFmpeg libraries (mediafile), which nsgo build ships beside the app.

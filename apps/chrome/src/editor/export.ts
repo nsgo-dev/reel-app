@@ -57,7 +57,7 @@ export async function probe(file: Blob): Promise<Probe> {
 // The codecs an export is written with, null for a track left out.
 export type Codecs = { video: VideoCodec; audio: AudioCodec | null };
 
-// The codecs each format tries, in order: MP4 is H.264 where the browser can encode it, else VP9, with AAC, else Opus (Chrome on Linux has no AAC encoder, ARCHITECTURE.md, Chrome extension, 5); WebM is VP9 or VP8 with Opus.
+// The codecs each format tries, in order: MP4 is H.264 where the browser can encode it, else VP9, with AAC, else Opus (Chrome on Linux has no AAC encoder, docs/architecture/chrome-findings.md, 5); WebM is VP9 or VP8 with Opus.
 const VIDEO_CODECS: Record<Exclude<Format, "gif">, VideoCodec[]> = { mp4: ["avc", "vp9"], webm: ["vp9", "vp8"] };
 const AUDIO_CODECS: Record<Exclude<Format, "gif">, AudioCodec[]> = { mp4: ["aac", "opus"], webm: ["opus"] };
 

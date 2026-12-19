@@ -236,7 +236,7 @@ onboardingFinish: "Termina e registra"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/nsgo-reel/releases."
+noticesFFmpeg: "Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Questa build di Reel non elenca avvisi di terze parti."
 
 # ---- NSGo ----
@@ -301,6 +301,10 @@ github.com/nsgo-dev/nsgo/base/locales:
   emojiCategoryObjects: "Oggetti"
   emojiCategorySymbols: "Simboli"
   emojiCategoryFlags: "Bandiere"
+  calendarWeekdayName: "{d, date, ::EEEE}"
+  calendarDay: "{d, date, ::yMMMMEEEEd}"
+  ratingValue: "{value} stelle su {max}"
+  listResults: "{n, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Nota"
@@ -387,6 +391,19 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   statePressed: "premuto"
   stateBusy: "occupato"
   spokenSeparator: ", "
+  ok: "OK"
+  roleTreeGrid: "griglia ad albero"
+  roleRowHeader: "intestazione di riga"
+  keyEnter: "Invio"
+  keyEscape: "Esc"
+  keyTab: "Tab"
+  keyBackspace: "Backspace"
+  keyDelete: "Canc"
+  keyHome: "Home"
+  keyEnd: "Fine"
+  keyPageUp: "PagSu"
+  keyPageDown: "PagGiù"
+  keySpace: "Spazio"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Nuovo"

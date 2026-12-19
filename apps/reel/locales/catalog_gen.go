@@ -10,7 +10,10 @@ import (
 	"github.com/nsgo-dev/nsgo/i18n"
 	mobilelocales "github.com/nsgo-dev/nsgo/mobile/locales"
 	updaterlocales "github.com/nsgo-dev/nsgo/updater/locales"
+	"maps"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -131,6 +134,34 @@ func init() {
 			}
 			return b.String()
 		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " von " + i18n.FormatNumber("de", float64(max_)) + " Sternen"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Keine Ergebnisse")
+			default:
+				switch i18n.Cardinal("de", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("de", float64(n)))
+					b.WriteString(" Ergebnis")
+				default:
+					b.WriteString(i18n.FormatNumber("de", float64(n)))
+					b.WriteString(" Ergebnisse")
+				}
+			}
+			return b.String()
+		},
 	})
 	baselocales.Supply("es", baselocales.Translation{
 		Texts: map[string]string{
@@ -233,6 +264,34 @@ func init() {
 			default:
 				b.WriteString(i18n.FormatNumber("es", float64(edges)))
 				b.WriteString(" aristas")
+			}
+			return b.String()
+		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " de " + i18n.FormatNumber("es", float64(max_)) + " estrellas"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Sin resultados")
+			default:
+				switch i18n.Cardinal("es", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("es", float64(n)))
+					b.WriteString(" resultado")
+				default:
+					b.WriteString(i18n.FormatNumber("es", float64(n)))
+					b.WriteString(" resultados")
+				}
 			}
 			return b.String()
 		},
@@ -341,6 +400,34 @@ func init() {
 			}
 			return b.String()
 		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " étoiles sur " + i18n.FormatNumber("fr", float64(max_))
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Aucun résultat")
+			default:
+				switch i18n.Cardinal("fr", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("fr", float64(n)))
+					b.WriteString(" résultat")
+				default:
+					b.WriteString(i18n.FormatNumber("fr", float64(n)))
+					b.WriteString(" résultats")
+				}
+			}
+			return b.String()
+		},
 	})
 	baselocales.Supply("id", baselocales.Translation{
 		Texts: map[string]string{
@@ -434,6 +521,31 @@ func init() {
 			default:
 				b.WriteString(i18n.FormatNumber("id", float64(edges)))
 				b.WriteString(" sisi")
+			}
+			return b.String()
+		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("id"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("id"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " dari " + i18n.FormatNumber("id", float64(max_)) + " bintang"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Tidak ada hasil")
+			default:
+				switch i18n.Cardinal("id", float64(n)) {
+				default:
+					b.WriteString(i18n.FormatNumber("id", float64(n)))
+					b.WriteString(" hasil")
+				}
 			}
 			return b.String()
 		},
@@ -539,6 +651,34 @@ func init() {
 			default:
 				b.WriteString(i18n.FormatNumber("it", float64(edges)))
 				b.WriteString(" archi")
+			}
+			return b.String()
+		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("it"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("it"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " stelle su " + i18n.FormatNumber("it", float64(max_))
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Nessun risultato")
+			default:
+				switch i18n.Cardinal("it", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("it", float64(n)))
+					b.WriteString(" risultato")
+				default:
+					b.WriteString(i18n.FormatNumber("it", float64(n)))
+					b.WriteString(" risultati")
+				}
 			}
 			return b.String()
 		},
@@ -738,6 +878,32 @@ func init() {
 			}
 			return b.String()
 		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return "별 " + i18n.FormatNumber("ko", float64(max_)) + "개 중 " + value + "개"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("결과 없음")
+			default:
+				switch i18n.Cardinal("ko", float64(n)) {
+				default:
+					b.WriteString("결과 ")
+					b.WriteString(i18n.FormatNumber("ko", float64(n)))
+					b.WriteString("개")
+				}
+			}
+			return b.String()
+		},
 	})
 	baselocales.Supply("pl", baselocales.Translation{
 		Texts: map[string]string{
@@ -861,6 +1027,40 @@ func init() {
 			}
 			return b.String()
 		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pl"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pl"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " z " + i18n.FormatNumber("pl", float64(max_)) + " gwiazdek"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Brak wyników")
+			default:
+				switch i18n.Cardinal("pl", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("pl", float64(n)))
+					b.WriteString(" wynik")
+				case i18n.Few:
+					b.WriteString(i18n.FormatNumber("pl", float64(n)))
+					b.WriteString(" wyniki")
+				case i18n.Many:
+					b.WriteString(i18n.FormatNumber("pl", float64(n)))
+					b.WriteString(" wyników")
+				default:
+					b.WriteString(i18n.FormatNumber("pl", float64(n)))
+					b.WriteString(" wyniku")
+				}
+			}
+			return b.String()
+		},
 	})
 	baselocales.Supply("pt-BR", baselocales.Translation{
 		Texts: map[string]string{
@@ -963,6 +1163,34 @@ func init() {
 			default:
 				b.WriteString(i18n.FormatNumber("pt-BR", float64(edges)))
 				b.WriteString(" arestas")
+			}
+			return b.String()
+		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " de " + i18n.FormatNumber("pt-BR", float64(max_)) + " estrelas"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Nenhum resultado")
+			default:
+				switch i18n.Cardinal("pt-BR", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("pt-BR", float64(n)))
+					b.WriteString(" resultado")
+				default:
+					b.WriteString(i18n.FormatNumber("pt-BR", float64(n)))
+					b.WriteString(" resultados")
+				}
 			}
 			return b.String()
 		},
@@ -1089,6 +1317,40 @@ func init() {
 			}
 			return b.String()
 		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " из " + i18n.FormatNumber("ru", float64(max_)) + " звёзд"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Нет результатов")
+			default:
+				switch i18n.Cardinal("ru", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("ru", float64(n)))
+					b.WriteString(" результат")
+				case i18n.Few:
+					b.WriteString(i18n.FormatNumber("ru", float64(n)))
+					b.WriteString(" результата")
+				case i18n.Many:
+					b.WriteString(i18n.FormatNumber("ru", float64(n)))
+					b.WriteString(" результатов")
+				default:
+					b.WriteString(i18n.FormatNumber("ru", float64(n)))
+					b.WriteString(" результата")
+				}
+			}
+			return b.String()
+		},
 	})
 	baselocales.Supply("th", baselocales.Translation{
 		Texts: map[string]string{
@@ -1182,6 +1444,31 @@ func init() {
 			default:
 				b.WriteString(i18n.FormatNumber("th", float64(edges)))
 				b.WriteString(" เส้นเชื่อม")
+			}
+			return b.String()
+		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("th"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("th"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + " จาก " + i18n.FormatNumber("th", float64(max_)) + " ดาว"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("ไม่มีผลลัพธ์")
+			default:
+				switch i18n.Cardinal("th", float64(n)) {
+				default:
+					b.WriteString(i18n.FormatNumber("th", float64(n)))
+					b.WriteString(" ผลลัพธ์")
+				}
 			}
 			return b.String()
 		},
@@ -1290,6 +1577,34 @@ func init() {
 			}
 			return b.String()
 		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("tr"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("tr"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return i18n.FormatNumber("tr", float64(max_)) + " yıldız üzerinden " + value
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Sonuç yok")
+			default:
+				switch i18n.Cardinal("tr", float64(n)) {
+				case i18n.One:
+					b.WriteString(i18n.FormatNumber("tr", float64(n)))
+					b.WriteString(" sonuç")
+				default:
+					b.WriteString(i18n.FormatNumber("tr", float64(n)))
+					b.WriteString(" sonuç")
+				}
+			}
+			return b.String()
+		},
 	})
 	baselocales.Supply("vi", baselocales.Translation{
 		Texts: map[string]string{
@@ -1383,6 +1698,31 @@ func init() {
 			default:
 				b.WriteString(i18n.FormatNumber("vi", float64(edges)))
 				b.WriteString(" cạnh")
+			}
+			return b.String()
+		},
+		CalendarWeekdayName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("vi"), d, i18n.DateOptions{Skeleton: "EEEE"})
+		},
+		CalendarDay: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("vi"), d, i18n.DateOptions{Skeleton: "yMMMMEEEEd"})
+		},
+		RatingValue: func(value string, max_ int) string {
+			return value + "/" + i18n.FormatNumber("vi", float64(max_)) + " sao"
+		},
+		ListResults: func(n int) string {
+			var b strings.Builder
+			switch {
+			case n == 0:
+				b.WriteString("Không có kết quả")
+			default:
+				switch i18n.Cardinal("vi", float64(n)) {
+				default:
+					b.WriteString(i18n.FormatNumber("vi", float64(n)))
+					b.WriteString(" kết quả")
+				}
 			}
 			return b.String()
 		},
@@ -1682,6 +2022,19 @@ func init() {
 			"statePressed":                   "gedrückt",
 			"stateBusy":                      "beschäftigt",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "Baumraster",
+			"roleRowHeader":                  "Zeilenkopf",
+			"keyEnter":                       "Eingabe",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Rücktaste",
+			"keyDelete":                      "Entf",
+			"keyHome":                        "Pos1",
+			"keyEnd":                         "Ende",
+			"keyPageUp":                      "Bild auf",
+			"keyPageDown":                    "Bild ab",
+			"keySpace":                       "Leertaste",
 		},
 		AboutApp: func(app string) string {
 			return "Über " + app
@@ -1775,6 +2128,19 @@ func init() {
 			"statePressed":                   "pulsado",
 			"stateBusy":                      "ocupado",
 			"spokenSeparator":                ", ",
+			"ok":                             "Aceptar",
+			"roleTreeGrid":                   "cuadrícula de árbol",
+			"roleRowHeader":                  "encabezado de fila",
+			"keyEnter":                       "Intro",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Retroceso",
+			"keyDelete":                      "Supr",
+			"keyHome":                        "Inicio",
+			"keyEnd":                         "Fin",
+			"keyPageUp":                      "RePág",
+			"keyPageDown":                    "AvPág",
+			"keySpace":                       "Espacio",
 		},
 		AboutApp: func(app string) string {
 			return "Acerca de " + app
@@ -1868,6 +2234,19 @@ func init() {
 			"statePressed":                   "enfoncé",
 			"stateBusy":                      "occupé",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "grille arborescente",
+			"roleRowHeader":                  "en-tête de ligne",
+			"keyEnter":                       "Entrée",
+			"keyEscape":                      "Échap",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Retour arrière",
+			"keyDelete":                      "Suppr",
+			"keyHome":                        "Début",
+			"keyEnd":                         "Fin",
+			"keyPageUp":                      "Pg préc",
+			"keyPageDown":                    "Pg suiv",
+			"keySpace":                       "Espace",
 		},
 		AboutApp: func(app string) string {
 			return "À propos de " + app
@@ -1961,6 +2340,19 @@ func init() {
 			"statePressed":                   "ditekan",
 			"stateBusy":                      "sibuk",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "kisi pohon",
+			"roleRowHeader":                  "header baris",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "Spasi",
 		},
 		AboutApp: func(app string) string {
 			return "Tentang " + app
@@ -2054,6 +2446,19 @@ func init() {
 			"statePressed":                   "premuto",
 			"stateBusy":                      "occupato",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "griglia ad albero",
+			"roleRowHeader":                  "intestazione di riga",
+			"keyEnter":                       "Invio",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Canc",
+			"keyHome":                        "Home",
+			"keyEnd":                         "Fine",
+			"keyPageUp":                      "PagSu",
+			"keyPageDown":                    "PagGiù",
+			"keySpace":                       "Spazio",
 		},
 		AboutApp: func(app string) string {
 			return "Informazioni su " + app
@@ -2240,6 +2645,19 @@ func init() {
 			"statePressed":                   "눌림",
 			"stateBusy":                      "사용 중",
 			"spokenSeparator":                ", ",
+			"ok":                             "확인",
+			"roleTreeGrid":                   "트리 그리드",
+			"roleRowHeader":                  "행 머리글",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "스페이스",
 		},
 		AboutApp: func(app string) string {
 			return app + "에 관하여"
@@ -2333,6 +2751,19 @@ func init() {
 			"statePressed":                   "wciśnięte",
 			"stateBusy":                      "zajęte",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "siatka drzewa",
+			"roleRowHeader":                  "nagłówek wiersza",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "Spacja",
 		},
 		AboutApp: func(app string) string {
 			return app + " – informacje"
@@ -2426,6 +2857,19 @@ func init() {
 			"statePressed":                   "pressionado",
 			"stateBusy":                      "ocupado",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "grade de árvore",
+			"roleRowHeader":                  "cabeçalho de linha",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "Espaço",
 		},
 		AboutApp: func(app string) string {
 			return "Sobre " + app
@@ -2519,6 +2963,19 @@ func init() {
 			"statePressed":                   "нажато",
 			"stateBusy":                      "занято",
 			"spokenSeparator":                ", ",
+			"ok":                             "ОК",
+			"roleTreeGrid":                   "древовидная таблица",
+			"roleRowHeader":                  "заголовок строки",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "Пробел",
 		},
 		AboutApp: func(app string) string {
 			return "О программе " + app
@@ -2612,6 +3069,19 @@ func init() {
 			"statePressed":                   "กดอยู่",
 			"stateBusy":                      "ไม่ว่าง",
 			"spokenSeparator":                " ",
+			"ok":                             "ตกลง",
+			"roleTreeGrid":                   "ตารางแบบต้นไม้",
+			"roleRowHeader":                  "ส่วนหัวของแถว",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "เว้นวรรค",
 		},
 		AboutApp: func(app string) string {
 			return "เกี่ยวกับ " + app
@@ -2705,6 +3175,19 @@ func init() {
 			"statePressed":                   "basılı",
 			"stateBusy":                      "meşgul",
 			"spokenSeparator":                ", ",
+			"ok":                             "Tamam",
+			"roleTreeGrid":                   "ağaç ızgara",
+			"roleRowHeader":                  "satır başlığı",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "Boşluk",
 		},
 		AboutApp: func(app string) string {
 			return app + " Hakkında"
@@ -2798,6 +3281,19 @@ func init() {
 			"statePressed":                   "đã nhấn",
 			"stateBusy":                      "đang bận",
 			"spokenSeparator":                ", ",
+			"ok":                             "OK",
+			"roleTreeGrid":                   "lưới dạng cây",
+			"roleRowHeader":                  "tiêu đề hàng",
+			"keyEnter":                       "Enter",
+			"keyEscape":                      "Esc",
+			"keyTab":                         "Tab",
+			"keyBackspace":                   "Backspace",
+			"keyDelete":                      "Del",
+			"keyHome":                        "Home",
+			"keyEnd":                         "End",
+			"keyPageUp":                      "PgUp",
+			"keyPageDown":                    "PgDn",
+			"keySpace":                       "Dấu cách",
 		},
 		AboutApp: func(app string) string {
 			return "Giới thiệu về " + app
@@ -3563,24 +4059,37 @@ func init() {
 type Messages struct {
 	lang, hc string
 	mark     bool
+	overlay  *i18n.Overlay
 }
 
 // In returns the messages in the catalog's language that suits locale
 // best, as zh-Hant suits zh-TW, else in the source language.
 func In(locale string) Messages { return Messages{lang: Catalog.Match(locale)} }
 
-// For returns the messages in the language the app shows under cx
-// (i18n.Language), their times as the user reads them; a binding that
-// says them follows both as they change.
-func For(cx *core.Scope) Messages {
-	msgs := In(i18n.Language(cx))
-	msgs.hc = cx.Env().LocaleSettings().HourCycle
+// In returns the messages in the catalog's language that suits locale
+// best, keeping msgs's surface overrides and hour cycle.
+func (msgs Messages) In(locale string) Messages {
+	msgs.lang = Catalog.MatchOverlay(msgs.overlay, locale)
 	return msgs
 }
 
+// For returns the messages in the language the app shows under cx
+// (i18n.Language), their times as the user reads them; a binding that
+// says them follows both as they change.
+//
+//go:noinline
+func For(cx *core.Scope) Messages {
+	overlay := Catalog.Overlay(cx)
+	return Messages{
+		lang:    Catalog.MatchFor(cx, i18n.Language(cx)),
+		hc:      cx.Env().LocaleSettings().HourCycle,
+		overlay: overlay,
+	}
+}
+
 // Parameters names the parameters of each message that has some, by
-// its method, for the TSX declarations of the messages
-// (tsx.RegisterMessages).
+// its method, for code that calls the messages by name, such as a
+// binding that declares them to another language.
 var Parameters = map[string][]string{
 	"NoticeSaved":                 {"folder"},
 	"NoticeDiscarded":             {"duration"},
@@ -3690,7 +4199,9 @@ type Translation struct {
 	OnboardingStepOf            func(step int, count int) string
 }
 
-var supplied = map[string]Translation{}
+var supplyMu sync.Mutex
+
+var supplied atomic.Pointer[map[string]Translation]
 
 // The indexes of the messages without arguments in the tables.
 const (
@@ -4019,5139 +4530,243 @@ var keyOfText = [numTexts]string{
 }
 
 // textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts(""+
-	"Reel"+
-	"Cancel"+
-	"Record"+
-	"Esc"+
-	"Space"+
-	"Aspect ratio"+
-	"Free"+
-	"Copied"+
-	"Undo"+
-	"HEVC isn't available on this computer, so Reel records in H.264"+
-	"The recording stopped unexpectedly. What was recorded is kept."+
-	"The system didn't allow Reel to record the screen."+
-	"There is no display to record."+
-	"Reel can't record because it found no video encoder on this system."+
-	"OK"+
-	"Choose what to record"+
-	"Drag anywhere for a new selection"+
-	"Drag inside to move · drag corners to resize"+
-	"Ratio locks the shape"+
-	"Move the pointer to highlight a window, click to record"+
-	"Click a screen to choose it, or press Space"+
-	"Recording · Region"+
-	"Recording · Screen"+
-	"Start now"+
-	"Recording options"+
-	"Countdown"+
-	"Countdown: off"+
-	"Show Pointer"+
-	"Pointer: shown"+
-	"Pointer: hidden"+
-	"Choose a Region"+
-	"Drag to choose a region"+
-	"Frozen screen to choose a region on"+
-	"Reel · Starting"+
-	"Reel · Stopping"+
-	"Reel · Exporting"+
-	"Stop recording"+
-	"Exporting"+
-	"Settings…"+
-	"Quit Reel"+
-	"Stop"+
-	"Restart"+
-	"Discard"+
-	"Record Region"+
-	"Record Screen"+
-	"Record Window"+
-	"Open Last Recording"+
-	"Reel quick panel"+
-	"Start Recording"+
-	"What to record"+
-	"Screen"+
-	"Window"+
-	"Region"+
-	"Recent"+
-	"No recordings yet"+
-	"Copy file"+
-	"Settings"+
-	"Quit"+
-	"Just now"+
-	"Yesterday"+
-	"Reel Settings"+
-	"General"+
-	"Language"+
-	"System"+
-	"Video"+
-	"Frame rate"+
-	"Countdown"+
-	"Off"+
-	"Video codec"+
-	"While recording"+
-	"Show pointer"+
-	"Include the pointer in recordings"+
-	"Highlight clicks"+
-	"A ring appears where you click"+
-	"Not available on this system"+
-	"Shortcut"+
-	"Start / stop recording"+
-	"Mark a zoom"+
-	"While recording, zoom in on the pointer"+
-	"Type a shortcut"+
-	"None"+
-	"No shortcut"+
-	"Remove shortcut"+
-	"Another app uses this shortcut"+
-	"Zoom"+
-	"Auto-zoom on clicks"+
-	"Zoom in where you click in new recordings"+
-	"Zoom level"+
-	"Saving"+
-	"Save to"+
-	"Default"+
-	"Choose…"+
-	"Save Recordings To"+
-	"Choose"+
-	"Default format"+
-	"GIF frame rate"+
-	"GIF size"+
-	"About"+
-	"Acknowledgements"+
-	"Open source software Reel uses"+
-	"Show"+
-	"Recording title"+
-	"Preview"+
-	"Timeline"+
-	"Trim start"+
-	"Trim end"+
-	"Drag the handles to trim · click the track to seek"+
-	"Format"+
-	"Discard"+
-	"Save As…"+
-	"Copy"+
-	"Save"+
-	"Exporting"+
-	"Recording discarded"+
-	"Copied — paste anywhere"+
-	"The preview needs GStreamer's H.264 decoder: install gst-libav (gstreamer1.0-libav on Debian and Ubuntu). Saving and exporting still work."+
-	"Zoom track"+
-	"Zoom start"+
-	"Zoom end"+
-	"Remove zoom"+
-	"Zoom removed"+
-	"Add zoom at playhead"+
-	"Recording controls"+
-	"Stop and save"+
-	"Collapse"+
-	"Show recording controls"+
-	"Move recording controls"+
-	"Starting recording"+
-	"Stopping recording"+
-	"Recording"+
-	"Zoom marked"+
-	"Welcome to Reel"+
-	"Welcome"+
-	"Screen Recording"+
-	"Shortcut"+
-	"Grant one permission and you're ready to record."+
-	"Get started"+
-	"Reel recording a region of a window"+
-	"Allow screen recording"+
-	"Turn on Reel in System Settings › Privacy & Security › Screen Recording, then reopen Reel."+
-	"Open System Settings"+
-	"I've turned it on"+
-	"Turned on"+
-	"Restart Reel"+
-	"Waiting for you to turn it on in System Settings…"+
-	"Reel can record the screen"+
-	"macOS applies it once Reel reopens."+
-	"Meeting app"+
-	"Browser"+
-	"Remember this shortcut"+
-	"Press it in any app to start a region recording."+
-	"No shortcut is set."+
-	"Change shortcut"+
-	"Back"+
-	"Next"+
-	"Finish and record"+
-	"Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"This build of Reel lists no third-party notices.",
+var textsEn = i18n.NewTexts("ReelCancelRecordEscSpaceAspect ratioFreeCopiedUndoHEVC isn't available on this computer, so Reel records in H.264The recording stopped unexpectedly. What was recorded is kept.The system didn't allow Reel to record the screen.There is no display to record.Reel can't record because it found no video encoder on this system.OKChoose what to recordDrag anywhere for a new selectionDrag inside to move · drag corners to resizeRatio locks the shapeMove the pointer to highlight a window, click to recordClick a screen to choose it, or press SpaceRecording · RegionRecording · ScreenStart nowRecording optionsCountdownCountdown: offShow PointerPointer: shownPointer: hiddenChoose a RegionDrag to choose a regionFrozen screen to choose a region onReel · StartingReel · StoppingReel · ExportingStop recordingExportingSettings…Quit ReelStopRestartDiscardRecord RegionRecord ScreenRecord WindowOpen Last RecordingReel quick panelStart RecordingWhat to recordScreenWindowRegionRecentNo recordings yetCopy fileSettingsQuitJust nowYesterdayReel SettingsGeneralLanguageSystemVideoFrame rateCountdownOffVideo codecWhile recordingShow pointerInclude the pointer in recordingsHighlight clicksA ring appears where you clickNot available on this systemShortcutStart / stop recordingMark a zoomWhile recording, zoom in on the pointerType a shortcutNoneNo shortcutRemove shortcutAnother app uses this shortcutZoomAuto-zoom on clicksZoom in where you click in new recordingsZoom levelSavingSave toDefaultChoose…Save Recordings ToChooseDefault formatGIF frame rateGIF sizeAboutAcknowledgementsOpen source software Reel usesShowRecording titlePreviewTimelineTrim startTrim endDrag the handles to trim · click the track to seekFormatDiscardSave As…CopySaveExportingRecording discardedCopied — paste anywhereThe preview needs GStreamer's H.264 decoder: install gst-libav (gstreamer1.0-libav on Debian and Ubuntu). Saving and exporting still work.Zoom trackZoom startZoom endRemove zoomZoom removedAdd zoom at playheadRecording controlsStop and saveCollapseShow recording controlsMove recording controlsStarting recordingStopping recordingRecordingZoom markedWelcome to ReelWelcomeScreen RecordingShortcutGrant one permission and you're ready to record.Get startedReel recording a region of a windowAllow screen recordingTurn on Reel in System Settings › Privacy & Security › Screen Recording, then reopen Reel.Open System SettingsI've turned it onTurned onRestart ReelWaiting for you to turn it on in System Settings…Reel can record the screenmacOS applies it once Reel reopens.Meeting appBrowserRemember this shortcutPress it in any app to start a region recording.No shortcut is set.Change shortcutBackNextFinish and recordReel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases.This build of Reel lists no third-party notices.",
 	[]uint16{
-		4,
-		6,
-		6,
-		3,
-		5,
-		12,
-		4,
-		6,
-		4,
-		63,
-		62,
-		50,
-		30,
-		67,
-		2,
-		21,
-		33,
-		45,
-		21,
-		55,
-		43,
-		19,
-		19,
-		9,
-		17,
-		9,
-		14,
-		12,
-		14,
-		15,
-		15,
-		23,
-		35,
-		16,
-		16,
-		17,
-		14,
-		9,
-		11,
-		9,
-		4,
-		7,
-		7,
-		13,
-		13,
-		13,
-		19,
-		16,
-		15,
-		14,
-		6,
-		6,
-		6,
-		6,
-		17,
-		9,
-		8,
-		4,
-		8,
-		9,
-		13,
-		7,
-		8,
-		6,
-		5,
-		10,
-		9,
-		3,
-		11,
-		15,
-		12,
-		33,
-		16,
-		30,
-		28,
-		8,
-		22,
-		11,
-		39,
-		15,
-		4,
-		11,
-		15,
-		30,
-		4,
-		19,
-		41,
-		10,
-		6,
-		7,
-		7,
-		9,
-		18,
-		6,
-		14,
-		14,
-		8,
-		5,
-		16,
-		30,
-		4,
-		15,
-		7,
-		8,
-		10,
-		8,
-		51,
-		6,
-		7,
-		10,
-		4,
-		4,
-		9,
-		19,
-		25,
-		138,
-		10,
-		10,
-		8,
-		11,
-		12,
-		20,
-		18,
-		13,
-		8,
-		23,
-		23,
-		18,
-		18,
-		9,
-		11,
-		15,
-		7,
-		16,
-		8,
-		48,
-		11,
-		35,
-		22,
-		94,
-		20,
-		17,
-		9,
-		12,
-		51,
-		26,
-		35,
-		11,
-		7,
-		22,
-		48,
-		19,
-		15,
-		4,
-		4,
-		17,
-		632,
-		48,
+		4, 6, 6, 3, 5, 12, 4, 6, 4, 63, 62, 50, 30, 67, 2, 21,
+		33, 45, 21, 55, 43, 19, 19, 9, 17, 9, 14, 12, 14, 15, 15, 23,
+		35, 16, 16, 17, 14, 9, 11, 9, 4, 7, 7, 13, 13, 13, 19, 16,
+		15, 14, 6, 6, 6, 6, 17, 9, 8, 4, 8, 9, 13, 7, 8, 6,
+		5, 10, 9, 3, 11, 15, 12, 33, 16, 30, 28, 8, 22, 11, 39, 15,
+		4, 11, 15, 30, 4, 19, 41, 10, 6, 7, 7, 9, 18, 6, 14, 14,
+		8, 5, 16, 30, 4, 15, 7, 8, 10, 8, 51, 6, 7, 10, 4, 4,
+		9, 19, 25, 138, 10, 10, 8, 11, 12, 20, 18, 13, 8, 23, 23, 18,
+		18, 9, 11, 15, 7, 16, 8, 48, 11, 35, 22, 94, 20, 17, 9, 12,
+		51, 26, 35, 11, 7, 22, 48, 19, 15, 4, 4, 17, 631, 48,
 	})
 
 // textsDe are the messages without arguments in de.
-var textsDe = i18n.NewTexts(""+
-	"Reel"+
-	"Abbrechen"+
-	"Aufnehmen"+
-	"Esc"+
-	"Leertaste"+
-	"Seitenverhältnis"+
-	"Frei"+
-	"Kopiert"+
-	"Rückgängig"+
-	"HEVC ist auf diesem Computer nicht verfügbar, Reel nimmt in H.264 auf"+
-	"Die Aufnahme wurde unerwartet beendet. Das Aufgenommene bleibt erhalten."+
-	"Das System hat Reel die Bildschirmaufnahme nicht erlaubt."+
-	"Es ist kein Bildschirm zum Aufnehmen vorhanden."+
-	"Reel kann nicht aufnehmen, weil auf diesem System kein Video-Encoder gefunden wurde."+
-	"OK"+
-	"Wähle, was du aufnehmen willst"+
-	"Irgendwo ziehen für neue Auswahl"+
-	"Innen ziehen zum Verschieben · Ecken zum Skalieren"+
-	"Verhältnis fixiert die Form"+
-	"Zeiger auf ein Fenster bewegen, zum Aufnehmen klicken"+
-	"Bildschirm anklicken oder Leertaste drücken"+
-	"Aufnahme · Bereich"+
-	"Aufnahme · Bildschirm"+
-	"Jetzt starten"+
-	"Aufnahmeoptionen"+
-	"Countdown"+
-	"Countdown: aus"+
-	"Zeiger anzeigen"+
-	"Zeiger: sichtbar"+
-	"Zeiger: ausgeblendet"+
-	"Bereich wählen"+
-	"Ziehen, um einen Bereich zu wählen"+
-	"Eingefrorener Bildschirm zur Bereichsauswahl"+
-	"Reel · Startet"+
-	"Reel · Stoppt"+
-	"Reel · Exportiert"+
-	"Aufnahme stoppen"+
-	"Exportiert"+
-	"Einstellungen …"+
-	"Reel beenden"+
-	"Stopp"+
-	"Neustart"+
-	"Verwerfen"+
-	"Bereich aufnehmen"+
-	"Bildschirm aufnehmen"+
-	"Fenster aufnehmen"+
-	"Letzte Aufnahme öffnen"+
-	"Reel-Schnellpanel"+
-	"Aufnahme starten"+
-	"Was aufnehmen"+
-	"Bildschirm"+
-	"Fenster"+
-	"Bereich"+
-	"Zuletzt"+
-	"Noch keine Aufnahmen"+
-	"Datei kopieren"+
-	"Einstellungen"+
-	"Beenden"+
-	"Gerade eben"+
-	"Gestern"+
-	"Reel-Einstellungen"+
-	"Allgemein"+
-	"Sprache"+
-	"System"+
-	"Video"+
-	"Bildrate"+
-	"Countdown"+
-	"Aus"+
-	"Videocodec"+
-	"Während der Aufnahme"+
-	"Zeiger anzeigen"+
-	"Den Zeiger mit aufnehmen"+
-	"Klicks hervorheben"+
-	"Ein Ring erscheint, wo du klickst"+
-	"Auf diesem System nicht verfügbar"+
-	"Kurzbefehl"+
-	"Aufnahme starten/stoppen"+
-	"Zoom markieren"+
-	"Während der Aufnahme auf den Zeiger zoomen"+
-	"Tasten drücken"+
-	"Keiner"+
-	"Kein Kurzbefehl"+
-	"Kurzbefehl entfernen"+
-	"Eine andere App nutzt diesen Kurzbefehl"+
-	"Zoom"+
-	"Auto-Zoom bei Klicks"+
-	"In neuen Aufnahmen dorthin zoomen, wo du klickst"+
-	"Zoomstufe"+
-	"Speichern"+
-	"Speichern in"+
-	"Standard"+
-	"Wählen …"+
-	"Aufnahmen speichern in"+
-	"Wählen"+
-	"Standardformat"+
-	"GIF-Bildrate"+
-	"GIF-Größe"+
-	"Über"+
-	"Danksagungen"+
-	"Open-Source-Software, die Reel nutzt"+
-	"Anzeigen"+
-	"Titel der Aufnahme"+
-	"Vorschau"+
-	"Zeitleiste"+
-	"Anfang trimmen"+
-	"Ende trimmen"+
-	"Griffe ziehen zum Trimmen · Spur anklicken zum Springen"+
-	"Format"+
-	"Verwerfen"+
-	"Speichern unter …"+
-	"Kopieren"+
-	"Speichern"+
-	"Exportiert"+
-	"Aufnahme verworfen"+
-	"Kopiert – überall einsetzen"+
-	"Die Vorschau braucht den H.264-Decoder von GStreamer: Installiere gst-libav (gstreamer1.0-libav unter Debian und Ubuntu). Speichern und Exportieren funktionieren weiterhin."+
-	"Zoomspur"+
-	"Zoomanfang"+
-	"Zoomende"+
-	"Zoom entfernen"+
-	"Zoom entfernt"+
-	"Zoom am Abspielkopf hinzufügen"+
-	"Aufnahmesteuerung"+
-	"Stoppen und speichern"+
-	"Einklappen"+
-	"Aufnahmesteuerung anzeigen"+
-	"Aufnahmesteuerung verschieben"+
-	"Aufnahme startet"+
-	"Aufnahme wird gestoppt"+
-	"Aufnahme läuft"+
-	"Zoom markiert"+
-	"Willkommen bei Reel"+
-	"Willkommen"+
-	"Bildschirmaufnahme"+
-	"Kurzbefehl"+
-	"Erteile eine Berechtigung, und schon kannst du aufnehmen."+
-	"Los geht’s"+
-	"Reel nimmt einen Bereich eines Fensters auf"+
-	"Bildschirmaufnahme erlauben"+
-	"Aktiviere Reel unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirmaufnahme und öffne Reel dann erneut."+
-	"Systemeinstellungen öffnen"+
-	"Ich habe es aktiviert"+
-	"Aktiviert"+
-	"Reel neu starten"+
-	"Warte, bis du es in den Systemeinstellungen aktivierst …"+
-	"Reel kann den Bildschirm aufnehmen"+
-	"macOS übernimmt die Berechtigung erst, wenn Reel neu geöffnet wird."+
-	"Meeting-App"+
-	"Browser"+
-	"Merk dir diesen Kurzbefehl"+
-	"Drück ihn in einer beliebigen App, um eine Bereichsaufnahme zu starten."+
-	"Kein Kurzbefehl festgelegt."+
-	"Kurzbefehl ändern"+
-	"Zurück"+
-	"Weiter"+
-	"Abschließen und aufnehmen"+
-	"Reel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/nsgo-reel/releases bei."+
-	"Dieser Build von Reel enthält keine Hinweise zu Drittanbieter-Software.",
+var textsDe = i18n.NewTexts("ReelAbbrechenAufnehmenEscLeertasteSeitenverhältnisFreiKopiertRückgängigHEVC ist auf diesem Computer nicht verfügbar, Reel nimmt in H.264 aufDie Aufnahme wurde unerwartet beendet. Das Aufgenommene bleibt erhalten.Das System hat Reel die Bildschirmaufnahme nicht erlaubt.Es ist kein Bildschirm zum Aufnehmen vorhanden.Reel kann nicht aufnehmen, weil auf diesem System kein Video-Encoder gefunden wurde.OKWähle, was du aufnehmen willstIrgendwo ziehen für neue AuswahlInnen ziehen zum Verschieben · Ecken zum SkalierenVerhältnis fixiert die FormZeiger auf ein Fenster bewegen, zum Aufnehmen klickenBildschirm anklicken oder Leertaste drückenAufnahme · BereichAufnahme · BildschirmJetzt startenAufnahmeoptionenCountdownCountdown: ausZeiger anzeigenZeiger: sichtbarZeiger: ausgeblendetBereich wählenZiehen, um einen Bereich zu wählenEingefrorener Bildschirm zur BereichsauswahlReel · StartetReel · StopptReel · ExportiertAufnahme stoppenExportiertEinstellungen …Reel beendenStoppNeustartVerwerfenBereich aufnehmenBildschirm aufnehmenFenster aufnehmenLetzte Aufnahme öffnenReel-SchnellpanelAufnahme startenWas aufnehmenBildschirmFensterBereichZuletztNoch keine AufnahmenDatei kopierenEinstellungenBeendenGerade ebenGesternReel-EinstellungenAllgemeinSpracheSystemVideoBildrateCountdownAusVideocodecWährend der AufnahmeZeiger anzeigenDen Zeiger mit aufnehmenKlicks hervorhebenEin Ring erscheint, wo du klickstAuf diesem System nicht verfügbarKurzbefehlAufnahme starten/stoppenZoom markierenWährend der Aufnahme auf den Zeiger zoomenTasten drückenKeinerKein KurzbefehlKurzbefehl entfernenEine andere App nutzt diesen KurzbefehlZoomAuto-Zoom bei KlicksIn neuen Aufnahmen dorthin zoomen, wo du klickstZoomstufeSpeichernSpeichern inStandardWählen …Aufnahmen speichern inWählenStandardformatGIF-BildrateGIF-GrößeÜberDanksagungenOpen-Source-Software, die Reel nutztAnzeigenTitel der AufnahmeVorschauZeitleisteAnfang trimmenEnde trimmenGriffe ziehen zum Trimmen · Spur anklicken zum SpringenFormatVerwerfenSpeichern unter …KopierenSpeichernExportiertAufnahme verworfenKopiert – überall einsetzenDie Vorschau braucht den H.264-Decoder von GStreamer: Installiere gst-libav (gstreamer1.0-libav unter Debian und Ubuntu). Speichern und Exportieren funktionieren weiterhin.ZoomspurZoomanfangZoomendeZoom entfernenZoom entferntZoom am Abspielkopf hinzufügenAufnahmesteuerungStoppen und speichernEinklappenAufnahmesteuerung anzeigenAufnahmesteuerung verschiebenAufnahme startetAufnahme wird gestopptAufnahme läuftZoom markiertWillkommen bei ReelWillkommenBildschirmaufnahmeKurzbefehlErteile eine Berechtigung, und schon kannst du aufnehmen.Los geht’sReel nimmt einen Bereich eines Fensters aufBildschirmaufnahme erlaubenAktiviere Reel unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirmaufnahme und öffne Reel dann erneut.Systemeinstellungen öffnenIch habe es aktiviertAktiviertReel neu startenWarte, bis du es in den Systemeinstellungen aktivierst …Reel kann den Bildschirm aufnehmenmacOS übernimmt die Berechtigung erst, wenn Reel neu geöffnet wird.Meeting-AppBrowserMerk dir diesen KurzbefehlDrück ihn in einer beliebigen App, um eine Bereichsaufnahme zu starten.Kein Kurzbefehl festgelegt.Kurzbefehl ändernZurückWeiterAbschließen und aufnehmenReel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/reel-app/releases bei.Dieser Build von Reel enthält keine Hinweise zu Drittanbieter-Software.",
 	[]uint16{
-		4,
-		9,
-		9,
-		3,
-		9,
-		17,
-		4,
-		7,
-		12,
-		70,
-		72,
-		57,
-		47,
-		84,
-		2,
-		31,
-		33,
-		51,
-		28,
-		53,
-		44,
-		19,
-		22,
-		13,
-		16,
-		9,
-		14,
-		15,
-		16,
-		20,
-		15,
-		35,
-		44,
-		15,
-		14,
-		18,
-		16,
-		10,
-		17,
-		12,
-		5,
-		8,
-		9,
-		17,
-		20,
-		17,
-		23,
-		17,
-		16,
-		13,
-		10,
-		7,
-		7,
-		7,
-		20,
-		14,
-		13,
-		7,
-		11,
-		7,
-		18,
-		9,
-		7,
-		6,
-		5,
-		8,
-		9,
-		3,
-		10,
-		21,
-		15,
-		24,
-		18,
-		33,
-		34,
-		10,
-		24,
-		14,
-		43,
-		15,
-		6,
-		15,
-		20,
-		39,
-		4,
-		20,
-		48,
-		9,
-		9,
-		12,
-		8,
-		11,
-		22,
-		7,
-		14,
-		12,
-		11,
-		5,
-		12,
-		36,
-		8,
-		18,
-		8,
-		10,
-		14,
-		12,
-		56,
-		6,
-		9,
-		19,
-		8,
-		9,
-		10,
-		18,
-		30,
-		172,
-		8,
-		10,
-		8,
-		14,
-		13,
-		31,
-		17,
-		21,
-		10,
-		26,
-		29,
-		16,
-		22,
-		15,
-		13,
-		19,
-		10,
-		18,
-		10,
-		57,
-		12,
-		43,
-		27,
-		121,
-		27,
-		21,
-		9,
-		16,
-		58,
-		34,
-		69,
-		11,
-		7,
-		26,
-		72,
-		27,
-		18,
-		7,
-		6,
-		26,
-		730,
-		72,
+		4, 9, 9, 3, 9, 17, 4, 7, 12, 70, 72, 57, 47, 84, 2, 31,
+		33, 51, 28, 53, 44, 19, 22, 13, 16, 9, 14, 15, 16, 20, 15, 35,
+		44, 15, 14, 18, 16, 10, 17, 12, 5, 8, 9, 17, 20, 17, 23, 17,
+		16, 13, 10, 7, 7, 7, 20, 14, 13, 7, 11, 7, 18, 9, 7, 6,
+		5, 8, 9, 3, 10, 21, 15, 24, 18, 33, 34, 10, 24, 14, 43, 15,
+		6, 15, 20, 39, 4, 20, 48, 9, 9, 12, 8, 11, 22, 7, 14, 12,
+		11, 5, 12, 36, 8, 18, 8, 10, 14, 12, 56, 6, 9, 19, 8, 9,
+		10, 18, 30, 172, 8, 10, 8, 14, 13, 31, 17, 21, 10, 26, 29, 16,
+		22, 15, 13, 19, 10, 18, 10, 57, 12, 43, 27, 121, 27, 21, 9, 16,
+		58, 34, 69, 11, 7, 26, 72, 27, 18, 7, 6, 26, 729, 72,
 	})
 
 // textsEs are the messages without arguments in es.
-var textsEs = i18n.NewTexts(""+
-	"Reel"+
-	"Cancelar"+
-	"Grabar"+
-	"Esc"+
-	"Espacio"+
-	"Proporción"+
-	"Libre"+
-	"Copiado"+
-	"Deshacer"+
-	"HEVC no está disponible en este ordenador, así que Reel graba en H.264"+
-	"La grabación se detuvo de forma inesperada. Se conserva lo grabado."+
-	"El sistema no ha permitido que Reel grabe la pantalla."+
-	"No hay ninguna pantalla que grabar."+
-	"Reel no puede grabar porque no ha encontrado ningún codificador de vídeo en este sistema."+
-	"Aceptar"+
-	"Elige qué grabar"+
-	"Arrastra donde quieras para seleccionar"+
-	"Arrastra dentro para mover · las esquinas para redimensionar"+
-	"La proporción fija la forma"+
-	"Mueve el puntero para resaltar una ventana y haz clic para grabar"+
-	"Haz clic en una pantalla para elegirla o pulsa Espacio"+
-	"Grabando · Región"+
-	"Grabando · Pantalla"+
-	"Empezar ya"+
-	"Opciones de grabación"+
-	"Cuenta atrás"+
-	"Cuenta atrás: desactivada"+
-	"Mostrar puntero"+
-	"Puntero: visible"+
-	"Puntero: oculto"+
-	"Elige una región"+
-	"Arrastra para elegir una región"+
-	"Pantalla congelada para elegir una región"+
-	"Reel · Iniciando"+
-	"Reel · Deteniendo"+
-	"Reel · Exportando"+
-	"Detener grabación"+
-	"Exportando"+
-	"Ajustes…"+
-	"Salir de Reel"+
-	"Detener"+
-	"Reiniciar"+
-	"Descartar"+
-	"Grabar región"+
-	"Grabar pantalla"+
-	"Grabar ventana"+
-	"Abrir la última grabación"+
-	"Panel rápido de Reel"+
-	"Empezar a grabar"+
-	"Qué grabar"+
-	"Pantalla"+
-	"Ventana"+
-	"Región"+
-	"Recientes"+
-	"Aún no hay grabaciones"+
-	"Copiar archivo"+
-	"Ajustes"+
-	"Salir"+
-	"Ahora mismo"+
-	"Ayer"+
-	"Ajustes de Reel"+
-	"General"+
-	"Idioma"+
-	"Sistema"+
-	"Vídeo"+
-	"Fotogramas por segundo"+
-	"Cuenta atrás"+
-	"No"+
-	"Códec de vídeo"+
-	"Durante la grabación"+
-	"Mostrar puntero"+
-	"Incluir el puntero en las grabaciones"+
-	"Resaltar clics"+
-	"Aparece un anillo donde haces clic"+
-	"No disponible en este sistema"+
-	"Atajo de teclado"+
-	"Empezar / detener grabación"+
-	"Marcar un zoom"+
-	"Al grabar, hace zoom en el puntero"+
-	"Pulsa un atajo"+
-	"Ninguno"+
-	"Sin atajo"+
-	"Quitar atajo"+
-	"Otra app usa este atajo"+
-	"Zoom"+
-	"Zoom automático en los clics"+
-	"Hace zoom donde haces clic en las grabaciones nuevas"+
-	"Nivel de zoom"+
-	"Guardado"+
-	"Guardar en"+
-	"Predeterminada"+
-	"Elegir…"+
-	"Guardar grabaciones en"+
-	"Elegir"+
-	"Formato predeterminado"+
-	"Fotogramas por segundo del GIF"+
-	"Tamaño del GIF"+
-	"Acerca de"+
-	"Reconocimientos"+
-	"Software de código abierto que usa Reel"+
-	"Mostrar"+
-	"Título de la grabación"+
-	"Vista previa"+
-	"Línea de tiempo"+
-	"Inicio del recorte"+
-	"Final del recorte"+
-	"Arrastra los tiradores para recortar · haz clic en la pista para saltar"+
-	"Formato"+
-	"Descartar"+
-	"Guardar como…"+
-	"Copiar"+
-	"Guardar"+
-	"Exportando"+
-	"Grabación descartada"+
-	"Copiado: pégalo donde quieras"+
-	"La vista previa necesita el decodificador H.264 de GStreamer: instala gst-libav (gstreamer1.0-libav en Debian y Ubuntu). Guardar y exportar siguen funcionando."+
-	"Pista de zoom"+
-	"Inicio del zoom"+
-	"Final del zoom"+
-	"Quitar zoom"+
-	"Zoom quitado"+
-	"Añadir zoom en el cabezal"+
-	"Controles de grabación"+
-	"Detener y guardar"+
-	"Contraer"+
-	"Mostrar controles de grabación"+
-	"Mover controles de grabación"+
-	"Iniciando grabación"+
-	"Deteniendo grabación"+
-	"Grabando"+
-	"Zoom marcado"+
-	"Te damos la bienvenida a Reel"+
-	"Bienvenida"+
-	"Grabación de pantalla"+
-	"Atajo"+
-	"Concede un permiso y ya podrás grabar."+
-	"Empezar"+
-	"Reel grabando una región de una ventana"+
-	"Permite grabar la pantalla"+
-	"Activa Reel en Ajustes del Sistema › Privacidad y seguridad › Grabación de pantalla y vuelve a abrir Reel."+
-	"Abrir Ajustes del Sistema"+
-	"Ya lo he activado"+
-	"Activado"+
-	"Reiniciar Reel"+
-	"Esperando a que lo actives en Ajustes del Sistema…"+
-	"Reel puede grabar la pantalla"+
-	"macOS lo aplica cuando Reel se vuelve a abrir."+
-	"Reuniones"+
-	"Navegador"+
-	"Recuerda este atajo"+
-	"Púlsalo en cualquier app para grabar una región."+
-	"No hay ningún atajo definido."+
-	"Cambiar atajo"+
-	"Atrás"+
-	"Siguiente"+
-	"Terminar y grabar"+
-	"Reel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Esta compilación de Reel no incluye avisos de terceros.",
+var textsEs = i18n.NewTexts("ReelCancelarGrabarEscEspacioProporciónLibreCopiadoDeshacerHEVC no está disponible en este ordenador, así que Reel graba en H.264La grabación se detuvo de forma inesperada. Se conserva lo grabado.El sistema no ha permitido que Reel grabe la pantalla.No hay ninguna pantalla que grabar.Reel no puede grabar porque no ha encontrado ningún codificador de vídeo en este sistema.AceptarElige qué grabarArrastra donde quieras para seleccionarArrastra dentro para mover · las esquinas para redimensionarLa proporción fija la formaMueve el puntero para resaltar una ventana y haz clic para grabarHaz clic en una pantalla para elegirla o pulsa EspacioGrabando · RegiónGrabando · PantallaEmpezar yaOpciones de grabaciónCuenta atrásCuenta atrás: desactivadaMostrar punteroPuntero: visiblePuntero: ocultoElige una regiónArrastra para elegir una regiónPantalla congelada para elegir una regiónReel · IniciandoReel · DeteniendoReel · ExportandoDetener grabaciónExportandoAjustes…Salir de ReelDetenerReiniciarDescartarGrabar regiónGrabar pantallaGrabar ventanaAbrir la última grabaciónPanel rápido de ReelEmpezar a grabarQué grabarPantallaVentanaRegiónRecientesAún no hay grabacionesCopiar archivoAjustesSalirAhora mismoAyerAjustes de ReelGeneralIdiomaSistemaVídeoFotogramas por segundoCuenta atrásNoCódec de vídeoDurante la grabaciónMostrar punteroIncluir el puntero en las grabacionesResaltar clicsAparece un anillo donde haces clicNo disponible en este sistemaAtajo de tecladoEmpezar / detener grabaciónMarcar un zoomAl grabar, hace zoom en el punteroPulsa un atajoNingunoSin atajoQuitar atajoOtra app usa este atajoZoomZoom automático en los clicsHace zoom donde haces clic en las grabaciones nuevasNivel de zoomGuardadoGuardar enPredeterminadaElegir…Guardar grabaciones enElegirFormato predeterminadoFotogramas por segundo del GIFTamaño del GIFAcerca deReconocimientosSoftware de código abierto que usa ReelMostrarTítulo de la grabaciónVista previaLínea de tiempoInicio del recorteFinal del recorteArrastra los tiradores para recortar · haz clic en la pista para saltarFormatoDescartarGuardar como…CopiarGuardarExportandoGrabación descartadaCopiado: pégalo donde quierasLa vista previa necesita el decodificador H.264 de GStreamer: instala gst-libav (gstreamer1.0-libav en Debian y Ubuntu). Guardar y exportar siguen funcionando.Pista de zoomInicio del zoomFinal del zoomQuitar zoomZoom quitadoAñadir zoom en el cabezalControles de grabaciónDetener y guardarContraerMostrar controles de grabaciónMover controles de grabaciónIniciando grabaciónDeteniendo grabaciónGrabandoZoom marcadoTe damos la bienvenida a ReelBienvenidaGrabación de pantallaAtajoConcede un permiso y ya podrás grabar.EmpezarReel grabando una región de una ventanaPermite grabar la pantallaActiva Reel en Ajustes del Sistema › Privacidad y seguridad › Grabación de pantalla y vuelve a abrir Reel.Abrir Ajustes del SistemaYa lo he activadoActivadoReiniciar ReelEsperando a que lo actives en Ajustes del Sistema…Reel puede grabar la pantallamacOS lo aplica cuando Reel se vuelve a abrir.ReunionesNavegadorRecuerda este atajoPúlsalo en cualquier app para grabar una región.No hay ningún atajo definido.Cambiar atajoAtrásSiguienteTerminar y grabarReel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/reel-app/releases.Esta compilación de Reel no incluye avisos de terceros.",
 	[]uint16{
-		4,
-		8,
-		6,
-		3,
-		7,
-		11,
-		5,
-		7,
-		8,
-		72,
-		68,
-		54,
-		35,
-		91,
-		7,
-		17,
-		39,
-		61,
-		28,
-		65,
-		54,
-		19,
-		20,
-		10,
-		22,
-		13,
-		26,
-		15,
-		16,
-		15,
-		17,
-		32,
-		42,
-		17,
-		18,
-		18,
-		18,
-		10,
-		10,
-		13,
-		7,
-		9,
-		9,
-		14,
-		15,
-		14,
-		27,
-		21,
-		16,
-		11,
-		8,
-		7,
-		7,
-		9,
-		23,
-		14,
-		7,
-		5,
-		11,
-		4,
-		15,
-		7,
-		6,
-		7,
-		6,
-		22,
-		13,
-		2,
-		16,
-		21,
-		15,
-		37,
-		14,
-		34,
-		29,
-		16,
-		28,
-		14,
-		34,
-		14,
-		7,
-		9,
-		12,
-		23,
-		4,
-		29,
-		52,
-		13,
-		8,
-		10,
-		14,
-		9,
-		22,
-		6,
-		22,
-		30,
-		15,
-		9,
-		15,
-		40,
-		7,
-		24,
-		12,
-		16,
-		18,
-		17,
-		72,
-		7,
-		9,
-		15,
-		6,
-		7,
-		10,
-		21,
-		30,
-		159,
-		13,
-		15,
-		14,
-		11,
-		12,
-		26,
-		23,
-		17,
-		8,
-		31,
-		29,
-		20,
-		21,
-		8,
-		12,
-		29,
-		10,
-		22,
-		5,
-		39,
-		7,
-		40,
-		26,
-		111,
-		25,
-		17,
-		8,
-		14,
-		52,
-		29,
-		46,
-		9,
-		9,
-		19,
-		50,
-		30,
-		13,
-		6,
-		9,
-		17,
-		692,
-		56,
+		4, 8, 6, 3, 7, 11, 5, 7, 8, 72, 68, 54, 35, 91, 7, 17,
+		39, 61, 28, 65, 54, 19, 20, 10, 22, 13, 26, 15, 16, 15, 17, 32,
+		42, 17, 18, 18, 18, 10, 10, 13, 7, 9, 9, 14, 15, 14, 27, 21,
+		16, 11, 8, 7, 7, 9, 23, 14, 7, 5, 11, 4, 15, 7, 6, 7,
+		6, 22, 13, 2, 16, 21, 15, 37, 14, 34, 29, 16, 28, 14, 34, 14,
+		7, 9, 12, 23, 4, 29, 52, 13, 8, 10, 14, 9, 22, 6, 22, 30,
+		15, 9, 15, 40, 7, 24, 12, 16, 18, 17, 72, 7, 9, 15, 6, 7,
+		10, 21, 30, 159, 13, 15, 14, 11, 12, 26, 23, 17, 8, 31, 29, 20,
+		21, 8, 12, 29, 10, 22, 5, 39, 7, 40, 26, 111, 25, 17, 8, 14,
+		52, 29, 46, 9, 9, 19, 50, 30, 13, 6, 9, 17, 691, 56,
 	})
 
 // textsFr are the messages without arguments in fr.
-var textsFr = i18n.NewTexts(""+
-	"Reel"+
-	"Annuler"+
-	"Enregistrer"+
-	"Échap"+
-	"Espace"+
-	"Format"+
-	"Libre"+
-	"Copié"+
-	"Annuler"+
-	"HEVC n’est pas disponible sur cet ordinateur, Reel enregistre donc en H.264"+
-	"L'enregistrement s'est arrêté de façon inattendue. Ce qui a été enregistré est conservé."+
-	"Le système n’a pas autorisé Reel à enregistrer l’écran."+
-	"Aucun écran à enregistrer."+
-	"Reel ne peut pas enregistrer, car aucun encodeur vidéo n’a été trouvé sur ce système."+
-	"OK"+
-	"Choisissez quoi enregistrer"+
-	"Glissez n’importe où pour sélectionner"+
-	"Glissez à l’intérieur pour déplacer · les coins pour redimensionner"+
-	"Le format verrouille la forme"+
-	"Survolez une fenêtre pour la mettre en évidence, cliquez pour l’enregistrer"+
-	"Cliquez sur un écran pour le choisir, ou appuyez sur Espace"+
-	"Enregistrement · Zone"+
-	"Enregistrement · Écran"+
-	"Commencer"+
-	"Options d’enregistrement"+
-	"Compte à rebours"+
-	"Compte à rebours\u00a0: désactivé"+
-	"Afficher le pointeur"+
-	"Pointeur\u00a0: affiché"+
-	"Pointeur\u00a0: masqué"+
-	"Choisir une zone"+
-	"Faites glisser pour choisir une zone"+
-	"Écran figé sur lequel choisir une zone"+
-	"Reel · Démarrage"+
-	"Reel · Arrêt"+
-	"Reel · Exportation"+
-	"Arrêter l’enregistrement"+
-	"Exportation"+
-	"Réglages…"+
-	"Quitter Reel"+
-	"Arrêter"+
-	"Recommencer"+
-	"Supprimer"+
-	"Enregistrer une zone"+
-	"Enregistrer un écran"+
-	"Enregistrer une fenêtre"+
-	"Ouvrir le dernier enregistrement"+
-	"Panneau rapide de Reel"+
-	"Lancer l’enregistrement"+
-	"Quoi enregistrer"+
-	"Écran"+
-	"Fenêtre"+
-	"Zone"+
-	"Récents"+
-	"Aucun enregistrement pour l’instant"+
-	"Copier le fichier"+
-	"Réglages"+
-	"Quitter"+
-	"À l’instant"+
-	"Hier"+
-	"Réglages de Reel"+
-	"Général"+
-	"Langue"+
-	"Système"+
-	"Vidéo"+
-	"Fréquence d’images"+
-	"Compte à rebours"+
-	"Non"+
-	"Codec vidéo"+
-	"Pendant l’enregistrement"+
-	"Afficher le pointeur"+
-	"Inclure le pointeur dans les enregistrements"+
-	"Mettre en évidence les clics"+
-	"Un cercle apparaît là où vous cliquez"+
-	"Non disponible sur ce système"+
-	"Raccourci clavier"+
-	"Lancer / arrêter l’enregistrement"+
-	"Marquer un zoom"+
-	"Pendant l’enregistrement, zoome sur le pointeur"+
-	"Tapez un raccourci"+
-	"Aucun"+
-	"Aucun raccourci"+
-	"Supprimer le raccourci"+
-	"Une autre app utilise ce raccourci"+
-	"Zoom"+
-	"Zoom automatique sur les clics"+
-	"Zoome là où vous cliquez dans les nouveaux enregistrements"+
-	"Niveau de zoom"+
-	"Sauvegarde"+
-	"Sauvegarder dans"+
-	"Par défaut"+
-	"Choisir…"+
-	"Sauvegarder les enregistrements dans"+
-	"Choisir"+
-	"Format par défaut"+
-	"Fréquence d’images du GIF"+
-	"Taille du GIF"+
-	"À propos"+
-	"Remerciements"+
-	"Logiciels open source utilisés par Reel"+
-	"Afficher"+
-	"Titre de l’enregistrement"+
-	"Aperçu"+
-	"Barre de montage"+
-	"Début de la coupe"+
-	"Fin de la coupe"+
-	"Faites glisser les poignées pour couper · cliquez sur la piste pour vous déplacer"+
-	"Format"+
-	"Supprimer"+
-	"Sauvegarder sous…"+
-	"Copier"+
-	"Sauvegarder"+
-	"Exportation"+
-	"Enregistrement supprimé"+
-	"Copié — collez-le où vous voulez"+
-	"L’aperçu nécessite le décodeur H.264 de GStreamer\u00a0: installez gst-libav (gstreamer1.0-libav sur Debian et Ubuntu). La sauvegarde et l’exportation fonctionnent toujours."+
-	"Piste de zoom"+
-	"Début du zoom"+
-	"Fin du zoom"+
-	"Supprimer le zoom"+
-	"Zoom supprimé"+
-	"Ajouter un zoom à la tête de lecture"+
-	"Commandes d’enregistrement"+
-	"Arrêter et sauvegarder"+
-	"Réduire"+
-	"Afficher les commandes d’enregistrement"+
-	"Déplacer les commandes d’enregistrement"+
-	"Démarrage de l’enregistrement"+
-	"Arrêt de l’enregistrement"+
-	"Enregistrement"+
-	"Zoom marqué"+
-	"Bienvenue dans Reel"+
-	"Bienvenue"+
-	"Enregistrement de l’écran"+
-	"Raccourci"+
-	"Une seule autorisation à accorder, et vous pouvez enregistrer."+
-	"Commencer"+
-	"Reel enregistrant une zone d’une fenêtre"+
-	"Autorisez l’enregistrement de l’écran"+
-	"Activez Reel dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran, puis rouvrez Reel."+
-	"Ouvrir Réglages Système"+
-	"C’est activé"+
-	"Activé"+
-	"Redémarrer Reel"+
-	"En attente de l’activation dans Réglages Système…"+
-	"Reel peut enregistrer l’écran"+
-	"macOS l’applique une fois Reel rouvert."+
-	"App de réunion"+
-	"Navigateur"+
-	"Retenez ce raccourci"+
-	"Utilisez-le dans n’importe quelle app pour enregistrer une zone."+
-	"Aucun raccourci n’est défini."+
-	"Modifier le raccourci"+
-	"Retour"+
-	"Suivant"+
-	"Terminer et enregistrer"+
-	"Reel utilise des bibliothèques du projet FFmpeg (ffmpeg.org) sous la GNU Lesser General Public License 2.1, avec LAME lié à celles-ci sous la même licence, ainsi que libvpx, Opus, libxml2, libvpl d’Intel (Windows) et OpenH264 de Cisco (Linux) sous les licences BSD et MIT ci-dessous. Les bibliothèques sont fournies avec Reel sous forme de bibliothèques partagées, que vous pouvez remplacer par vos propres versions, et vous pouvez procéder à l’ingénierie inverse de Reel pour déboguer de telles modifications. Leur code source complet, les archives des versions de FFmpeg et de LAME avec le correctif appliqué à FFmpeg, est joint à chaque version de Reel pour Windows et Linux sur https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Cette version de Reel ne comporte aucune mention de tiers.",
+var textsFr = i18n.NewTexts("ReelAnnulerEnregistrerÉchapEspaceFormatLibreCopiéAnnulerHEVC n’est pas disponible sur cet ordinateur, Reel enregistre donc en H.264L'enregistrement s'est arrêté de façon inattendue. Ce qui a été enregistré est conservé.Le système n’a pas autorisé Reel à enregistrer l’écran.Aucun écran à enregistrer.Reel ne peut pas enregistrer, car aucun encodeur vidéo n’a été trouvé sur ce système.OKChoisissez quoi enregistrerGlissez n’importe où pour sélectionnerGlissez à l’intérieur pour déplacer · les coins pour redimensionnerLe format verrouille la formeSurvolez une fenêtre pour la mettre en évidence, cliquez pour l’enregistrerCliquez sur un écran pour le choisir, ou appuyez sur EspaceEnregistrement · ZoneEnregistrement · ÉcranCommencerOptions d’enregistrementCompte à reboursCompte à rebours\u00a0: désactivéAfficher le pointeurPointeur\u00a0: affichéPointeur\u00a0: masquéChoisir une zoneFaites glisser pour choisir une zoneÉcran figé sur lequel choisir une zoneReel · DémarrageReel · ArrêtReel · ExportationArrêter l’enregistrementExportationRéglages…Quitter ReelArrêterRecommencerSupprimerEnregistrer une zoneEnregistrer un écranEnregistrer une fenêtreOuvrir le dernier enregistrementPanneau rapide de ReelLancer l’enregistrementQuoi enregistrerÉcranFenêtreZoneRécentsAucun enregistrement pour l’instantCopier le fichierRéglagesQuitterÀ l’instantHierRéglages de ReelGénéralLangueSystèmeVidéoFréquence d’imagesCompte à reboursNonCodec vidéoPendant l’enregistrementAfficher le pointeurInclure le pointeur dans les enregistrementsMettre en évidence les clicsUn cercle apparaît là où vous cliquezNon disponible sur ce systèmeRaccourci clavierLancer / arrêter l’enregistrementMarquer un zoomPendant l’enregistrement, zoome sur le pointeurTapez un raccourciAucunAucun raccourciSupprimer le raccourciUne autre app utilise ce raccourciZoomZoom automatique sur les clicsZoome là où vous cliquez dans les nouveaux enregistrementsNiveau de zoomSauvegardeSauvegarder dansPar défautChoisir…Sauvegarder les enregistrements dansChoisirFormat par défautFréquence d’images du GIFTaille du GIFÀ proposRemerciementsLogiciels open source utilisés par ReelAfficherTitre de l’enregistrementAperçuBarre de montageDébut de la coupeFin de la coupeFaites glisser les poignées pour couper · cliquez sur la piste pour vous déplacerFormatSupprimerSauvegarder sous…CopierSauvegarderExportationEnregistrement suppriméCopié — collez-le où vous voulezL’aperçu nécessite le décodeur H.264 de GStreamer\u00a0: installez gst-libav (gstreamer1.0-libav sur Debian et Ubuntu). La sauvegarde et l’exportation fonctionnent toujours.Piste de zoomDébut du zoomFin du zoomSupprimer le zoomZoom suppriméAjouter un zoom à la tête de lectureCommandes d’enregistrementArrêter et sauvegarderRéduireAfficher les commandes d’enregistrementDéplacer les commandes d’enregistrementDémarrage de l’enregistrementArrêt de l’enregistrementEnregistrementZoom marquéBienvenue dans ReelBienvenueEnregistrement de l’écranRaccourciUne seule autorisation à accorder, et vous pouvez enregistrer.CommencerReel enregistrant une zone d’une fenêtreAutorisez l’enregistrement de l’écranActivez Reel dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran, puis rouvrez Reel.Ouvrir Réglages SystèmeC’est activéActivéRedémarrer ReelEn attente de l’activation dans Réglages Système…Reel peut enregistrer l’écranmacOS l’applique une fois Reel rouvert.App de réunionNavigateurRetenez ce raccourciUtilisez-le dans n’importe quelle app pour enregistrer une zone.Aucun raccourci n’est défini.Modifier le raccourciRetourSuivantTerminer et enregistrerReel utilise des bibliothèques du projet FFmpeg (ffmpeg.org) sous la GNU Lesser General Public License 2.1, avec LAME lié à celles-ci sous la même licence, ainsi que libvpx, Opus, libxml2, libvpl d’Intel (Windows) et OpenH264 de Cisco (Linux) sous les licences BSD et MIT ci-dessous. Les bibliothèques sont fournies avec Reel sous forme de bibliothèques partagées, que vous pouvez remplacer par vos propres versions, et vous pouvez procéder à l’ingénierie inverse de Reel pour déboguer de telles modifications. Leur code source complet, les archives des versions de FFmpeg et de LAME avec le correctif appliqué à FFmpeg, est joint à chaque version de Reel pour Windows et Linux sur https://github.com/nsgo-dev/reel-app/releases.Cette version de Reel ne comporte aucune mention de tiers.",
 	[]uint16{
-		4,
-		7,
-		11,
-		6,
-		6,
-		6,
-		5,
-		6,
-		7,
-		77,
-		95,
-		63,
-		28,
-		92,
-		2,
-		27,
-		42,
-		73,
-		29,
-		79,
-		60,
-		22,
-		24,
-		9,
-		26,
-		17,
-		32,
-		20,
-		20,
-		19,
-		16,
-		36,
-		40,
-		18,
-		14,
-		19,
-		27,
-		11,
-		12,
-		12,
-		8,
-		11,
-		9,
-		20,
-		21,
-		24,
-		32,
-		22,
-		25,
-		16,
-		6,
-		8,
-		4,
-		8,
-		37,
-		17,
-		9,
-		7,
-		14,
-		4,
-		17,
-		9,
-		6,
-		8,
-		6,
-		21,
-		17,
-		3,
-		12,
-		26,
-		20,
-		44,
-		29,
-		40,
-		30,
-		17,
-		36,
-		15,
-		49,
-		18,
-		5,
-		15,
-		22,
-		34,
-		4,
-		30,
-		60,
-		14,
-		10,
-		16,
-		11,
-		10,
-		36,
-		7,
-		18,
-		28,
-		13,
-		9,
-		13,
-		40,
-		8,
-		27,
-		7,
-		16,
-		18,
-		15,
-		84,
-		6,
-		9,
-		19,
-		6,
-		11,
-		11,
-		24,
-		36,
-		176,
-		13,
-		14,
-		11,
-		17,
-		14,
-		38,
-		28,
-		23,
-		8,
-		41,
-		42,
-		32,
-		28,
-		14,
-		12,
-		19,
-		9,
-		28,
-		9,
-		63,
-		9,
-		43,
-		42,
-		124,
-		25,
-		15,
-		7,
-		16,
-		55,
-		32,
-		41,
-		15,
-		10,
-		20,
-		66,
-		32,
-		21,
-		6,
-		7,
-		23,
-		747,
-		58,
+		4, 7, 11, 6, 6, 6, 5, 6, 7, 77, 95, 63, 28, 92, 2, 27,
+		42, 73, 29, 79, 60, 22, 24, 9, 26, 17, 32, 20, 20, 19, 16, 36,
+		40, 18, 14, 19, 27, 11, 12, 12, 8, 11, 9, 20, 21, 24, 32, 22,
+		25, 16, 6, 8, 4, 8, 37, 17, 9, 7, 14, 4, 17, 9, 6, 8,
+		6, 21, 17, 3, 12, 26, 20, 44, 29, 40, 30, 17, 36, 15, 49, 18,
+		5, 15, 22, 34, 4, 30, 60, 14, 10, 16, 11, 10, 36, 7, 18, 28,
+		13, 9, 13, 40, 8, 27, 7, 16, 18, 15, 84, 6, 9, 19, 6, 11,
+		11, 24, 36, 176, 13, 14, 11, 17, 14, 38, 28, 23, 8, 41, 42, 32,
+		28, 14, 12, 19, 9, 28, 9, 63, 9, 43, 42, 124, 25, 15, 7, 16,
+		55, 32, 41, 15, 10, 20, 66, 32, 21, 6, 7, 23, 746, 58,
 	})
 
 // textsId are the messages without arguments in id.
-var textsId = i18n.NewTexts(""+
-	"Reel"+
-	"Batal"+
-	"Rekam"+
-	"Esc"+
-	"Spasi"+
-	"Rasio aspek"+
-	"Bebas"+
-	"Disalin"+
-	"Urungkan"+
-	"HEVC tidak tersedia di komputer ini, jadi Reel merekam dalam H.264"+
-	"Rekaman berhenti tiba-tiba. Hasil yang sudah terekam tetap disimpan."+
-	"Sistem tidak mengizinkan Reel merekam layar."+
-	"Tidak ada layar untuk direkam."+
-	"Reel tidak dapat merekam karena tidak menemukan encoder video di sistem ini."+
-	"OK"+
-	"Pilih yang akan direkam"+
-	"Seret di mana saja untuk pilihan baru"+
-	"Seret di dalam untuk memindahkan · seret sudut untuk mengubah ukuran"+
-	"Rasio mengunci bentuk"+
-	"Arahkan penunjuk untuk menyorot jendela, klik untuk merekam"+
-	"Klik layar untuk memilihnya, atau tekan Spasi"+
-	"Merekam · Area"+
-	"Merekam · Layar"+
-	"Mulai sekarang"+
-	"Opsi rekaman"+
-	"Hitung mundur"+
-	"Hitung mundur: mati"+
-	"Tampilkan Penunjuk"+
-	"Penunjuk: ditampilkan"+
-	"Penunjuk: disembunyikan"+
-	"Pilih Area"+
-	"Seret untuk memilih area"+
-	"Layar yang dibekukan untuk memilih area"+
-	"Reel · Memulai"+
-	"Reel · Menghentikan"+
-	"Reel · Mengekspor"+
-	"Hentikan rekaman"+
-	"Mengekspor"+
-	"Pengaturan…"+
-	"Keluar dari Reel"+
-	"Hentikan"+
-	"Mulai Ulang"+
-	"Buang"+
-	"Rekam Area"+
-	"Rekam Layar"+
-	"Rekam Jendela"+
-	"Buka Rekaman Terakhir"+
-	"Panel cepat Reel"+
-	"Mulai Merekam"+
-	"Yang akan direkam"+
-	"Layar"+
-	"Jendela"+
-	"Area"+
-	"Terbaru"+
-	"Belum ada rekaman"+
-	"Salin file"+
-	"Pengaturan"+
-	"Keluar"+
-	"Baru saja"+
-	"Kemarin"+
-	"Pengaturan Reel"+
-	"Umum"+
-	"Bahasa"+
-	"Sistem"+
-	"Video"+
-	"Laju bingkai"+
-	"Hitung mundur"+
-	"Mati"+
-	"Codec video"+
-	"Saat merekam"+
-	"Tampilkan penunjuk"+
-	"Sertakan penunjuk dalam rekaman"+
-	"Sorot klik"+
-	"Lingkaran muncul di tempat Anda mengeklik"+
-	"Tidak tersedia di sistem ini"+
-	"Pintasan"+
-	"Mulai / hentikan rekaman"+
-	"Tandai zoom"+
-	"Saat merekam, zoom ke arah penunjuk"+
-	"Ketik pintasan"+
-	"Tidak ada"+
-	"Tanpa pintasan"+
-	"Hapus pintasan"+
-	"App lain memakai pintasan ini"+
-	"Zoom"+
-	"Zoom otomatis saat klik"+
-	"Zoom ke tempat Anda mengeklik di rekaman baru"+
-	"Tingkat zoom"+
-	"Penyimpanan"+
-	"Simpan ke"+
-	"Bawaan"+
-	"Pilih…"+
-	"Simpan Rekaman Ke"+
-	"Pilih"+
-	"Format bawaan"+
-	"Laju bingkai GIF"+
-	"Ukuran GIF"+
-	"Tentang"+
-	"Pengakuan"+
-	"Perangkat lunak sumber terbuka yang digunakan Reel"+
-	"Tampilkan"+
-	"Judul rekaman"+
-	"Pratinjau"+
-	"Linimasa"+
-	"Awal pangkasan"+
-	"Akhir pangkasan"+
-	"Seret gagang untuk memangkas · klik trek untuk melompat"+
-	"Format"+
-	"Buang"+
-	"Simpan Sebagai…"+
-	"Salin"+
-	"Simpan"+
-	"Mengekspor"+
-	"Rekaman dibuang"+
-	"Disalin — tempel di mana saja"+
-	"Pratinjau memerlukan dekoder H.264 dari GStreamer: pasang gst-libav (gstreamer1.0-libav di Debian dan Ubuntu). Menyimpan dan mengekspor tetap berfungsi."+
-	"Trek zoom"+
-	"Awal zoom"+
-	"Akhir zoom"+
-	"Hapus zoom"+
-	"Zoom dihapus"+
-	"Tambah zoom di posisi putar"+
-	"Kontrol rekaman"+
-	"Hentikan dan simpan"+
-	"Ciutkan"+
-	"Tampilkan kontrol rekaman"+
-	"Pindahkan kontrol rekaman"+
-	"Memulai rekaman"+
-	"Menghentikan rekaman"+
-	"Merekam"+
-	"Zoom ditandai"+
-	"Selamat datang di Reel"+
-	"Selamat Datang"+
-	"Perekaman Layar"+
-	"Pintasan"+
-	"Berikan satu izin, lalu Anda siap merekam."+
-	"Mulai"+
-	"Reel merekam area sebuah jendela"+
-	"Izinkan perekaman layar"+
-	"Nyalakan Reel di Pengaturan Sistem › Privasi & Keamanan › Perekaman Layar, lalu buka kembali Reel."+
-	"Buka Pengaturan Sistem"+
-	"Sudah saya nyalakan"+
-	"Sudah menyala"+
-	"Mulai Ulang Reel"+
-	"Menunggu Anda menyalakannya di Pengaturan Sistem…"+
-	"Reel dapat merekam layar"+
-	"macOS menerapkannya setelah Reel dibuka kembali."+
-	"App rapat"+
-	"Peramban"+
-	"Ingat pintasan ini"+
-	"Tekan di app mana pun untuk mulai merekam area."+
-	"Belum ada pintasan."+
-	"Ubah pintasan"+
-	"Kembali"+
-	"Lanjut"+
-	"Selesai dan rekam"+
-	"Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga.",
+var textsId = i18n.NewTexts("ReelBatalRekamEscSpasiRasio aspekBebasDisalinUrungkanHEVC tidak tersedia di komputer ini, jadi Reel merekam dalam H.264Rekaman berhenti tiba-tiba. Hasil yang sudah terekam tetap disimpan.Sistem tidak mengizinkan Reel merekam layar.Tidak ada layar untuk direkam.Reel tidak dapat merekam karena tidak menemukan encoder video di sistem ini.OKPilih yang akan direkamSeret di mana saja untuk pilihan baruSeret di dalam untuk memindahkan · seret sudut untuk mengubah ukuranRasio mengunci bentukArahkan penunjuk untuk menyorot jendela, klik untuk merekamKlik layar untuk memilihnya, atau tekan SpasiMerekam · AreaMerekam · LayarMulai sekarangOpsi rekamanHitung mundurHitung mundur: matiTampilkan PenunjukPenunjuk: ditampilkanPenunjuk: disembunyikanPilih AreaSeret untuk memilih areaLayar yang dibekukan untuk memilih areaReel · MemulaiReel · MenghentikanReel · MengeksporHentikan rekamanMengeksporPengaturan…Keluar dari ReelHentikanMulai UlangBuangRekam AreaRekam LayarRekam JendelaBuka Rekaman TerakhirPanel cepat ReelMulai MerekamYang akan direkamLayarJendelaAreaTerbaruBelum ada rekamanSalin filePengaturanKeluarBaru sajaKemarinPengaturan ReelUmumBahasaSistemVideoLaju bingkaiHitung mundurMatiCodec videoSaat merekamTampilkan penunjukSertakan penunjuk dalam rekamanSorot klikLingkaran muncul di tempat Anda mengeklikTidak tersedia di sistem iniPintasanMulai / hentikan rekamanTandai zoomSaat merekam, zoom ke arah penunjukKetik pintasanTidak adaTanpa pintasanHapus pintasanApp lain memakai pintasan iniZoomZoom otomatis saat klikZoom ke tempat Anda mengeklik di rekaman baruTingkat zoomPenyimpananSimpan keBawaanPilih…Simpan Rekaman KePilihFormat bawaanLaju bingkai GIFUkuran GIFTentangPengakuanPerangkat lunak sumber terbuka yang digunakan ReelTampilkanJudul rekamanPratinjauLinimasaAwal pangkasanAkhir pangkasanSeret gagang untuk memangkas · klik trek untuk melompatFormatBuangSimpan Sebagai…SalinSimpanMengeksporRekaman dibuangDisalin — tempel di mana sajaPratinjau memerlukan dekoder H.264 dari GStreamer: pasang gst-libav (gstreamer1.0-libav di Debian dan Ubuntu). Menyimpan dan mengekspor tetap berfungsi.Trek zoomAwal zoomAkhir zoomHapus zoomZoom dihapusTambah zoom di posisi putarKontrol rekamanHentikan dan simpanCiutkanTampilkan kontrol rekamanPindahkan kontrol rekamanMemulai rekamanMenghentikan rekamanMerekamZoom ditandaiSelamat datang di ReelSelamat DatangPerekaman LayarPintasanBerikan satu izin, lalu Anda siap merekam.MulaiReel merekam area sebuah jendelaIzinkan perekaman layarNyalakan Reel di Pengaturan Sistem › Privasi & Keamanan › Perekaman Layar, lalu buka kembali Reel.Buka Pengaturan SistemSudah saya nyalakanSudah menyalaMulai Ulang ReelMenunggu Anda menyalakannya di Pengaturan Sistem…Reel dapat merekam layarmacOS menerapkannya setelah Reel dibuka kembali.App rapatPerambanIngat pintasan iniTekan di app mana pun untuk mulai merekam area.Belum ada pintasan.Ubah pintasanKembaliLanjutSelesai dan rekamReel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases.Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga.",
 	[]uint16{
-		4,
-		5,
-		5,
-		3,
-		5,
-		11,
-		5,
-		7,
-		8,
-		66,
-		68,
-		44,
-		30,
-		76,
-		2,
-		23,
-		37,
-		69,
-		21,
-		59,
-		45,
-		15,
-		16,
-		14,
-		12,
-		13,
-		19,
-		18,
-		21,
-		23,
-		10,
-		24,
-		39,
-		15,
-		20,
-		18,
-		16,
-		10,
-		13,
-		16,
-		8,
-		11,
-		5,
-		10,
-		11,
-		13,
-		21,
-		16,
-		13,
-		17,
-		5,
-		7,
-		4,
-		7,
-		17,
-		10,
-		10,
-		6,
-		9,
-		7,
-		15,
-		4,
-		6,
-		6,
-		5,
-		12,
-		13,
-		4,
-		11,
-		12,
-		18,
-		31,
-		10,
-		41,
-		28,
-		8,
-		24,
-		11,
-		35,
-		14,
-		9,
-		14,
-		14,
-		29,
-		4,
-		23,
-		45,
-		12,
-		11,
-		9,
-		6,
-		8,
-		17,
-		5,
-		13,
-		16,
-		10,
-		7,
-		9,
-		50,
-		9,
-		13,
-		9,
-		8,
-		14,
-		15,
-		56,
-		6,
-		5,
-		17,
-		5,
-		6,
-		10,
-		15,
-		31,
-		152,
-		9,
-		9,
-		10,
-		10,
-		12,
-		27,
-		15,
-		19,
-		7,
-		25,
-		25,
-		15,
-		20,
-		7,
-		13,
-		22,
-		14,
-		15,
-		8,
-		42,
-		5,
-		32,
-		23,
-		102,
-		22,
-		19,
-		13,
-		16,
-		51,
-		24,
-		48,
-		9,
-		8,
-		18,
-		47,
-		19,
-		13,
-		7,
-		6,
-		17,
-		717,
-		61,
+		4, 5, 5, 3, 5, 11, 5, 7, 8, 66, 68, 44, 30, 76, 2, 23,
+		37, 69, 21, 59, 45, 15, 16, 14, 12, 13, 19, 18, 21, 23, 10, 24,
+		39, 15, 20, 18, 16, 10, 13, 16, 8, 11, 5, 10, 11, 13, 21, 16,
+		13, 17, 5, 7, 4, 7, 17, 10, 10, 6, 9, 7, 15, 4, 6, 6,
+		5, 12, 13, 4, 11, 12, 18, 31, 10, 41, 28, 8, 24, 11, 35, 14,
+		9, 14, 14, 29, 4, 23, 45, 12, 11, 9, 6, 8, 17, 5, 13, 16,
+		10, 7, 9, 50, 9, 13, 9, 8, 14, 15, 56, 6, 5, 17, 5, 6,
+		10, 15, 31, 152, 9, 9, 10, 10, 12, 27, 15, 19, 7, 25, 25, 15,
+		20, 7, 13, 22, 14, 15, 8, 42, 5, 32, 23, 102, 22, 19, 13, 16,
+		51, 24, 48, 9, 8, 18, 47, 19, 13, 7, 6, 17, 716, 61,
 	})
 
 // textsIt are the messages without arguments in it.
-var textsIt = i18n.NewTexts(""+
-	"Reel"+
-	"Annulla"+
-	"Registra"+
-	"Esc"+
-	"Spazio"+
-	"Proporzioni"+
-	"Libero"+
-	"Copiato"+
-	"Annulla"+
-	"HEVC non è disponibile su questo computer, quindi Reel registra in H.264"+
-	"La registrazione si è interrotta inaspettatamente. Quanto registrato è stato conservato."+
-	"Il sistema non ha consentito a Reel di registrare lo schermo."+
-	"Nessuno schermo da registrare."+
-	"Reel non può registrare perché non ha trovato alcun encoder video su questo sistema."+
-	"OK"+
-	"Scegli cosa registrare"+
-	"Trascina ovunque per una nuova selezione"+
-	"Trascina all’interno per spostare · gli angoli per ridimensionare"+
-	"Le proporzioni bloccano la forma"+
-	"Sposta il puntatore per evidenziare una finestra, fai clic per registrare"+
-	"Fai clic su uno schermo per sceglierlo o premi Spazio"+
-	"Registrazione · Area"+
-	"Registrazione · Schermo"+
-	"Inizia ora"+
-	"Opzioni di registrazione"+
-	"Conto alla rovescia"+
-	"Conto alla rovescia: disattivato"+
-	"Mostra puntatore"+
-	"Puntatore: visibile"+
-	"Puntatore: nascosto"+
-	"Scegli un’area"+
-	"Trascina per scegliere un’area"+
-	"Schermata fissa su cui scegliere un’area"+
-	"Reel · Avvio"+
-	"Reel · Interruzione"+
-	"Reel · Esportazione"+
-	"Interrompi registrazione"+
-	"Esportazione in corso"+
-	"Impostazioni…"+
-	"Esci da Reel"+
-	"Interrompi"+
-	"Ricomincia"+
-	"Scarta"+
-	"Registra area"+
-	"Registra schermo"+
-	"Registra finestra"+
-	"Apri ultima registrazione"+
-	"Pannello rapido di Reel"+
-	"Avvia registrazione"+
-	"Cosa registrare"+
-	"Schermo"+
-	"Finestra"+
-	"Area"+
-	"Recenti"+
-	"Ancora nessuna registrazione"+
-	"Copia file"+
-	"Impostazioni"+
-	"Esci"+
-	"Adesso"+
-	"Ieri"+
-	"Impostazioni di Reel"+
-	"Generali"+
-	"Lingua"+
-	"Sistema"+
-	"Video"+
-	"Frequenza fotogrammi"+
-	"Conto alla rovescia"+
-	"No"+
-	"Codec video"+
-	"Durante la registrazione"+
-	"Mostra puntatore"+
-	"Includi il puntatore nelle registrazioni"+
-	"Evidenzia clic"+
-	"Compare un cerchio dove fai clic"+
-	"Non disponibile su questo sistema"+
-	"Scorciatoia da tastiera"+
-	"Avvia / interrompi registrazione"+
-	"Segna uno zoom"+
-	"Durante la registrazione, ingrandisce sul puntatore"+
-	"Premi una scorciatoia"+
-	"Nessuna"+
-	"Nessuna scorciatoia"+
-	"Rimuovi scorciatoia"+
-	"Un’altra app usa questa scorciatoia"+
-	"Zoom"+
-	"Zoom automatico sui clic"+
-	"Ingrandisce dove fai clic nelle nuove registrazioni"+
-	"Livello di zoom"+
-	"Salvataggio"+
-	"Salva in"+
-	"Predefinita"+
-	"Scegli…"+
-	"Salva le registrazioni in"+
-	"Scegli"+
-	"Formato predefinito"+
-	"Frequenza fotogrammi GIF"+
-	"Dimensioni GIF"+
-	"Info"+
-	"Riconoscimenti"+
-	"Software open source usato da Reel"+
-	"Mostra"+
-	"Titolo della registrazione"+
-	"Anteprima"+
-	"Timeline"+
-	"Inizio taglio"+
-	"Fine taglio"+
-	"Trascina le maniglie per tagliare · fai clic sulla traccia per spostarti"+
-	"Formato"+
-	"Scarta"+
-	"Salva con nome…"+
-	"Copia"+
-	"Salva"+
-	"Esportazione in corso"+
-	"Registrazione scartata"+
-	"Copiato: incolla dove vuoi"+
-	"L’anteprima richiede il decodificatore H.264 di GStreamer: installa gst-libav (gstreamer1.0-libav su Debian e Ubuntu). Salvataggio ed esportazione funzionano comunque."+
-	"Traccia zoom"+
-	"Inizio zoom"+
-	"Fine zoom"+
-	"Rimuovi zoom"+
-	"Zoom rimosso"+
-	"Aggiungi zoom alla testina"+
-	"Controlli di registrazione"+
-	"Interrompi e salva"+
-	"Riduci"+
-	"Mostra controlli di registrazione"+
-	"Sposta controlli di registrazione"+
-	"Avvio della registrazione"+
-	"Interruzione della registrazione"+
-	"Registrazione in corso"+
-	"Zoom segnato"+
-	"Ti diamo il benvenuto in Reel"+
-	"Benvenuto"+
-	"Registrazione schermo"+
-	"Scorciatoia"+
-	"Concedi un’autorizzazione e puoi iniziare a registrare."+
-	"Inizia"+
-	"Reel che registra un’area di una finestra"+
-	"Consenti la registrazione dello schermo"+
-	"Attiva Reel in Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo, poi riapri Reel."+
-	"Apri Impostazioni di Sistema"+
-	"L’ho attivato"+
-	"Attivato"+
-	"Riavvia Reel"+
-	"In attesa che tu lo attivi in Impostazioni di Sistema…"+
-	"Reel può registrare lo schermo"+
-	"macOS lo applica quando Reel viene riaperto."+
-	"App riunioni"+
-	"Browser"+
-	"Ricorda questa scorciatoia"+
-	"Premila in qualsiasi app per registrare un’area."+
-	"Nessuna scorciatoia impostata."+
-	"Cambia scorciatoia"+
-	"Indietro"+
-	"Avanti"+
-	"Termina e registra"+
-	"Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Questa build di Reel non elenca avvisi di terze parti.",
+var textsIt = i18n.NewTexts("ReelAnnullaRegistraEscSpazioProporzioniLiberoCopiatoAnnullaHEVC non è disponibile su questo computer, quindi Reel registra in H.264La registrazione si è interrotta inaspettatamente. Quanto registrato è stato conservato.Il sistema non ha consentito a Reel di registrare lo schermo.Nessuno schermo da registrare.Reel non può registrare perché non ha trovato alcun encoder video su questo sistema.OKScegli cosa registrareTrascina ovunque per una nuova selezioneTrascina all’interno per spostare · gli angoli per ridimensionareLe proporzioni bloccano la formaSposta il puntatore per evidenziare una finestra, fai clic per registrareFai clic su uno schermo per sceglierlo o premi SpazioRegistrazione · AreaRegistrazione · SchermoInizia oraOpzioni di registrazioneConto alla rovesciaConto alla rovescia: disattivatoMostra puntatorePuntatore: visibilePuntatore: nascostoScegli un’areaTrascina per scegliere un’areaSchermata fissa su cui scegliere un’areaReel · AvvioReel · InterruzioneReel · EsportazioneInterrompi registrazioneEsportazione in corsoImpostazioni…Esci da ReelInterrompiRicominciaScartaRegistra areaRegistra schermoRegistra finestraApri ultima registrazionePannello rapido di ReelAvvia registrazioneCosa registrareSchermoFinestraAreaRecentiAncora nessuna registrazioneCopia fileImpostazioniEsciAdessoIeriImpostazioni di ReelGeneraliLinguaSistemaVideoFrequenza fotogrammiConto alla rovesciaNoCodec videoDurante la registrazioneMostra puntatoreIncludi il puntatore nelle registrazioniEvidenzia clicCompare un cerchio dove fai clicNon disponibile su questo sistemaScorciatoia da tastieraAvvia / interrompi registrazioneSegna uno zoomDurante la registrazione, ingrandisce sul puntatorePremi una scorciatoiaNessunaNessuna scorciatoiaRimuovi scorciatoiaUn’altra app usa questa scorciatoiaZoomZoom automatico sui clicIngrandisce dove fai clic nelle nuove registrazioniLivello di zoomSalvataggioSalva inPredefinitaScegli…Salva le registrazioni inScegliFormato predefinitoFrequenza fotogrammi GIFDimensioni GIFInfoRiconoscimentiSoftware open source usato da ReelMostraTitolo della registrazioneAnteprimaTimelineInizio taglioFine taglioTrascina le maniglie per tagliare · fai clic sulla traccia per spostartiFormatoScartaSalva con nome…CopiaSalvaEsportazione in corsoRegistrazione scartataCopiato: incolla dove vuoiL’anteprima richiede il decodificatore H.264 di GStreamer: installa gst-libav (gstreamer1.0-libav su Debian e Ubuntu). Salvataggio ed esportazione funzionano comunque.Traccia zoomInizio zoomFine zoomRimuovi zoomZoom rimossoAggiungi zoom alla testinaControlli di registrazioneInterrompi e salvaRiduciMostra controlli di registrazioneSposta controlli di registrazioneAvvio della registrazioneInterruzione della registrazioneRegistrazione in corsoZoom segnatoTi diamo il benvenuto in ReelBenvenutoRegistrazione schermoScorciatoiaConcedi un’autorizzazione e puoi iniziare a registrare.IniziaReel che registra un’area di una finestraConsenti la registrazione dello schermoAttiva Reel in Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo, poi riapri Reel.Apri Impostazioni di SistemaL’ho attivatoAttivatoRiavvia ReelIn attesa che tu lo attivi in Impostazioni di Sistema…Reel può registrare lo schermomacOS lo applica quando Reel viene riaperto.App riunioniBrowserRicorda questa scorciatoiaPremila in qualsiasi app per registrare un’area.Nessuna scorciatoia impostata.Cambia scorciatoiaIndietroAvantiTermina e registraReel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases.Questa build di Reel non elenca avvisi di terze parti.",
 	[]uint16{
-		4,
-		7,
-		8,
-		3,
-		6,
-		11,
-		6,
-		7,
-		7,
-		73,
-		90,
-		61,
-		30,
-		86,
-		2,
-		22,
-		40,
-		68,
-		32,
-		73,
-		53,
-		21,
-		24,
-		10,
-		24,
-		19,
-		32,
-		16,
-		19,
-		19,
-		16,
-		32,
-		42,
-		13,
-		20,
-		20,
-		24,
-		21,
-		15,
-		12,
-		10,
-		10,
-		6,
-		13,
-		16,
-		17,
-		25,
-		23,
-		19,
-		15,
-		7,
-		8,
-		4,
-		7,
-		28,
-		10,
-		12,
-		4,
-		6,
-		4,
-		20,
-		8,
-		6,
-		7,
-		5,
-		20,
-		19,
-		2,
-		11,
-		24,
-		16,
-		40,
-		14,
-		32,
-		33,
-		23,
-		32,
-		14,
-		51,
-		21,
-		7,
-		19,
-		19,
-		37,
-		4,
-		24,
-		51,
-		15,
-		11,
-		8,
-		11,
-		9,
-		25,
-		6,
-		19,
-		24,
-		14,
-		4,
-		14,
-		34,
-		6,
-		26,
-		9,
-		8,
-		13,
-		11,
-		73,
-		7,
-		6,
-		17,
-		5,
-		5,
-		21,
-		22,
-		26,
-		169,
-		12,
-		11,
-		9,
-		12,
-		12,
-		26,
-		26,
-		18,
-		6,
-		33,
-		33,
-		25,
-		32,
-		22,
-		12,
-		29,
-		9,
-		21,
-		11,
-		57,
-		6,
-		43,
-		39,
-		106,
-		28,
-		15,
-		8,
-		12,
-		56,
-		31,
-		44,
-		12,
-		7,
-		26,
-		50,
-		30,
-		18,
-		8,
-		6,
-		18,
-		689,
-		54,
+		4, 7, 8, 3, 6, 11, 6, 7, 7, 73, 90, 61, 30, 86, 2, 22,
+		40, 68, 32, 73, 53, 21, 24, 10, 24, 19, 32, 16, 19, 19, 16, 32,
+		42, 13, 20, 20, 24, 21, 15, 12, 10, 10, 6, 13, 16, 17, 25, 23,
+		19, 15, 7, 8, 4, 7, 28, 10, 12, 4, 6, 4, 20, 8, 6, 7,
+		5, 20, 19, 2, 11, 24, 16, 40, 14, 32, 33, 23, 32, 14, 51, 21,
+		7, 19, 19, 37, 4, 24, 51, 15, 11, 8, 11, 9, 25, 6, 19, 24,
+		14, 4, 14, 34, 6, 26, 9, 8, 13, 11, 73, 7, 6, 17, 5, 5,
+		21, 22, 26, 169, 12, 11, 9, 12, 12, 26, 26, 18, 6, 33, 33, 25,
+		32, 22, 12, 29, 9, 21, 11, 57, 6, 43, 39, 106, 28, 15, 8, 12,
+		56, 31, 44, 12, 7, 26, 50, 30, 18, 8, 6, 18, 688, 54,
 	})
 
 // textsJa are the messages without arguments in ja.
-var textsJa = i18n.NewTexts(""+
-	"Reel"+
-	"キャンセル"+
-	"録画"+
-	"Esc"+
-	"スペース"+
-	"縦横比"+
-	"自由"+
-	"コピーしました"+
-	"取り消す"+
-	"このコンピュータでは HEVC を使えないため、Reel は H.264 で録画します"+
-	"録画が予期せず停止しました。録画済みの部分は残してあります。"+
-	"システムが Reel による画面の録画を許可しませんでした。"+
-	"録画できるディスプレイがありません。"+
-	"このシステムにビデオエンコーダが見つからないため、Reel は録画できません。"+
-	"OK"+
-	"録画する対象を選択"+
-	"どこでもドラッグして新しく選択"+
-	"内側をドラッグで移動 · 角をドラッグでサイズ変更"+
-	"比率を選ぶと形が固定されます"+
-	"ポインタを動かしてウインドウを選び、クリックで録画"+
-	"画面をクリックして選択、またはスペースキー"+
-	"録画 · 範囲"+
-	"録画 · 画面"+
-	"今すぐ開始"+
-	"録画オプション"+
-	"カウントダウン"+
-	"カウントダウン：オフ"+
-	"ポインタを表示"+
-	"ポインタ：表示"+
-	"ポインタ：非表示"+
-	"範囲を選択"+
-	"ドラッグして範囲を選択"+
-	"範囲を選ぶための画面の静止画"+
-	"Reel · 開始中"+
-	"Reel · 停止中"+
-	"Reel · 書き出し中"+
-	"録画を停止"+
-	"書き出し中"+
-	"設定…"+
-	"Reel を終了"+
-	"停止"+
-	"やり直す"+
-	"破棄"+
-	"範囲を録画"+
-	"画面を録画"+
-	"ウインドウを録画"+
-	"前回の録画を開く"+
-	"Reel クイックパネル"+
-	"録画を開始"+
-	"録画する対象"+
-	"画面"+
-	"ウインドウ"+
-	"範囲"+
-	"最近の録画"+
-	"まだ録画はありません"+
-	"ファイルをコピー"+
-	"設定"+
-	"終了"+
-	"たった今"+
-	"昨日"+
-	"Reel 設定"+
-	"一般"+
-	"言語"+
-	"システム"+
-	"ビデオ"+
-	"フレームレート"+
-	"カウントダウン"+
-	"オフ"+
-	"ビデオコーデック"+
-	"録画中"+
-	"ポインタを表示"+
-	"録画にポインタを含めます"+
-	"クリックを強調表示"+
-	"クリックした場所にリングが表示されます"+
-	"このシステムでは使用できません"+
-	"ショートカット"+
-	"録画の開始／停止"+
-	"ズームをマーク"+
-	"録画中にポインタの位置をズーム"+
-	"キーを入力"+
-	"なし"+
-	"ショートカットなし"+
-	"ショートカットを削除"+
-	"ほかのアプリがこのショートカットを使用しています"+
-	"ズーム"+
-	"クリック時に自動ズーム"+
-	"新しい録画でクリックした場所をズーム"+
-	"ズーム倍率"+
-	"保存"+
-	"保存先"+
-	"デフォルト"+
-	"選択…"+
-	"録画の保存先"+
-	"選択"+
-	"デフォルトの形式"+
-	"GIF のフレームレート"+
-	"GIF のサイズ"+
-	"情報"+
-	"謝辞"+
-	"Reel が使用しているオープンソースソフトウェア"+
-	"表示"+
-	"録画のタイトル"+
-	"プレビュー"+
-	"タイムライン"+
-	"トリムの開始点"+
-	"トリムの終了点"+
-	"ハンドルをドラッグしてトリム · トラックをクリックして移動"+
-	"形式"+
-	"破棄"+
-	"別名で保存…"+
-	"コピー"+
-	"保存"+
-	"書き出し中"+
-	"録画を破棄しました"+
-	"コピーしました。どこにでもペーストできます"+
-	"プレビューには GStreamer の H.264 デコーダが必要です。gst-libav（Debian と Ubuntu では gstreamer1.0-libav）をインストールしてください。保存と書き出しはこのままでも使えます。"+
-	"ズームトラック"+
-	"ズームの開始点"+
-	"ズームの終了点"+
-	"ズームを削除"+
-	"ズームを削除しました"+
-	"再生位置にズームを追加"+
-	"録画コントロール"+
-	"停止して保存"+
-	"折りたたむ"+
-	"録画コントロールを表示"+
-	"録画コントロールを移動"+
-	"録画を開始しています"+
-	"録画を停止しています"+
-	"録画中"+
-	"ズームをマークしました"+
-	"Reel へようこそ"+
-	"ようこそ"+
-	"画面収録"+
-	"ショートカット"+
-	"ひとつ許可するだけで、すぐに録画できます。"+
-	"はじめる"+
-	"ウインドウの一部の範囲を録画している Reel"+
-	"画面収録を許可"+
-	"「システム設定」›「プライバシーとセキュリティ」›「画面収録」で Reel をオンにして、Reel を開き直してください。"+
-	"システム設定を開く"+
-	"オンにしました"+
-	"オンになっています"+
-	"Reel を再起動"+
-	"システム設定でオンにするのを待っています…"+
-	"Reel で画面を録画できます"+
-	"Reel を開き直すと macOS で有効になります。"+
-	"会議アプリ"+
-	"ブラウザ"+
-	"このショートカットを覚えておきましょう"+
-	"どのアプリでもこれを押せば、範囲の録画を開始できます。"+
-	"ショートカットが設定されていません。"+
-	"ショートカットを変更"+
-	"戻る"+
-	"次へ"+
-	"完了して録画"+
-	"Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/nsgo-reel/releases"+
-	"このビルドの Reel には、サードパーティの通知はありません。",
+var textsJa = i18n.NewTexts("Reelキャンセル録画Escスペース縦横比自由コピーしました取り消すこのコンピュータでは HEVC を使えないため、Reel は H.264 で録画します録画が予期せず停止しました。録画済みの部分は残してあります。システムが Reel による画面の録画を許可しませんでした。録画できるディスプレイがありません。このシステムにビデオエンコーダが見つからないため、Reel は録画できません。OK録画する対象を選択どこでもドラッグして新しく選択内側をドラッグで移動 · 角をドラッグでサイズ変更比率を選ぶと形が固定されますポインタを動かしてウインドウを選び、クリックで録画画面をクリックして選択、またはスペースキー録画 · 範囲録画 · 画面今すぐ開始録画オプションカウントダウンカウントダウン：オフポインタを表示ポインタ：表示ポインタ：非表示範囲を選択ドラッグして範囲を選択範囲を選ぶための画面の静止画Reel · 開始中Reel · 停止中Reel · 書き出し中録画を停止書き出し中設定…Reel を終了停止やり直す破棄範囲を録画画面を録画ウインドウを録画前回の録画を開くReel クイックパネル録画を開始録画する対象画面ウインドウ範囲最近の録画まだ録画はありませんファイルをコピー設定終了たった今昨日Reel 設定一般言語システムビデオフレームレートカウントダウンオフビデオコーデック録画中ポインタを表示録画にポインタを含めますクリックを強調表示クリックした場所にリングが表示されますこのシステムでは使用できませんショートカット録画の開始／停止ズームをマーク録画中にポインタの位置をズームキーを入力なしショートカットなしショートカットを削除ほかのアプリがこのショートカットを使用していますズームクリック時に自動ズーム新しい録画でクリックした場所をズームズーム倍率保存保存先デフォルト選択…録画の保存先選択デフォルトの形式GIF のフレームレートGIF のサイズ情報謝辞Reel が使用しているオープンソースソフトウェア表示録画のタイトルプレビュータイムライントリムの開始点トリムの終了点ハンドルをドラッグしてトリム · トラックをクリックして移動形式破棄別名で保存…コピー保存書き出し中録画を破棄しましたコピーしました。どこにでもペーストできますプレビューには GStreamer の H.264 デコーダが必要です。gst-libav（Debian と Ubuntu では gstreamer1.0-libav）をインストールしてください。保存と書き出しはこのままでも使えます。ズームトラックズームの開始点ズームの終了点ズームを削除ズームを削除しました再生位置にズームを追加録画コントロール停止して保存折りたたむ録画コントロールを表示録画コントロールを移動録画を開始しています録画を停止しています録画中ズームをマークしましたReel へようこそようこそ画面収録ショートカットひとつ許可するだけで、すぐに録画できます。はじめるウインドウの一部の範囲を録画している Reel画面収録を許可「システム設定」›「プライバシーとセキュリティ」›「画面収録」で Reel をオンにして、Reel を開き直してください。システム設定を開くオンにしましたオンになっていますReel を再起動システム設定でオンにするのを待っています…Reel で画面を録画できますReel を開き直すと macOS で有効になります。会議アプリブラウザこのショートカットを覚えておきましょうどのアプリでもこれを押せば、範囲の録画を開始できます。ショートカットが設定されていません。ショートカットを変更戻る次へ完了して録画Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/reel-app/releasesこのビルドの Reel には、サードパーティの通知はありません。",
 	[]uint16{
-		4,
-		15,
-		6,
-		3,
-		12,
-		9,
-		6,
-		21,
-		12,
-		93,
-		90,
-		78,
-		54,
-		107,
-		2,
-		27,
-		45,
-		70,
-		42,
-		75,
-		63,
-		16,
-		16,
-		15,
-		21,
-		21,
-		30,
-		21,
-		21,
-		24,
-		15,
-		33,
-		42,
-		17,
-		17,
-		23,
-		15,
-		15,
-		9,
-		14,
-		6,
-		12,
-		6,
-		15,
-		15,
-		24,
-		24,
-		26,
-		15,
-		18,
-		6,
-		15,
-		6,
-		15,
-		30,
-		24,
-		6,
-		6,
-		12,
-		6,
-		11,
-		6,
-		6,
-		12,
-		9,
-		21,
-		21,
-		6,
-		24,
-		9,
-		21,
-		36,
-		27,
-		57,
-		45,
-		21,
-		24,
-		21,
-		45,
-		15,
-		6,
-		27,
-		30,
-		72,
-		9,
-		33,
-		54,
-		15,
-		6,
-		9,
-		15,
-		9,
-		18,
-		6,
-		24,
-		28,
-		16,
-		6,
-		6,
-		65,
-		6,
-		21,
-		15,
-		18,
-		21,
-		21,
-		85,
-		6,
-		6,
-		18,
-		9,
-		6,
-		15,
-		27,
-		63,
-		229,
-		21,
-		21,
-		21,
-		18,
-		30,
-		33,
-		24,
-		18,
-		15,
-		33,
-		33,
-		30,
-		30,
-		9,
-		33,
-		20,
-		12,
-		12,
-		21,
-		63,
-		12,
-		59,
-		21,
-		161,
-		27,
-		21,
-		27,
-		17,
-		63,
-		35,
-		57,
-		15,
-		12,
-		57,
-		81,
-		54,
-		30,
-		6,
-		6,
-		18,
-		967,
-		84,
+		4, 15, 6, 3, 12, 9, 6, 21, 12, 93, 90, 78, 54, 107, 2, 27,
+		45, 70, 42, 75, 63, 16, 16, 15, 21, 21, 30, 21, 21, 24, 15, 33,
+		42, 17, 17, 23, 15, 15, 9, 14, 6, 12, 6, 15, 15, 24, 24, 26,
+		15, 18, 6, 15, 6, 15, 30, 24, 6, 6, 12, 6, 11, 6, 6, 12,
+		9, 21, 21, 6, 24, 9, 21, 36, 27, 57, 45, 21, 24, 21, 45, 15,
+		6, 27, 30, 72, 9, 33, 54, 15, 6, 9, 15, 9, 18, 6, 24, 28,
+		16, 6, 6, 65, 6, 21, 15, 18, 21, 21, 85, 6, 6, 18, 9, 6,
+		15, 27, 63, 229, 21, 21, 21, 18, 30, 33, 24, 18, 15, 33, 33, 30,
+		30, 9, 33, 20, 12, 12, 21, 63, 12, 59, 21, 161, 27, 21, 27, 17,
+		63, 35, 57, 15, 12, 57, 81, 54, 30, 6, 6, 18, 966, 84,
 	})
 
 // textsKo are the messages without arguments in ko.
-var textsKo = i18n.NewTexts(""+
-	"Reel"+
-	"취소"+
-	"녹화"+
-	"Esc"+
-	"스페이스"+
-	"화면 비율"+
-	"자유"+
-	"복사됨"+
-	"실행 취소"+
-	"이 컴퓨터에서는 HEVC를 사용할 수 없어 Reel이 H.264로 녹화합니다"+
-	"녹화가 예기치 않게 중지되었습니다. 녹화된 부분은 보관되었습니다."+
-	"시스템이 Reel의 화면 녹화를 허용하지 않았습니다."+
-	"녹화할 디스플레이가 없습니다."+
-	"이 시스템에서 비디오 인코더를 찾을 수 없어 Reel이 녹화할 수 없습니다."+
-	"확인"+
-	"녹화할 대상 선택"+
-	"아무 곳이나 드래그하여 새로 선택"+
-	"안쪽을 드래그하여 이동 · 모서리를 드래그하여 크기 조절"+
-	"비율을 고르면 모양이 고정됨"+
-	"포인터를 움직여 윈도우를 강조하고, 클릭하여 녹화"+
-	"화면을 클릭하여 선택하거나 스페이스 바를 누르세요"+
-	"녹화 · 영역"+
-	"녹화 · 화면"+
-	"지금 시작"+
-	"녹화 옵션"+
-	"카운트다운"+
-	"카운트다운: 끔"+
-	"포인터 보기"+
-	"포인터: 표시"+
-	"포인터: 숨김"+
-	"영역 선택"+
-	"드래그하여 영역 선택"+
-	"영역을 선택할 화면 정지 이미지"+
-	"Reel · 시작하는 중"+
-	"Reel · 정지하는 중"+
-	"Reel · 내보내는 중"+
-	"녹화 정지"+
-	"내보내는 중"+
-	"설정…"+
-	"Reel 종료"+
-	"정지"+
-	"다시 녹화"+
-	"버리기"+
-	"영역 녹화"+
-	"화면 녹화"+
-	"윈도우 녹화"+
-	"마지막 녹화 열기"+
-	"Reel 빠른 패널"+
-	"녹화 시작"+
-	"녹화할 대상"+
-	"화면"+
-	"윈도우"+
-	"영역"+
-	"최근 녹화"+
-	"아직 녹화가 없습니다"+
-	"파일 복사"+
-	"설정"+
-	"종료"+
-	"방금"+
-	"어제"+
-	"Reel 설정"+
-	"일반"+
-	"언어"+
-	"시스템"+
-	"비디오"+
-	"프레임률"+
-	"카운트다운"+
-	"끔"+
-	"비디오 코덱"+
-	"녹화 중"+
-	"포인터 보기"+
-	"녹화에 포인터 포함"+
-	"클릭 강조"+
-	"클릭한 곳에 원이 나타납니다"+
-	"이 시스템에서는 사용할 수 없음"+
-	"단축키"+
-	"녹화 시작/정지"+
-	"확대 마커 추가"+
-	"녹화 중 포인터 위치 확대"+
-	"단축키 입력"+
-	"없음"+
-	"단축키 없음"+
-	"단축키 제거"+
-	"다른 앱에서 이 단축키를 사용 중입니다"+
-	"확대"+
-	"클릭 시 자동 확대"+
-	"새 녹화에서 클릭한 곳을 확대"+
-	"확대 배율"+
-	"저장"+
-	"저장 위치"+
-	"기본값"+
-	"선택…"+
-	"녹화 저장 위치"+
-	"선택"+
-	"기본 포맷"+
-	"GIF 프레임률"+
-	"GIF 크기"+
-	"정보"+
-	"감사의 말"+
-	"Reel이 사용하는 오픈 소스 소프트웨어"+
-	"보기"+
-	"녹화 제목"+
-	"미리보기"+
-	"타임라인"+
-	"다듬기 시작점"+
-	"다듬기 끝점"+
-	"핸들을 드래그하여 다듬기 · 트랙을 클릭하여 이동"+
-	"포맷"+
-	"버리기"+
-	"다른 이름으로 저장…"+
-	"복사"+
-	"저장"+
-	"내보내는 중"+
-	"녹화를 버렸습니다"+
-	"복사됨 — 어디에든 붙여넣을 수 있습니다"+
-	"미리보기에는 GStreamer의 H.264 디코더가 필요합니다. gst-libav(Debian과 Ubuntu에서는 gstreamer1.0-libav)를 설치하세요. 저장과 내보내기는 그대로 사용할 수 있습니다."+
-	"확대 트랙"+
-	"확대 시작점"+
-	"확대 끝점"+
-	"확대 제거"+
-	"확대 제거됨"+
-	"재생 위치에 확대 추가"+
-	"녹화 컨트롤"+
-	"정지 및 저장"+
-	"접기"+
-	"녹화 컨트롤 보기"+
-	"녹화 컨트롤 이동"+
-	"녹화를 시작하는 중"+
-	"녹화를 정지하는 중"+
-	"녹화 중"+
-	"확대 마커 추가됨"+
-	"Reel에 오신 것을 환영합니다"+
-	"환영합니다"+
-	"화면 기록"+
-	"단축키"+
-	"권한 하나만 허용하면 바로 녹화할 수 있습니다."+
-	"시작하기"+
-	"윈도우의 한 영역을 녹화하는 Reel"+
-	"화면 기록 허용"+
-	"시스템 설정 › 개인정보 보호 및 보안 › 화면 기록에서 Reel을 켠 다음, Reel을 다시 여세요."+
-	"시스템 설정 열기"+
-	"켰습니다"+
-	"켜짐"+
-	"Reel 다시 시작"+
-	"시스템 설정에서 켜기를 기다리는 중…"+
-	"Reel에서 화면을 녹화할 수 있습니다"+
-	"Reel을 다시 열어야 macOS에서 권한이 적용됩니다."+
-	"회의 앱"+
-	"브라우저"+
-	"이 단축키를 기억하세요"+
-	"어떤 앱에서든 누르면 영역 녹화가 시작됩니다."+
-	"설정된 단축키가 없습니다."+
-	"단축키 변경"+
-	"이전"+
-	"다음"+
-	"완료하고 녹화"+
-	"Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/nsgo-reel/releases"+
-	"이 Reel 빌드에는 제3자 고지 사항이 없습니다.",
+var textsKo = i18n.NewTexts("Reel취소녹화Esc스페이스화면 비율자유복사됨실행 취소이 컴퓨터에서는 HEVC를 사용할 수 없어 Reel이 H.264로 녹화합니다녹화가 예기치 않게 중지되었습니다. 녹화된 부분은 보관되었습니다.시스템이 Reel의 화면 녹화를 허용하지 않았습니다.녹화할 디스플레이가 없습니다.이 시스템에서 비디오 인코더를 찾을 수 없어 Reel이 녹화할 수 없습니다.확인녹화할 대상 선택아무 곳이나 드래그하여 새로 선택안쪽을 드래그하여 이동 · 모서리를 드래그하여 크기 조절비율을 고르면 모양이 고정됨포인터를 움직여 윈도우를 강조하고, 클릭하여 녹화화면을 클릭하여 선택하거나 스페이스 바를 누르세요녹화 · 영역녹화 · 화면지금 시작녹화 옵션카운트다운카운트다운: 끔포인터 보기포인터: 표시포인터: 숨김영역 선택드래그하여 영역 선택영역을 선택할 화면 정지 이미지Reel · 시작하는 중Reel · 정지하는 중Reel · 내보내는 중녹화 정지내보내는 중설정…Reel 종료정지다시 녹화버리기영역 녹화화면 녹화윈도우 녹화마지막 녹화 열기Reel 빠른 패널녹화 시작녹화할 대상화면윈도우영역최근 녹화아직 녹화가 없습니다파일 복사설정종료방금어제Reel 설정일반언어시스템비디오프레임률카운트다운끔비디오 코덱녹화 중포인터 보기녹화에 포인터 포함클릭 강조클릭한 곳에 원이 나타납니다이 시스템에서는 사용할 수 없음단축키녹화 시작/정지확대 마커 추가녹화 중 포인터 위치 확대단축키 입력없음단축키 없음단축키 제거다른 앱에서 이 단축키를 사용 중입니다확대클릭 시 자동 확대새 녹화에서 클릭한 곳을 확대확대 배율저장저장 위치기본값선택…녹화 저장 위치선택기본 포맷GIF 프레임률GIF 크기정보감사의 말Reel이 사용하는 오픈 소스 소프트웨어보기녹화 제목미리보기타임라인다듬기 시작점다듬기 끝점핸들을 드래그하여 다듬기 · 트랙을 클릭하여 이동포맷버리기다른 이름으로 저장…복사저장내보내는 중녹화를 버렸습니다복사됨 — 어디에든 붙여넣을 수 있습니다미리보기에는 GStreamer의 H.264 디코더가 필요합니다. gst-libav(Debian과 Ubuntu에서는 gstreamer1.0-libav)를 설치하세요. 저장과 내보내기는 그대로 사용할 수 있습니다.확대 트랙확대 시작점확대 끝점확대 제거확대 제거됨재생 위치에 확대 추가녹화 컨트롤정지 및 저장접기녹화 컨트롤 보기녹화 컨트롤 이동녹화를 시작하는 중녹화를 정지하는 중녹화 중확대 마커 추가됨Reel에 오신 것을 환영합니다환영합니다화면 기록단축키권한 하나만 허용하면 바로 녹화할 수 있습니다.시작하기윈도우의 한 영역을 녹화하는 Reel화면 기록 허용시스템 설정 › 개인정보 보호 및 보안 › 화면 기록에서 Reel을 켠 다음, Reel을 다시 여세요.시스템 설정 열기켰습니다켜짐Reel 다시 시작시스템 설정에서 켜기를 기다리는 중…Reel에서 화면을 녹화할 수 있습니다Reel을 다시 열어야 macOS에서 권한이 적용됩니다.회의 앱브라우저이 단축키를 기억하세요어떤 앱에서든 누르면 영역 녹화가 시작됩니다.설정된 단축키가 없습니다.단축키 변경이전다음완료하고 녹화Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/reel-app/releases이 Reel 빌드에는 제3자 고지 사항이 없습니다.",
 	[]uint16{
-		4,
-		6,
-		6,
-		3,
-		12,
-		13,
-		6,
-		9,
-		13,
-		84,
-		92,
-		67,
-		42,
-		96,
-		6,
-		23,
-		46,
-		78,
-		39,
-		69,
-		71,
-		16,
-		16,
-		13,
-		13,
-		15,
-		20,
-		16,
-		17,
-		17,
-		13,
-		29,
-		43,
-		24,
-		24,
-		24,
-		13,
-		16,
-		9,
-		11,
-		6,
-		13,
-		9,
-		13,
-		13,
-		16,
-		23,
-		18,
-		13,
-		16,
-		6,
-		9,
-		6,
-		13,
-		29,
-		13,
-		6,
-		6,
-		6,
-		6,
-		11,
-		6,
-		6,
-		9,
-		9,
-		12,
-		15,
-		3,
-		16,
-		10,
-		16,
-		26,
-		13,
-		39,
-		43,
-		9,
-		20,
-		20,
-		34,
-		16,
-		6,
-		16,
-		16,
-		53,
-		6,
-		24,
-		40,
-		13,
-		6,
-		13,
-		9,
-		9,
-		20,
-		6,
-		13,
-		16,
-		10,
-		6,
-		13,
-		50,
-		6,
-		13,
-		12,
-		12,
-		19,
-		16,
-		68,
-		6,
-		9,
-		29,
-		6,
-		6,
-		16,
-		25,
-		56,
-		207,
-		13,
-		16,
-		13,
-		13,
-		16,
-		30,
-		16,
-		17,
-		6,
-		23,
-		23,
-		26,
-		26,
-		10,
-		23,
-		37,
-		15,
-		13,
-		9,
-		64,
-		12,
-		44,
-		20,
-		121,
-		23,
-		12,
-		6,
-		18,
-		52,
-		47,
-		63,
-		10,
-		12,
-		32,
-		63,
-		36,
-		16,
-		6,
-		6,
-		19,
-		818,
-		60,
+		4, 6, 6, 3, 12, 13, 6, 9, 13, 84, 92, 67, 42, 96, 6, 23,
+		46, 78, 39, 69, 71, 16, 16, 13, 13, 15, 20, 16, 17, 17, 13, 29,
+		43, 24, 24, 24, 13, 16, 9, 11, 6, 13, 9, 13, 13, 16, 23, 18,
+		13, 16, 6, 9, 6, 13, 29, 13, 6, 6, 6, 6, 11, 6, 6, 9,
+		9, 12, 15, 3, 16, 10, 16, 26, 13, 39, 43, 9, 20, 20, 34, 16,
+		6, 16, 16, 53, 6, 24, 40, 13, 6, 13, 9, 9, 20, 6, 13, 16,
+		10, 6, 13, 50, 6, 13, 12, 12, 19, 16, 68, 6, 9, 29, 6, 6,
+		16, 25, 56, 207, 13, 16, 13, 13, 16, 30, 16, 17, 6, 23, 23, 26,
+		26, 10, 23, 37, 15, 13, 9, 64, 12, 44, 20, 121, 23, 12, 6, 18,
+		52, 47, 63, 10, 12, 32, 63, 36, 16, 6, 6, 19, 817, 60,
 	})
 
 // textsPl are the messages without arguments in pl.
-var textsPl = i18n.NewTexts(""+
-	"Reel"+
-	"Anuluj"+
-	"Nagrywaj"+
-	"Esc"+
-	"Spacja"+
-	"Proporcje"+
-	"Dowolne"+
-	"Skopiowano"+
-	"Cofnij"+
-	"HEVC nie jest dostępny na tym komputerze, więc Reel nagrywa w H.264"+
-	"Nagrywanie nieoczekiwanie się zatrzymało. To, co zostało nagrane, zachowano."+
-	"System nie pozwolił aplikacji Reel nagrywać ekranu."+
-	"Brak ekranu do nagrania."+
-	"Reel nie może nagrywać, ponieważ w tym systemie nie znaleziono kodera wideo."+
-	"OK"+
-	"Wybierz, co nagrać"+
-	"Przeciągnij gdziekolwiek, by zaznaczyć od nowa"+
-	"Przeciągnij środek, by przesunąć · rogi, by zmienić rozmiar"+
-	"Proporcje blokują kształt"+
-	"Wskaż okno, by je podświetlić, i kliknij, by nagrać"+
-	"Kliknij ekran, by go wybrać, lub naciśnij Spację"+
-	"Nagrywanie · Obszar"+
-	"Nagrywanie · Ekran"+
-	"Zacznij teraz"+
-	"Opcje nagrywania"+
-	"Odliczanie"+
-	"Odliczanie: wył."+
-	"Pokaż wskaźnik"+
-	"Wskaźnik: widoczny"+
-	"Wskaźnik: ukryty"+
-	"Wybierz obszar"+
-	"Przeciągnij, by wybrać obszar"+
-	"Zatrzymany obraz ekranu do wyboru obszaru"+
-	"Reel · Uruchamianie"+
-	"Reel · Zatrzymywanie"+
-	"Reel · Eksportowanie"+
-	"Zatrzymaj nagrywanie"+
-	"Eksportowanie"+
-	"Ustawienia…"+
-	"Zakończ Reel"+
-	"Zatrzymaj"+
-	"Od nowa"+
-	"Odrzuć"+
-	"Nagraj obszar"+
-	"Nagraj ekran"+
-	"Nagraj okno"+
-	"Otwórz ostatnie nagranie"+
-	"Szybki panel Reel"+
-	"Zacznij nagrywanie"+
-	"Co nagrać"+
-	"Ekran"+
-	"Okno"+
-	"Obszar"+
-	"Ostatnie"+
-	"Nie ma jeszcze nagrań"+
-	"Kopiuj plik"+
-	"Ustawienia"+
-	"Zakończ"+
-	"Przed chwilą"+
-	"Wczoraj"+
-	"Ustawienia Reel"+
-	"Ogólne"+
-	"Język"+
-	"Systemowy"+
-	"Wideo"+
-	"Liczba klatek"+
-	"Odliczanie"+
-	"Wył."+
-	"Kodek wideo"+
-	"Podczas nagrywania"+
-	"Pokazuj wskaźnik"+
-	"Uwzględniaj wskaźnik w nagraniach"+
-	"Wyróżniaj kliknięcia"+
-	"W miejscu kliknięcia pojawia się pierścień"+
-	"Niedostępne w tym systemie"+
-	"Skrót"+
-	"Rozpocznij / zatrzymaj nagrywanie"+
-	"Oznacz powiększenie"+
-	"Podczas nagrywania powiększ miejsce przy wskaźniku"+
-	"Naciśnij skrót"+
-	"Brak"+
-	"Brak skrótu"+
-	"Usuń skrót"+
-	"Tego skrótu używa inna aplikacja"+
-	"Powiększenie"+
-	"Powiększanie przy kliknięciach"+
-	"W nowych nagraniach powiększaj miejsce kliknięcia"+
-	"Stopień powiększenia"+
-	"Zapisywanie"+
-	"Zapisuj w"+
-	"Domyślny"+
-	"Wybierz…"+
-	"Zapisuj nagrania w"+
-	"Wybierz"+
-	"Domyślny format"+
-	"Liczba klatek GIF"+
-	"Rozmiar GIF"+
-	"Informacje"+
-	"Podziękowania"+
-	"Oprogramowanie z otwartym kodem używane przez Reel"+
-	"Pokaż"+
-	"Tytuł nagrania"+
-	"Podgląd"+
-	"Oś czasu"+
-	"Początek przycięcia"+
-	"Koniec przycięcia"+
-	"Przeciągnij uchwyty, by przyciąć · kliknij oś, by przewinąć"+
-	"Format"+
-	"Odrzuć"+
-	"Zapisz jako…"+
-	"Kopiuj"+
-	"Zapisz"+
-	"Eksportowanie"+
-	"Nagranie odrzucone"+
-	"Skopiowano — wklej, gdzie chcesz"+
-	"Podgląd wymaga dekodera H.264 z GStreamera: zainstaluj gst-libav (gstreamer1.0-libav w Debianie i Ubuntu). Zapisywanie i eksport nadal działają."+
-	"Ścieżka powiększeń"+
-	"Początek powiększenia"+
-	"Koniec powiększenia"+
-	"Usuń powiększenie"+
-	"Usunięto powiększenie"+
-	"Dodaj powiększenie w miejscu odtwarzania"+
-	"Sterowanie nagrywaniem"+
-	"Zatrzymaj i zapisz"+
-	"Zwiń"+
-	"Pokaż sterowanie nagrywaniem"+
-	"Przenieś pasek nagrywania"+
-	"Rozpoczynanie nagrywania"+
-	"Zatrzymywanie nagrywania"+
-	"Nagrywanie"+
-	"Oznaczono powiększenie"+
-	"Witaj w Reel"+
-	"Powitanie"+
-	"Nagrywanie ekranu"+
-	"Skrót"+
-	"Udziel jednego pozwolenia i możesz nagrywać."+
-	"Zaczynamy"+
-	"Reel nagrywa obszar okna"+
-	"Zezwól na nagrywanie ekranu"+
-	"Włącz Reel w Ustawieniach systemowych › Prywatność i ochrona › Nagrywanie ekranu, a potem otwórz Reel ponownie."+
-	"Otwórz Ustawienia systemowe"+
-	"Gotowe, włączone"+
-	"Włączone"+
-	"Uruchom Reel ponownie"+
-	"Czekam, aż włączysz to w Ustawieniach systemowych…"+
-	"Reel może nagrywać ekran"+
-	"macOS zastosuje to po ponownym otwarciu Reel."+
-	"Spotkania"+
-	"Przeglądarka"+
-	"Zapamiętaj ten skrót"+
-	"Naciśnij go w dowolnej aplikacji, by zacząć nagrywanie obszaru."+
-	"Nie ustawiono skrótu."+
-	"Zmień skrót"+
-	"Wstecz"+
-	"Dalej"+
-	"Zakończ i nagraj"+
-	"Reel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Ta kompilacja Reel nie zawiera informacji o oprogramowaniu innych firm.",
+var textsPl = i18n.NewTexts("ReelAnulujNagrywajEscSpacjaProporcjeDowolneSkopiowanoCofnijHEVC nie jest dostępny na tym komputerze, więc Reel nagrywa w H.264Nagrywanie nieoczekiwanie się zatrzymało. To, co zostało nagrane, zachowano.System nie pozwolił aplikacji Reel nagrywać ekranu.Brak ekranu do nagrania.Reel nie może nagrywać, ponieważ w tym systemie nie znaleziono kodera wideo.OKWybierz, co nagraćPrzeciągnij gdziekolwiek, by zaznaczyć od nowaPrzeciągnij środek, by przesunąć · rogi, by zmienić rozmiarProporcje blokują kształtWskaż okno, by je podświetlić, i kliknij, by nagraćKliknij ekran, by go wybrać, lub naciśnij SpacjęNagrywanie · ObszarNagrywanie · EkranZacznij terazOpcje nagrywaniaOdliczanieOdliczanie: wył.Pokaż wskaźnikWskaźnik: widocznyWskaźnik: ukrytyWybierz obszarPrzeciągnij, by wybrać obszarZatrzymany obraz ekranu do wyboru obszaruReel · UruchamianieReel · ZatrzymywanieReel · EksportowanieZatrzymaj nagrywanieEksportowanieUstawienia…Zakończ ReelZatrzymajOd nowaOdrzućNagraj obszarNagraj ekranNagraj oknoOtwórz ostatnie nagranieSzybki panel ReelZacznij nagrywanieCo nagraćEkranOknoObszarOstatnieNie ma jeszcze nagrańKopiuj plikUstawieniaZakończPrzed chwiląWczorajUstawienia ReelOgólneJęzykSystemowyWideoLiczba klatekOdliczanieWył.Kodek wideoPodczas nagrywaniaPokazuj wskaźnikUwzględniaj wskaźnik w nagraniachWyróżniaj kliknięciaW miejscu kliknięcia pojawia się pierścieńNiedostępne w tym systemieSkrótRozpocznij / zatrzymaj nagrywanieOznacz powiększeniePodczas nagrywania powiększ miejsce przy wskaźnikuNaciśnij skrótBrakBrak skrótuUsuń skrótTego skrótu używa inna aplikacjaPowiększeniePowiększanie przy kliknięciachW nowych nagraniach powiększaj miejsce kliknięciaStopień powiększeniaZapisywanieZapisuj wDomyślnyWybierz…Zapisuj nagrania wWybierzDomyślny formatLiczba klatek GIFRozmiar GIFInformacjePodziękowaniaOprogramowanie z otwartym kodem używane przez ReelPokażTytuł nagraniaPodglądOś czasuPoczątek przycięciaKoniec przycięciaPrzeciągnij uchwyty, by przyciąć · kliknij oś, by przewinąćFormatOdrzućZapisz jako…KopiujZapiszEksportowanieNagranie odrzuconeSkopiowano — wklej, gdzie chceszPodgląd wymaga dekodera H.264 z GStreamera: zainstaluj gst-libav (gstreamer1.0-libav w Debianie i Ubuntu). Zapisywanie i eksport nadal działają.Ścieżka powiększeńPoczątek powiększeniaKoniec powiększeniaUsuń powiększenieUsunięto powiększenieDodaj powiększenie w miejscu odtwarzaniaSterowanie nagrywaniemZatrzymaj i zapiszZwińPokaż sterowanie nagrywaniemPrzenieś pasek nagrywaniaRozpoczynanie nagrywaniaZatrzymywanie nagrywaniaNagrywanieOznaczono powiększenieWitaj w ReelPowitanieNagrywanie ekranuSkrótUdziel jednego pozwolenia i możesz nagrywać.ZaczynamyReel nagrywa obszar oknaZezwól na nagrywanie ekranuWłącz Reel w Ustawieniach systemowych › Prywatność i ochrona › Nagrywanie ekranu, a potem otwórz Reel ponownie.Otwórz Ustawienia systemoweGotowe, włączoneWłączoneUruchom Reel ponownieCzekam, aż włączysz to w Ustawieniach systemowych…Reel może nagrywać ekranmacOS zastosuje to po ponownym otwarciu Reel.SpotkaniaPrzeglądarkaZapamiętaj ten skrótNaciśnij go w dowolnej aplikacji, by zacząć nagrywanie obszaru.Nie ustawiono skrótu.Zmień skrótWsteczDalejZakończ i nagrajReel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/reel-app/releases.Ta kompilacja Reel nie zawiera informacji o oprogramowaniu innych firm.",
 	[]uint16{
-		4,
-		6,
-		8,
-		3,
-		6,
-		9,
-		7,
-		10,
-		6,
-		69,
-		79,
-		53,
-		24,
-		79,
-		2,
-		19,
-		48,
-		65,
-		27,
-		55,
-		51,
-		20,
-		19,
-		13,
-		16,
-		10,
-		17,
-		16,
-		19,
-		17,
-		14,
-		31,
-		41,
-		20,
-		21,
-		21,
-		20,
-		13,
-		13,
-		13,
-		9,
-		7,
-		7,
-		13,
-		12,
-		11,
-		25,
-		17,
-		18,
-		10,
-		5,
-		4,
-		6,
-		8,
-		22,
-		11,
-		10,
-		8,
-		13,
-		7,
-		15,
-		7,
-		6,
-		9,
-		5,
-		13,
-		10,
-		5,
-		11,
-		18,
-		17,
-		35,
-		23,
-		46,
-		27,
-		6,
-		33,
-		20,
-		52,
-		16,
-		4,
-		12,
-		12,
-		34,
-		13,
-		32,
-		51,
-		22,
-		11,
-		9,
-		9,
-		10,
-		18,
-		7,
-		16,
-		17,
-		11,
-		10,
-		14,
-		51,
-		6,
-		15,
-		8,
-		9,
-		21,
-		18,
-		66,
-		6,
-		7,
-		14,
-		6,
-		6,
-		13,
-		18,
-		34,
-		147,
-		22,
-		23,
-		20,
-		19,
-		23,
-		41,
-		22,
-		18,
-		5,
-		29,
-		26,
-		24,
-		24,
-		10,
-		23,
-		12,
-		9,
-		17,
-		6,
-		46,
-		9,
-		24,
-		28,
-		120,
-		28,
-		18,
-		10,
-		21,
-		55,
-		26,
-		45,
-		9,
-		13,
-		22,
-		66,
-		22,
-		13,
-		6,
-		5,
-		17,
-		711,
-		71,
+		4, 6, 8, 3, 6, 9, 7, 10, 6, 69, 79, 53, 24, 79, 2, 19,
+		48, 65, 27, 55, 51, 20, 19, 13, 16, 10, 17, 16, 19, 17, 14, 31,
+		41, 20, 21, 21, 20, 13, 13, 13, 9, 7, 7, 13, 12, 11, 25, 17,
+		18, 10, 5, 4, 6, 8, 22, 11, 10, 8, 13, 7, 15, 7, 6, 9,
+		5, 13, 10, 5, 11, 18, 17, 35, 23, 46, 27, 6, 33, 20, 52, 16,
+		4, 12, 12, 34, 13, 32, 51, 22, 11, 9, 9, 10, 18, 7, 16, 17,
+		11, 10, 14, 51, 6, 15, 8, 9, 21, 18, 66, 6, 7, 14, 6, 6,
+		13, 18, 34, 147, 22, 23, 20, 19, 23, 41, 22, 18, 5, 29, 26, 24,
+		24, 10, 23, 12, 9, 17, 6, 46, 9, 24, 28, 120, 28, 18, 10, 21,
+		55, 26, 45, 9, 13, 22, 66, 22, 13, 6, 5, 17, 710, 71,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
-var textsPtBR = i18n.NewTexts(""+
-	"Reel"+
-	"Cancelar"+
-	"Gravar"+
-	"Esc"+
-	"Espaço"+
-	"Proporção"+
-	"Livre"+
-	"Copiado"+
-	"Desfazer"+
-	"HEVC não está disponível neste computador, então o Reel grava em H.264"+
-	"A gravação parou inesperadamente. O que foi gravado foi mantido."+
-	"O sistema não permitiu que o Reel gravasse a tela."+
-	"Não há nenhuma tela para gravar."+
-	"O Reel não pode gravar porque não encontrou nenhum codificador de vídeo neste sistema."+
-	"OK"+
-	"Escolha o que gravar"+
-	"Arraste em qualquer lugar para selecionar"+
-	"Arraste por dentro para mover · os cantos para redimensionar"+
-	"A proporção trava o formato"+
-	"Mova o ponteiro para destacar uma janela e clique para gravar"+
-	"Clique em uma tela para escolhê-la ou pressione Espaço"+
-	"Gravando · Região"+
-	"Gravando · Tela"+
-	"Começar já"+
-	"Opções de gravação"+
-	"Contagem regressiva"+
-	"Contagem regressiva: desativada"+
-	"Mostrar ponteiro"+
-	"Ponteiro: visível"+
-	"Ponteiro: oculto"+
-	"Escolha uma região"+
-	"Arraste para escolher uma região"+
-	"Tela congelada para escolher uma região"+
-	"Reel · Iniciando"+
-	"Reel · Parando"+
-	"Reel · Exportando"+
-	"Parar gravação"+
-	"Exportando"+
-	"Ajustes…"+
-	"Encerrar Reel"+
-	"Parar"+
-	"Reiniciar"+
-	"Descartar"+
-	"Gravar região"+
-	"Gravar tela"+
-	"Gravar janela"+
-	"Abrir última gravação"+
-	"Painel rápido do Reel"+
-	"Iniciar gravação"+
-	"O que gravar"+
-	"Tela"+
-	"Janela"+
-	"Região"+
-	"Recentes"+
-	"Nenhuma gravação ainda"+
-	"Copiar arquivo"+
-	"Ajustes"+
-	"Encerrar"+
-	"Agora mesmo"+
-	"Ontem"+
-	"Ajustes do Reel"+
-	"Geral"+
-	"Idioma"+
-	"Sistema"+
-	"Vídeo"+
-	"Taxa de quadros"+
-	"Contagem regressiva"+
-	"Não"+
-	"Codec de vídeo"+
-	"Durante a gravação"+
-	"Mostrar ponteiro"+
-	"Incluir o ponteiro nas gravações"+
-	"Destacar cliques"+
-	"Um anel aparece onde você clica"+
-	"Indisponível neste sistema"+
-	"Atalho de teclado"+
-	"Iniciar / parar gravação"+
-	"Marcar um zoom"+
-	"Durante a gravação, dá zoom no ponteiro"+
-	"Pressione um atalho"+
-	"Nenhum"+
-	"Sem atalho"+
-	"Remover atalho"+
-	"Outro app usa este atalho"+
-	"Zoom"+
-	"Zoom automático nos cliques"+
-	"Dá zoom onde você clica nas novas gravações"+
-	"Nível de zoom"+
-	"Salvamento"+
-	"Salvar em"+
-	"Padrão"+
-	"Escolher…"+
-	"Salvar gravações em"+
-	"Escolher"+
-	"Formato padrão"+
-	"Taxa de quadros do GIF"+
-	"Tamanho do GIF"+
-	"Sobre"+
-	"Reconhecimentos"+
-	"Software de código aberto usado pelo Reel"+
-	"Mostrar"+
-	"Título da gravação"+
-	"Prévia"+
-	"Linha do tempo"+
-	"Início do corte"+
-	"Fim do corte"+
-	"Arraste as alças para aparar · clique na trilha para navegar"+
-	"Formato"+
-	"Descartar"+
-	"Salvar como…"+
-	"Copiar"+
-	"Salvar"+
-	"Exportando"+
-	"Gravação descartada"+
-	"Copiado — cole onde quiser"+
-	"A prévia precisa do decodificador H.264 do GStreamer: instale o gst-libav (gstreamer1.0-libav no Debian e no Ubuntu). Salvar e exportar continuam funcionando."+
-	"Trilha de zoom"+
-	"Início do zoom"+
-	"Fim do zoom"+
-	"Remover zoom"+
-	"Zoom removido"+
-	"Adicionar zoom no cursor de reprodução"+
-	"Controles de gravação"+
-	"Parar e salvar"+
-	"Recolher"+
-	"Mostrar controles de gravação"+
-	"Mover controles de gravação"+
-	"Iniciando gravação"+
-	"Parando gravação"+
-	"Gravando"+
-	"Zoom marcado"+
-	"Boas-vindas ao Reel"+
-	"Boas-vindas"+
-	"Gravação de Tela"+
-	"Atalho"+
-	"Conceda uma permissão e já pode gravar."+
-	"Começar"+
-	"O Reel gravando uma região de uma janela"+
-	"Permita a gravação de tela"+
-	"Ative o Reel em Ajustes do Sistema › Privacidade e Segurança › Gravação de Tela e reabra o Reel."+
-	"Abrir Ajustes do Sistema"+
-	"Já ativei"+
-	"Ativado"+
-	"Reiniciar o Reel"+
-	"Aguardando você ativar nos Ajustes do Sistema…"+
-	"O Reel pode gravar a tela"+
-	"O macOS aplica a mudança quando o Reel é reaberto."+
-	"App de reuniões"+
-	"Navegador"+
-	"Lembre-se deste atalho"+
-	"Pressione-o em qualquer app para gravar uma região."+
-	"Nenhum atalho definido."+
-	"Alterar atalho"+
-	"Voltar"+
-	"Próximo"+
-	"Concluir e gravar"+
-	"O Reel usa bibliotecas do projeto FFmpeg (ffmpeg.org) sob a GNU Lesser General Public License 2.1, com o LAME vinculado a elas sob a mesma licença, e libvpx, Opus, libxml2, libvpl da Intel (Windows) e OpenH264 da Cisco (Linux) sob as licenças BSD e MIT abaixo. As bibliotecas acompanham o Reel como bibliotecas compartilhadas, que você pode substituir por versões próprias, e você pode fazer engenharia reversa do Reel para depurar essas alterações. O código-fonte completo delas, os arquivos das versões do FFmpeg e do LAME com o patch aplicado ao FFmpeg, acompanha cada versão do Reel para Windows e Linux em https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Esta compilação do Reel não lista avisos de terceiros.",
+var textsPtBR = i18n.NewTexts("ReelCancelarGravarEscEspaçoProporçãoLivreCopiadoDesfazerHEVC não está disponível neste computador, então o Reel grava em H.264A gravação parou inesperadamente. O que foi gravado foi mantido.O sistema não permitiu que o Reel gravasse a tela.Não há nenhuma tela para gravar.O Reel não pode gravar porque não encontrou nenhum codificador de vídeo neste sistema.OKEscolha o que gravarArraste em qualquer lugar para selecionarArraste por dentro para mover · os cantos para redimensionarA proporção trava o formatoMova o ponteiro para destacar uma janela e clique para gravarClique em uma tela para escolhê-la ou pressione EspaçoGravando · RegiãoGravando · TelaComeçar jáOpções de gravaçãoContagem regressivaContagem regressiva: desativadaMostrar ponteiroPonteiro: visívelPonteiro: ocultoEscolha uma regiãoArraste para escolher uma regiãoTela congelada para escolher uma regiãoReel · IniciandoReel · ParandoReel · ExportandoParar gravaçãoExportandoAjustes…Encerrar ReelPararReiniciarDescartarGravar regiãoGravar telaGravar janelaAbrir última gravaçãoPainel rápido do ReelIniciar gravaçãoO que gravarTelaJanelaRegiãoRecentesNenhuma gravação aindaCopiar arquivoAjustesEncerrarAgora mesmoOntemAjustes do ReelGeralIdiomaSistemaVídeoTaxa de quadrosContagem regressivaNãoCodec de vídeoDurante a gravaçãoMostrar ponteiroIncluir o ponteiro nas gravaçõesDestacar cliquesUm anel aparece onde você clicaIndisponível neste sistemaAtalho de tecladoIniciar / parar gravaçãoMarcar um zoomDurante a gravação, dá zoom no ponteiroPressione um atalhoNenhumSem atalhoRemover atalhoOutro app usa este atalhoZoomZoom automático nos cliquesDá zoom onde você clica nas novas gravaçõesNível de zoomSalvamentoSalvar emPadrãoEscolher…Salvar gravações emEscolherFormato padrãoTaxa de quadros do GIFTamanho do GIFSobreReconhecimentosSoftware de código aberto usado pelo ReelMostrarTítulo da gravaçãoPréviaLinha do tempoInício do corteFim do corteArraste as alças para aparar · clique na trilha para navegarFormatoDescartarSalvar como…CopiarSalvarExportandoGravação descartadaCopiado — cole onde quiserA prévia precisa do decodificador H.264 do GStreamer: instale o gst-libav (gstreamer1.0-libav no Debian e no Ubuntu). Salvar e exportar continuam funcionando.Trilha de zoomInício do zoomFim do zoomRemover zoomZoom removidoAdicionar zoom no cursor de reproduçãoControles de gravaçãoParar e salvarRecolherMostrar controles de gravaçãoMover controles de gravaçãoIniciando gravaçãoParando gravaçãoGravandoZoom marcadoBoas-vindas ao ReelBoas-vindasGravação de TelaAtalhoConceda uma permissão e já pode gravar.ComeçarO Reel gravando uma região de uma janelaPermita a gravação de telaAtive o Reel em Ajustes do Sistema › Privacidade e Segurança › Gravação de Tela e reabra o Reel.Abrir Ajustes do SistemaJá ativeiAtivadoReiniciar o ReelAguardando você ativar nos Ajustes do Sistema…O Reel pode gravar a telaO macOS aplica a mudança quando o Reel é reaberto.App de reuniõesNavegadorLembre-se deste atalhoPressione-o em qualquer app para gravar uma região.Nenhum atalho definido.Alterar atalhoVoltarPróximoConcluir e gravarO Reel usa bibliotecas do projeto FFmpeg (ffmpeg.org) sob a GNU Lesser General Public License 2.1, com o LAME vinculado a elas sob a mesma licença, e libvpx, Opus, libxml2, libvpl da Intel (Windows) e OpenH264 da Cisco (Linux) sob as licenças BSD e MIT abaixo. As bibliotecas acompanham o Reel como bibliotecas compartilhadas, que você pode substituir por versões próprias, e você pode fazer engenharia reversa do Reel para depurar essas alterações. O código-fonte completo delas, os arquivos das versões do FFmpeg e do LAME com o patch aplicado ao FFmpeg, acompanha cada versão do Reel para Windows e Linux em https://github.com/nsgo-dev/reel-app/releases.Esta compilação do Reel não lista avisos de terceiros.",
 	[]uint16{
-		4,
-		8,
-		6,
-		3,
-		7,
-		11,
-		5,
-		7,
-		8,
-		74,
-		66,
-		51,
-		34,
-		89,
-		2,
-		20,
-		41,
-		61,
-		29,
-		61,
-		56,
-		19,
-		16,
-		12,
-		22,
-		19,
-		31,
-		16,
-		18,
-		16,
-		19,
-		33,
-		40,
-		17,
-		15,
-		18,
-		16,
-		10,
-		10,
-		13,
-		5,
-		9,
-		9,
-		14,
-		11,
-		13,
-		24,
-		22,
-		18,
-		12,
-		4,
-		6,
-		7,
-		8,
-		24,
-		14,
-		7,
-		8,
-		11,
-		5,
-		15,
-		5,
-		6,
-		7,
-		6,
-		15,
-		19,
-		4,
-		15,
-		20,
-		16,
-		34,
-		16,
-		32,
-		27,
-		17,
-		26,
-		14,
-		42,
-		19,
-		6,
-		10,
-		14,
-		25,
-		4,
-		28,
-		47,
-		14,
-		10,
-		9,
-		7,
-		11,
-		21,
-		8,
-		15,
-		22,
-		14,
-		5,
-		15,
-		42,
-		7,
-		21,
-		7,
-		14,
-		16,
-		12,
-		62,
-		7,
-		9,
-		14,
-		6,
-		6,
-		10,
-		21,
-		28,
-		159,
-		14,
-		15,
-		11,
-		12,
-		13,
-		40,
-		23,
-		14,
-		8,
-		31,
-		29,
-		20,
-		18,
-		8,
-		12,
-		19,
-		11,
-		18,
-		6,
-		41,
-		8,
-		41,
-		28,
-		103,
-		24,
-		10,
-		7,
-		16,
-		49,
-		25,
-		52,
-		16,
-		9,
-		22,
-		52,
-		23,
-		14,
-		6,
-		8,
-		17,
-		669,
-		57,
+		4, 8, 6, 3, 7, 11, 5, 7, 8, 74, 66, 51, 34, 89, 2, 20,
+		41, 61, 29, 61, 56, 19, 16, 12, 22, 19, 31, 16, 18, 16, 19, 33,
+		40, 17, 15, 18, 16, 10, 10, 13, 5, 9, 9, 14, 11, 13, 24, 22,
+		18, 12, 4, 6, 7, 8, 24, 14, 7, 8, 11, 5, 15, 5, 6, 7,
+		6, 15, 19, 4, 15, 20, 16, 34, 16, 32, 27, 17, 26, 14, 42, 19,
+		6, 10, 14, 25, 4, 28, 47, 14, 10, 9, 7, 11, 21, 8, 15, 22,
+		14, 5, 15, 42, 7, 21, 7, 14, 16, 12, 62, 7, 9, 14, 6, 6,
+		10, 21, 28, 159, 14, 15, 11, 12, 13, 40, 23, 14, 8, 31, 29, 20,
+		18, 8, 12, 19, 11, 18, 6, 41, 8, 41, 28, 103, 24, 10, 7, 16,
+		49, 25, 52, 16, 9, 22, 52, 23, 14, 6, 8, 17, 668, 57,
 	})
 
 // textsRu are the messages without arguments in ru.
-var textsRu = i18n.NewTexts(""+
-	"Reel"+
-	"Отменить"+
-	"Запись"+
-	"Esc"+
-	"Пробел"+
-	"Пропорции"+
-	"Свободно"+
-	"Скопировано"+
-	"Вернуть"+
-	"HEVC недоступен на этом компьютере, поэтому Reel записывает в H.264"+
-	"Запись неожиданно остановилась. Записанное сохранено."+
-	"Система не разрешила Reel записывать экран."+
-	"Нет экрана для записи."+
-	"Reel не может записывать: в системе не найден видеокодировщик."+
-	"ОК"+
-	"Выберите, что записывать"+
-	"Тяните где угодно, чтобы выделить заново"+
-	"Тяните внутри — перемещение · за углы — размер"+
-	"Пропорции фиксируют форму"+
-	"Наведите указатель на окно и нажмите, чтобы записать"+
-	"Щёлкните экран, чтобы выбрать его, или нажмите Пробел"+
-	"Запись · Область"+
-	"Запись · Экран"+
-	"Начать сейчас"+
-	"Параметры записи"+
-	"Обратный отсчёт"+
-	"Обратный отсчёт: выкл."+
-	"Показывать указатель"+
-	"Указатель: виден"+
-	"Указатель: скрыт"+
-	"Выбор области"+
-	"Потяните, чтобы выбрать область"+
-	"Снимок экрана для выбора области"+
-	"Reel · Запуск"+
-	"Reel · Остановка"+
-	"Reel · Экспорт"+
-	"Остановить запись"+
-	"Экспорт"+
-	"Настройки…"+
-	"Завершить Reel"+
-	"Стоп"+
-	"Заново"+
-	"Удалить"+
-	"Записать область"+
-	"Записать экран"+
-	"Записать окно"+
-	"Открыть последнюю запись"+
-	"Быстрая панель Reel"+
-	"Начать запись"+
-	"Что записывать"+
-	"Экран"+
-	"Окно"+
-	"Область"+
-	"Недавние"+
-	"Записей пока нет"+
-	"Скопировать файл"+
-	"Настройки"+
-	"Выйти"+
-	"Только что"+
-	"Вчера"+
-	"Настройки Reel"+
-	"Основные"+
-	"Язык"+
-	"Системный"+
-	"Видео"+
-	"Частота кадров"+
-	"Обратный отсчёт"+
-	"Выкл."+
-	"Видеокодек"+
-	"Во время записи"+
-	"Показывать указатель"+
-	"Включать указатель в запись"+
-	"Подсвечивать клики"+
-	"В месте клика появляется кольцо"+
-	"Недоступно в этой системе"+
-	"Сочетание клавиш"+
-	"Начать / остановить запись"+
-	"Отметить увеличение"+
-	"Увеличивать область у указателя во время записи"+
-	"Нажмите клавиши"+
-	"Нет"+
-	"Нет сочетания клавиш"+
-	"Удалить сочетание клавиш"+
-	"Это сочетание занято другим приложением"+
-	"Увеличение"+
-	"Автоувеличение по кликам"+
-	"Увеличивать место клика в новых записях"+
-	"Степень увеличения"+
-	"Сохранение"+
-	"Сохранять в"+
-	"По умолчанию"+
-	"Выбрать…"+
-	"Сохранять записи в"+
-	"Выбрать"+
-	"Формат по умолчанию"+
-	"Частота кадров GIF"+
-	"Размер GIF"+
-	"О программе"+
-	"Благодарности"+
-	"ПО с открытым кодом, которое использует Reel"+
-	"Показать"+
-	"Название записи"+
-	"Предпросмотр"+
-	"Шкала времени"+
-	"Начало обрезки"+
-	"Конец обрезки"+
-	"Тяните маркеры, чтобы обрезать · нажмите на дорожку для перехода"+
-	"Формат"+
-	"Удалить"+
-	"Сохранить как…"+
-	"Копировать"+
-	"Сохранить"+
-	"Экспорт"+
-	"Запись удалена"+
-	"Скопировано — вставьте куда угодно"+
-	"Для предпросмотра нужен декодер H.264 из GStreamer: установите gst-libav (gstreamer1.0-libav в Debian и Ubuntu). Сохранение и экспорт по-прежнему работают."+
-	"Дорожка увеличения"+
-	"Начало увеличения"+
-	"Конец увеличения"+
-	"Удалить увеличение"+
-	"Увеличение удалено"+
-	"Добавить увеличение у точки воспроизведения"+
-	"Управление записью"+
-	"Остановить и сохранить"+
-	"Свернуть"+
-	"Показать управление записью"+
-	"Переместить панель записи"+
-	"Запись начинается"+
-	"Запись останавливается"+
-	"Идёт запись"+
-	"Увеличение отмечено"+
-	"Добро пожаловать в Reel"+
-	"Приветствие"+
-	"Запись экрана"+
-	"Сочетание клавиш"+
-	"Дайте одно разрешение — и можно записывать."+
-	"Начать"+
-	"Reel записывает область окна"+
-	"Разрешите запись экрана"+
-	"Включите Reel в разделе Системные настройки › Конфиденциальность и безопасность › Запись экрана, затем снова откройте Reel."+
-	"Открыть Системные настройки"+
-	"Готово, включено"+
-	"Включено"+
-	"Перезапустить Reel"+
-	"Ждём, пока вы включите его в Системных настройках…"+
-	"Reel может записывать экран"+
-	"macOS применит разрешение после перезапуска Reel."+
-	"Видеовстречи"+
-	"Браузер"+
-	"Запомните это сочетание"+
-	"Нажмите его в любом приложении, чтобы начать запись области."+
-	"Сочетание клавиш не задано."+
-	"Изменить сочетание"+
-	"Назад"+
-	"Далее"+
-	"Готово, начать запись"+
-	"Reel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"В этой сборке Reel нет уведомлений о стороннем ПО.",
+var textsRu = i18n.NewTexts("ReelОтменитьЗаписьEscПробелПропорцииСвободноСкопированоВернутьHEVC недоступен на этом компьютере, поэтому Reel записывает в H.264Запись неожиданно остановилась. Записанное сохранено.Система не разрешила Reel записывать экран.Нет экрана для записи.Reel не может записывать: в системе не найден видеокодировщик.ОКВыберите, что записыватьТяните где угодно, чтобы выделить зановоТяните внутри — перемещение · за углы — размерПропорции фиксируют формуНаведите указатель на окно и нажмите, чтобы записатьЩёлкните экран, чтобы выбрать его, или нажмите ПробелЗапись · ОбластьЗапись · ЭкранНачать сейчасПараметры записиОбратный отсчётОбратный отсчёт: выкл.Показывать указательУказатель: виденУказатель: скрытВыбор областиПотяните, чтобы выбрать областьСнимок экрана для выбора областиReel · ЗапускReel · ОстановкаReel · ЭкспортОстановить записьЭкспортНастройки…Завершить ReelСтопЗановоУдалитьЗаписать областьЗаписать экранЗаписать окноОткрыть последнюю записьБыстрая панель ReelНачать записьЧто записыватьЭкранОкноОбластьНедавниеЗаписей пока нетСкопировать файлНастройкиВыйтиТолько чтоВчераНастройки ReelОсновныеЯзыкСистемныйВидеоЧастота кадровОбратный отсчётВыкл.ВидеокодекВо время записиПоказывать указательВключать указатель в записьПодсвечивать кликиВ месте клика появляется кольцоНедоступно в этой системеСочетание клавишНачать / остановить записьОтметить увеличениеУвеличивать область у указателя во время записиНажмите клавишиНетНет сочетания клавишУдалить сочетание клавишЭто сочетание занято другим приложениемУвеличениеАвтоувеличение по кликамУвеличивать место клика в новых записяхСтепень увеличенияСохранениеСохранять вПо умолчаниюВыбрать…Сохранять записи вВыбратьФормат по умолчаниюЧастота кадров GIFРазмер GIFО программеБлагодарностиПО с открытым кодом, которое использует ReelПоказатьНазвание записиПредпросмотрШкала времениНачало обрезкиКонец обрезкиТяните маркеры, чтобы обрезать · нажмите на дорожку для переходаФорматУдалитьСохранить как…КопироватьСохранитьЭкспортЗапись удаленаСкопировано — вставьте куда угодноДля предпросмотра нужен декодер H.264 из GStreamer: установите gst-libav (gstreamer1.0-libav в Debian и Ubuntu). Сохранение и экспорт по-прежнему работают.Дорожка увеличенияНачало увеличенияКонец увеличенияУдалить увеличениеУвеличение удаленоДобавить увеличение у точки воспроизведенияУправление записьюОстановить и сохранитьСвернутьПоказать управление записьюПереместить панель записиЗапись начинаетсяЗапись останавливаетсяИдёт записьУвеличение отмеченоДобро пожаловать в ReelПриветствиеЗапись экранаСочетание клавишДайте одно разрешение — и можно записывать.НачатьReel записывает область окнаРазрешите запись экранаВключите Reel в разделе Системные настройки › Конфиденциальность и безопасность › Запись экрана, затем снова откройте Reel.Открыть Системные настройкиГотово, включеноВключеноПерезапустить ReelЖдём, пока вы включите его в Системных настройках…Reel может записывать экранmacOS применит разрешение после перезапуска Reel.ВидеовстречиБраузерЗапомните это сочетаниеНажмите его в любом приложении, чтобы начать запись области.Сочетание клавиш не задано.Изменить сочетаниеНазадДалееГотово, начать записьReel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/reel-app/releases.В этой сборке Reel нет уведомлений о стороннем ПО.",
 	[]uint16{
-		4,
-		16,
-		12,
-		3,
-		12,
-		18,
-		16,
-		22,
-		14,
-		111,
-		100,
-		76,
-		40,
-		110,
-		4,
-		45,
-		74,
-		86,
-		48,
-		96,
-		97,
-		30,
-		26,
-		25,
-		31,
-		29,
-		40,
-		39,
-		30,
-		30,
-		25,
-		58,
-		60,
-		20,
-		26,
-		22,
-		33,
-		14,
-		21,
-		23,
-		8,
-		12,
-		14,
-		31,
-		27,
-		25,
-		46,
-		32,
-		25,
-		27,
-		10,
-		8,
-		14,
-		16,
-		30,
-		31,
-		18,
-		10,
-		19,
-		10,
-		23,
-		16,
-		8,
-		18,
-		10,
-		27,
-		29,
-		9,
-		20,
-		28,
-		39,
-		51,
-		35,
-		58,
-		47,
-		31,
-		48,
-		37,
-		88,
-		29,
-		6,
-		38,
-		46,
-		74,
-		20,
-		46,
-		73,
-		35,
-		20,
-		21,
-		23,
-		17,
-		34,
-		14,
-		36,
-		31,
-		16,
-		21,
-		26,
-		77,
-		16,
-		29,
-		24,
-		25,
-		27,
-		25,
-		118,
-		12,
-		14,
-		28,
-		20,
-		18,
-		14,
-		27,
-		65,
-		233,
-		35,
-		33,
-		31,
-		35,
-		35,
-		82,
-		35,
-		42,
-		16,
-		52,
-		48,
-		33,
-		43,
-		21,
-		37,
-		39,
-		22,
-		25,
-		31,
-		80,
-		12,
-		49,
-		44,
-		222,
-		52,
-		30,
-		16,
-		31,
-		93,
-		47,
-		83,
-		24,
-		14,
-		44,
-		110,
-		50,
-		35,
-		10,
-		10,
-		39,
-		995,
-		87,
+		4, 16, 12, 3, 12, 18, 16, 22, 14, 111, 100, 76, 40, 110, 4, 45,
+		74, 86, 48, 96, 97, 30, 26, 25, 31, 29, 40, 39, 30, 30, 25, 58,
+		60, 20, 26, 22, 33, 14, 21, 23, 8, 12, 14, 31, 27, 25, 46, 32,
+		25, 27, 10, 8, 14, 16, 30, 31, 18, 10, 19, 10, 23, 16, 8, 18,
+		10, 27, 29, 9, 20, 28, 39, 51, 35, 58, 47, 31, 48, 37, 88, 29,
+		6, 38, 46, 74, 20, 46, 73, 35, 20, 21, 23, 17, 34, 14, 36, 31,
+		16, 21, 26, 77, 16, 29, 24, 25, 27, 25, 118, 12, 14, 28, 20, 18,
+		14, 27, 65, 233, 35, 33, 31, 35, 35, 82, 35, 42, 16, 52, 48, 33,
+		43, 21, 37, 39, 22, 25, 31, 80, 12, 49, 44, 222, 52, 30, 16, 31,
+		93, 47, 83, 24, 14, 44, 110, 50, 35, 10, 10, 39, 994, 87,
 	})
 
 // textsTh are the messages without arguments in th.
-var textsTh = i18n.NewTexts(""+
-	"Reel"+
-	"ยกเลิก"+
-	"อัด"+
-	"Esc"+
-	"เว้นวรรค"+
-	"อัตราส่วนภาพ"+
-	"อิสระ"+
-	"คัดลอกแล้ว"+
-	"เลิกทำ"+
-	"คอมพิวเตอร์เครื่องนี้ใช้ HEVC ไม่ได้ Reel จึงบันทึกเป็น H.264"+
-	"การบันทึกหยุดโดยไม่คาดคิด ส่วนที่บันทึกไว้แล้วยังเก็บไว้"+
-	"ระบบไม่อนุญาตให้ Reel อัดหน้าจอ"+
-	"ไม่มีจอแสดงผลให้อัด"+
-	"Reel อัดไม่ได้ เพราะไม่พบตัวเข้ารหัสวิดีโอในระบบนี้"+
-	"ตกลง"+
-	"เลือกสิ่งที่จะอัด"+
-	"ลากที่ใดก็ได้เพื่อเลือกใหม่"+
-	"ลากด้านในเพื่อย้าย · ลากมุมเพื่อปรับขนาด"+
-	"สัดส่วนจะล็อกรูปทรงไว้"+
-	"เลื่อนตัวชี้เพื่อไฮไลต์หน้าต่าง แล้วคลิกเพื่ออัด"+
-	"คลิกหน้าจอเพื่อเลือก หรือกดเว้นวรรค"+
-	"กำลังอัด · พื้นที่"+
-	"กำลังอัด · หน้าจอ"+
-	"เริ่มเลย"+
-	"ตัวเลือกการอัด"+
-	"นับถอยหลัง"+
-	"นับถอยหลัง: ปิด"+
-	"แสดงตัวชี้"+
-	"ตัวชี้: แสดง"+
-	"ตัวชี้: ซ่อน"+
-	"เลือกพื้นที่"+
-	"ลากเพื่อเลือกพื้นที่"+
-	"ภาพนิ่งของหน้าจอสำหรับเลือกพื้นที่"+
-	"Reel · กำลังเริ่ม"+
-	"Reel · กำลังหยุด"+
-	"Reel · กำลังส่งออก"+
-	"หยุดอัด"+
-	"กำลังส่งออก"+
-	"การตั้งค่า…"+
-	"ออกจาก Reel"+
-	"หยุด"+
-	"เริ่มใหม่"+
-	"ทิ้ง"+
-	"อัดพื้นที่"+
-	"อัดหน้าจอ"+
-	"อัดหน้าต่าง"+
-	"เปิดคลิปล่าสุด"+
-	"แผงด่วนของ Reel"+
-	"เริ่มอัด"+
-	"สิ่งที่จะอัด"+
-	"หน้าจอ"+
-	"หน้าต่าง"+
-	"พื้นที่"+
-	"ล่าสุด"+
-	"ยังไม่มีคลิป"+
-	"คัดลอกไฟล์"+
-	"การตั้งค่า"+
-	"ออก"+
-	"เมื่อสักครู่"+
-	"เมื่อวาน"+
-	"การตั้งค่า Reel"+
-	"ทั่วไป"+
-	"ภาษา"+
-	"ระบบ"+
-	"วิดีโอ"+
-	"อัตราเฟรม"+
-	"นับถอยหลัง"+
-	"ปิด"+
-	"โคเดกวิดีโอ"+
-	"ขณะอัด"+
-	"แสดงตัวชี้"+
-	"ให้ตัวชี้ปรากฏในคลิป"+
-	"ไฮไลต์การคลิก"+
-	"มีวงแหวนขึ้นตรงที่คุณคลิก"+
-	"ใช้ไม่ได้บนระบบนี้"+
-	"คีย์ลัด"+
-	"เริ่ม / หยุดอัด"+
-	"กำหนดจุดซูม"+
-	"ขณะอัด ให้ซูมเข้าที่ตัวชี้"+
-	"กดคีย์ลัด"+
-	"ไม่มี"+
-	"ไม่มีคีย์ลัด"+
-	"ลบคีย์ลัด"+
-	"แอปอื่นใช้คีย์ลัดนี้อยู่"+
-	"ซูม"+
-	"ซูมอัตโนมัติเมื่อคลิก"+
-	"ซูมเข้าตรงที่คุณคลิกในคลิปใหม่"+
-	"ระดับการซูม"+
-	"การบันทึก"+
-	"บันทึกลง"+
-	"ค่าเริ่มต้น"+
-	"เลือก…"+
-	"บันทึกคลิปลง"+
-	"เลือก"+
-	"รูปแบบเริ่มต้น"+
-	"อัตราเฟรม GIF"+
-	"ขนาด GIF"+
-	"เกี่ยวกับ"+
-	"กิตติกรรมประกาศ"+
-	"ซอฟต์แวร์โอเพนซอร์สที่ Reel ใช้"+
-	"แสดง"+
-	"ชื่อคลิป"+
-	"ภาพตัวอย่าง"+
-	"ไทม์ไลน์"+
-	"จุดเริ่มต้นที่ตัด"+
-	"จุดสิ้นสุดที่ตัด"+
-	"ลากที่จับเพื่อตัด · คลิกแทร็กเพื่อข้ามไป"+
-	"รูปแบบ"+
-	"ทิ้ง"+
-	"บันทึกเป็น…"+
-	"คัดลอก"+
-	"บันทึก"+
-	"กำลังส่งออก"+
-	"ทิ้งคลิปแล้ว"+
-	"คัดลอกแล้ว — วางได้ทุกที่"+
-	"ภาพตัวอย่างต้องใช้ตัวถอดรหัส H.264 ของ GStreamer: ติดตั้ง gst-libav (gstreamer1.0-libav บน Debian และ Ubuntu) ส่วนการบันทึกและการส่งออกยังใช้ได้ตามปกติ"+
-	"แทร็กซูม"+
-	"จุดเริ่มซูม"+
-	"จุดสิ้นสุดซูม"+
-	"ลบการซูม"+
-	"ลบการซูมแล้ว"+
-	"เพิ่มการซูมที่หัวเล่น"+
-	"ตัวควบคุมการอัด"+
-	"หยุดและบันทึก"+
-	"ย่อ"+
-	"แสดงตัวควบคุมการอัด"+
-	"ย้ายตัวควบคุมการอัด"+
-	"กำลังเริ่มอัด"+
-	"กำลังหยุดอัด"+
-	"กำลังอัด"+
-	"กำหนดจุดซูมแล้ว"+
-	"ยินดีต้อนรับสู่ Reel"+
-	"ยินดีต้อนรับ"+
-	"การบันทึกหน้าจอ"+
-	"คีย์ลัด"+
-	"ให้สิทธิ์เพียงอย่างเดียว ก็พร้อมอัดแล้ว"+
-	"เริ่มต้นใช้งาน"+
-	"Reel กำลังอัดพื้นที่ส่วนหนึ่งของหน้าต่าง"+
-	"อนุญาตการบันทึกหน้าจอ"+
-	"เปิด Reel ในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอ แล้วเปิด Reel ใหม่"+
-	"เปิดการตั้งค่าระบบ"+
-	"เปิดแล้ว"+
-	"เปิดอยู่"+
-	"เปิด Reel ใหม่"+
-	"กำลังรอให้คุณเปิดในการตั้งค่าระบบ…"+
-	"Reel อัดหน้าจอได้แล้ว"+
-	"macOS จะใช้สิทธิ์นี้เมื่อเปิด Reel ใหม่"+
-	"แอปประชุม"+
-	"เบราว์เซอร์"+
-	"จำคีย์ลัดนี้ไว้"+
-	"กดในแอปใดก็ได้เพื่อเริ่มอัดพื้นที่"+
-	"ยังไม่ได้ตั้งคีย์ลัด"+
-	"เปลี่ยนคีย์ลัด"+
-	"ย้อนกลับ"+
-	"ถัดไป"+
-	"เสร็จแล้วเริ่มอัด"+
-	"Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/nsgo-reel/releases"+
-	"Reel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม",
+var textsTh = i18n.NewTexts("ReelยกเลิกอัดEscเว้นวรรคอัตราส่วนภาพอิสระคัดลอกแล้วเลิกทำคอมพิวเตอร์เครื่องนี้ใช้ HEVC ไม่ได้ Reel จึงบันทึกเป็น H.264การบันทึกหยุดโดยไม่คาดคิด ส่วนที่บันทึกไว้แล้วยังเก็บไว้ระบบไม่อนุญาตให้ Reel อัดหน้าจอไม่มีจอแสดงผลให้อัดReel อัดไม่ได้ เพราะไม่พบตัวเข้ารหัสวิดีโอในระบบนี้ตกลงเลือกสิ่งที่จะอัดลากที่ใดก็ได้เพื่อเลือกใหม่ลากด้านในเพื่อย้าย · ลากมุมเพื่อปรับขนาดสัดส่วนจะล็อกรูปทรงไว้เลื่อนตัวชี้เพื่อไฮไลต์หน้าต่าง แล้วคลิกเพื่ออัดคลิกหน้าจอเพื่อเลือก หรือกดเว้นวรรคกำลังอัด · พื้นที่กำลังอัด · หน้าจอเริ่มเลยตัวเลือกการอัดนับถอยหลังนับถอยหลัง: ปิดแสดงตัวชี้ตัวชี้: แสดงตัวชี้: ซ่อนเลือกพื้นที่ลากเพื่อเลือกพื้นที่ภาพนิ่งของหน้าจอสำหรับเลือกพื้นที่Reel · กำลังเริ่มReel · กำลังหยุดReel · กำลังส่งออกหยุดอัดกำลังส่งออกการตั้งค่า…ออกจาก Reelหยุดเริ่มใหม่ทิ้งอัดพื้นที่อัดหน้าจออัดหน้าต่างเปิดคลิปล่าสุดแผงด่วนของ Reelเริ่มอัดสิ่งที่จะอัดหน้าจอหน้าต่างพื้นที่ล่าสุดยังไม่มีคลิปคัดลอกไฟล์การตั้งค่าออกเมื่อสักครู่เมื่อวานการตั้งค่า Reelทั่วไปภาษาระบบวิดีโออัตราเฟรมนับถอยหลังปิดโคเดกวิดีโอขณะอัดแสดงตัวชี้ให้ตัวชี้ปรากฏในคลิปไฮไลต์การคลิกมีวงแหวนขึ้นตรงที่คุณคลิกใช้ไม่ได้บนระบบนี้คีย์ลัดเริ่ม / หยุดอัดกำหนดจุดซูมขณะอัด ให้ซูมเข้าที่ตัวชี้กดคีย์ลัดไม่มีไม่มีคีย์ลัดลบคีย์ลัดแอปอื่นใช้คีย์ลัดนี้อยู่ซูมซูมอัตโนมัติเมื่อคลิกซูมเข้าตรงที่คุณคลิกในคลิปใหม่ระดับการซูมการบันทึกบันทึกลงค่าเริ่มต้นเลือก…บันทึกคลิปลงเลือกรูปแบบเริ่มต้นอัตราเฟรม GIFขนาด GIFเกี่ยวกับกิตติกรรมประกาศซอฟต์แวร์โอเพนซอร์สที่ Reel ใช้แสดงชื่อคลิปภาพตัวอย่างไทม์ไลน์จุดเริ่มต้นที่ตัดจุดสิ้นสุดที่ตัดลากที่จับเพื่อตัด · คลิกแทร็กเพื่อข้ามไปรูปแบบทิ้งบันทึกเป็น…คัดลอกบันทึกกำลังส่งออกทิ้งคลิปแล้วคัดลอกแล้ว — วางได้ทุกที่ภาพตัวอย่างต้องใช้ตัวถอดรหัส H.264 ของ GStreamer: ติดตั้ง gst-libav (gstreamer1.0-libav บน Debian และ Ubuntu) ส่วนการบันทึกและการส่งออกยังใช้ได้ตามปกติแทร็กซูมจุดเริ่มซูมจุดสิ้นสุดซูมลบการซูมลบการซูมแล้วเพิ่มการซูมที่หัวเล่นตัวควบคุมการอัดหยุดและบันทึกย่อแสดงตัวควบคุมการอัดย้ายตัวควบคุมการอัดกำลังเริ่มอัดกำลังหยุดอัดกำลังอัดกำหนดจุดซูมแล้วยินดีต้อนรับสู่ Reelยินดีต้อนรับการบันทึกหน้าจอคีย์ลัดให้สิทธิ์เพียงอย่างเดียว ก็พร้อมอัดแล้วเริ่มต้นใช้งานReel กำลังอัดพื้นที่ส่วนหนึ่งของหน้าต่างอนุญาตการบันทึกหน้าจอเปิด Reel ในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอ แล้วเปิด Reel ใหม่เปิดการตั้งค่าระบบเปิดแล้วเปิดอยู่เปิด Reel ใหม่กำลังรอให้คุณเปิดในการตั้งค่าระบบ…Reel อัดหน้าจอได้แล้วmacOS จะใช้สิทธิ์นี้เมื่อเปิด Reel ใหม่แอปประชุมเบราว์เซอร์จำคีย์ลัดนี้ไว้กดในแอปใดก็ได้เพื่อเริ่มอัดพื้นที่ยังไม่ได้ตั้งคีย์ลัดเปลี่ยนคีย์ลัดย้อนกลับถัดไปเสร็จแล้วเริ่มอัดReel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releasesReel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม",
 	[]uint16{
-		4,
-		18,
-		9,
-		3,
-		24,
-		36,
-		15,
-		30,
-		18,
-		147,
-		166,
-		81,
-		57,
-		141,
-		12,
-		51,
-		81,
-		115,
-		66,
-		142,
-		103,
-		49,
-		46,
-		24,
-		42,
-		30,
-		41,
-		30,
-		32,
-		32,
-		36,
-		60,
-		102,
-		38,
-		35,
-		41,
-		21,
-		33,
-		33,
-		23,
-		12,
-		27,
-		12,
-		30,
-		27,
-		33,
-		42,
-		35,
-		24,
-		36,
-		18,
-		24,
-		21,
-		18,
-		36,
-		30,
-		30,
-		9,
-		36,
-		24,
-		35,
-		18,
-		12,
-		12,
-		18,
-		27,
-		30,
-		9,
-		33,
-		18,
-		30,
-		60,
-		39,
-		75,
-		54,
-		21,
-		39,
-		33,
-		76,
-		27,
-		15,
-		36,
-		27,
-		72,
-		9,
-		63,
-		90,
-		33,
-		27,
-		24,
-		33,
-		18,
-		36,
-		15,
-		42,
-		31,
-		16,
-		27,
-		45,
-		81,
-		12,
-		24,
-		33,
-		24,
-		51,
-		48,
-		115,
-		18,
-		12,
-		33,
-		18,
-		18,
-		33,
-		36,
-		71,
-		319,
-		24,
-		33,
-		39,
-		24,
-		36,
-		63,
-		45,
-		39,
-		9,
-		57,
-		57,
-		39,
-		36,
-		24,
-		45,
-		50,
-		36,
-		45,
-		21,
-		115,
-		42,
-		110,
-		63,
-		251,
-		54,
-		24,
-		24,
-		30,
-		102,
-		53,
-		93,
-		27,
-		33,
-		45,
-		102,
-		60,
-		42,
-		24,
-		15,
-		51,
-		1356,
-		116,
+		4, 18, 9, 3, 24, 36, 15, 30, 18, 147, 166, 81, 57, 141, 12, 51,
+		81, 115, 66, 142, 103, 49, 46, 24, 42, 30, 41, 30, 32, 32, 36, 60,
+		102, 38, 35, 41, 21, 33, 33, 23, 12, 27, 12, 30, 27, 33, 42, 35,
+		24, 36, 18, 24, 21, 18, 36, 30, 30, 9, 36, 24, 35, 18, 12, 12,
+		18, 27, 30, 9, 33, 18, 30, 60, 39, 75, 54, 21, 39, 33, 76, 27,
+		15, 36, 27, 72, 9, 63, 90, 33, 27, 24, 33, 18, 36, 15, 42, 31,
+		16, 27, 45, 81, 12, 24, 33, 24, 51, 48, 115, 18, 12, 33, 18, 18,
+		33, 36, 71, 319, 24, 33, 39, 24, 36, 63, 45, 39, 9, 57, 57, 39,
+		36, 24, 45, 50, 36, 45, 21, 115, 42, 110, 63, 251, 54, 24, 24, 30,
+		102, 53, 93, 27, 33, 45, 102, 60, 42, 24, 15, 51, 1355, 116,
 	})
 
 // textsTr are the messages without arguments in tr.
-var textsTr = i18n.NewTexts(""+
-	"Reel"+
-	"Vazgeç"+
-	"Kayıt"+
-	"Esc"+
-	"Boşluk"+
-	"En boy oranı"+
-	"Serbest"+
-	"Kopyalandı"+
-	"Geri Al"+
-	"HEVC bu bilgisayarda kullanılamıyor, bu yüzden Reel H.264 ile kaydediyor"+
-	"Kayıt beklenmedik şekilde durdu. Kaydedilen kısım saklandı."+
-	"Sistem, Reel'in ekranı kaydetmesine izin vermedi."+
-	"Kaydedilecek ekran yok."+
-	"Reel kayıt yapamıyor çünkü bu sistemde bir video kodlayıcı bulamadı."+
-	"Tamam"+
-	"Neyi kaydedeceğinizi seçin"+
-	"Yeni seçim için herhangi bir yere sürükleyin"+
-	"Taşımak için içini, boyutlandırmak için köşeleri sürükleyin"+
-	"Oran, şekli sabitler"+
-	"Vurgulamak için imleci bir pencereye getirin, kaydetmek için tıklayın"+
-	"Seçmek için bir ekrana tıklayın ya da Boşluk tuşuna basın"+
-	"Kayıt · Alan"+
-	"Kayıt · Ekran"+
-	"Hemen başla"+
-	"Kayıt seçenekleri"+
-	"Geri sayım"+
-	"Geri sayım: kapalı"+
-	"İmleci Göster"+
-	"İmleç: görünür"+
-	"İmleç: gizli"+
-	"Alan Seçin"+
-	"Bir alan seçmek için sürükleyin"+
-	"Alan seçmek için dondurulmuş ekran"+
-	"Reel · Başlatılıyor"+
-	"Reel · Durduruluyor"+
-	"Reel · Dışa aktarılıyor"+
-	"Kaydı durdur"+
-	"Dışa aktarılıyor"+
-	"Ayarlar…"+
-	"Reel'den Çık"+
-	"Durdur"+
-	"Baştan Al"+
-	"Sil"+
-	"Alanı Kaydet"+
-	"Ekranı Kaydet"+
-	"Pencereyi Kaydet"+
-	"Son Kaydı Aç"+
-	"Reel hızlı paneli"+
-	"Kaydı Başlat"+
-	"Ne kaydedilecek"+
-	"Ekran"+
-	"Pencere"+
-	"Alan"+
-	"Son kayıtlar"+
-	"Henüz kayıt yok"+
-	"Dosyayı kopyala"+
-	"Ayarlar"+
-	"Çık"+
-	"Az önce"+
-	"Dün"+
-	"Reel Ayarları"+
-	"Genel"+
-	"Dil"+
-	"Sistem"+
-	"Video"+
-	"Kare hızı"+
-	"Geri sayım"+
-	"Kapalı"+
-	"Video kodeki"+
-	"Kayıt sırasında"+
-	"İmleci göster"+
-	"İmleci kayıtlara dahil et"+
-	"Tıklamaları vurgula"+
-	"Tıkladığınız yerde bir halka belirir"+
-	"Bu sistemde kullanılamıyor"+
-	"Kısayol"+
-	"Kaydı başlat / durdur"+
-	"Yakınlaştırma işaretle"+
-	"Kayıt sırasında imlecin olduğu yeri yakınlaştırır"+
-	"Kısayola basın"+
-	"Yok"+
-	"Kısayol yok"+
-	"Kısayolu kaldır"+
-	"Bu kısayolu başka bir uygulama kullanıyor"+
-	"Yakınlaştırma"+
-	"Tıklamalarda otomatik yakınlaştır"+
-	"Yeni kayıtlarda tıkladığınız yeri yakınlaştırır"+
-	"Yakınlaştırma düzeyi"+
-	"Kaydetme"+
-	"Kayıt yeri"+
-	"Varsayılan"+
-	"Seç…"+
-	"Kayıtların Kaydedileceği Yer"+
-	"Seç"+
-	"Varsayılan biçim"+
-	"GIF kare hızı"+
-	"GIF boyutu"+
-	"Hakkında"+
-	"Teşekkürler"+
-	"Reel'in kullandığı açık kaynak yazılımlar"+
-	"Göster"+
-	"Kayıt başlığı"+
-	"Önizleme"+
-	"Zaman çizelgesi"+
-	"Kırpma başlangıcı"+
-	"Kırpma sonu"+
-	"Kırpmak için tutamaçları sürükleyin · atlamak için çizelgeye tıklayın"+
-	"Biçim"+
-	"Sil"+
-	"Farklı Kaydet…"+
-	"Kopyala"+
-	"Kaydet"+
-	"Dışa aktarılıyor"+
-	"Kayıt silindi"+
-	"Kopyalandı — istediğiniz yere yapıştırın"+
-	"Önizleme için GStreamer'ın H.264 kod çözücüsü gerekir: gst-libav paketini yükleyin (Debian ve Ubuntu'da gstreamer1.0-libav). Kaydetme ve dışa aktarma çalışmaya devam eder."+
-	"Yakınlaştırma izi"+
-	"Yakınlaştırma başlangıcı"+
-	"Yakınlaştırma sonu"+
-	"Yakınlaştırmayı kaldır"+
-	"Yakınlaştırma kaldırıldı"+
-	"Oynatma konumuna yakınlaştırma ekle"+
-	"Kayıt kontrolleri"+
-	"Durdur ve kaydet"+
-	"Daralt"+
-	"Kayıt kontrollerini göster"+
-	"Kayıt kontrollerini taşı"+
-	"Kayıt başlatılıyor"+
-	"Kayıt durduruluyor"+
-	"Kaydediliyor"+
-	"Yakınlaştırma işaretlendi"+
-	"Reel'e hoş geldiniz"+
-	"Hoş geldiniz"+
-	"Ekran Kaydı"+
-	"Kısayol"+
-	"Tek bir izin verin, kayda hazırsınız."+
-	"Başlayın"+
-	"Reel bir pencerenin bir alanını kaydediyor"+
-	"Ekran kaydına izin verin"+
-	"Sistem Ayarları › Gizlilik ve Güvenlik › Ekran Kaydı bölümünde Reel'i etkinleştirin, ardından Reel'i yeniden açın."+
-	"Sistem Ayarları'nı Aç"+
-	"Etkinleştirdim"+
-	"Etkin"+
-	"Reel'i Yeniden Başlat"+
-	"Sistem Ayarları'nda etkinleştirmeniz bekleniyor…"+
-	"Reel ekranı kaydedebilir"+
-	"macOS bunu Reel yeniden açıldığında uygular."+
-	"Toplantı uygulaması"+
-	"Tarayıcı"+
-	"Bu kısayolu unutmayın"+
-	"Alan kaydı başlatmak için herhangi bir uygulamada bu kısayola basın."+
-	"Kısayol ayarlanmadı."+
-	"Kısayolu değiştir"+
-	"Geri"+
-	"İleri"+
-	"Bitir ve kayda başla"+
-	"Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/nsgo-reel/releases adresinde eklenmiştir."+
-	"Reel'in bu derlemesinde üçüncü taraf bildirimi yok.",
+var textsTr = i18n.NewTexts("ReelVazgeçKayıtEscBoşlukEn boy oranıSerbestKopyalandıGeri AlHEVC bu bilgisayarda kullanılamıyor, bu yüzden Reel H.264 ile kaydediyorKayıt beklenmedik şekilde durdu. Kaydedilen kısım saklandı.Sistem, Reel'in ekranı kaydetmesine izin vermedi.Kaydedilecek ekran yok.Reel kayıt yapamıyor çünkü bu sistemde bir video kodlayıcı bulamadı.TamamNeyi kaydedeceğinizi seçinYeni seçim için herhangi bir yere sürükleyinTaşımak için içini, boyutlandırmak için köşeleri sürükleyinOran, şekli sabitlerVurgulamak için imleci bir pencereye getirin, kaydetmek için tıklayınSeçmek için bir ekrana tıklayın ya da Boşluk tuşuna basınKayıt · AlanKayıt · EkranHemen başlaKayıt seçenekleriGeri sayımGeri sayım: kapalıİmleci Gösterİmleç: görünürİmleç: gizliAlan SeçinBir alan seçmek için sürükleyinAlan seçmek için dondurulmuş ekranReel · BaşlatılıyorReel · DurduruluyorReel · Dışa aktarılıyorKaydı durdurDışa aktarılıyorAyarlar…Reel'den ÇıkDurdurBaştan AlSilAlanı KaydetEkranı KaydetPencereyi KaydetSon Kaydı AçReel hızlı paneliKaydı BaşlatNe kaydedilecekEkranPencereAlanSon kayıtlarHenüz kayıt yokDosyayı kopyalaAyarlarÇıkAz önceDünReel AyarlarıGenelDilSistemVideoKare hızıGeri sayımKapalıVideo kodekiKayıt sırasındaİmleci gösterİmleci kayıtlara dahil etTıklamaları vurgulaTıkladığınız yerde bir halka belirirBu sistemde kullanılamıyorKısayolKaydı başlat / durdurYakınlaştırma işaretleKayıt sırasında imlecin olduğu yeri yakınlaştırırKısayola basınYokKısayol yokKısayolu kaldırBu kısayolu başka bir uygulama kullanıyorYakınlaştırmaTıklamalarda otomatik yakınlaştırYeni kayıtlarda tıkladığınız yeri yakınlaştırırYakınlaştırma düzeyiKaydetmeKayıt yeriVarsayılanSeç…Kayıtların Kaydedileceği YerSeçVarsayılan biçimGIF kare hızıGIF boyutuHakkındaTeşekkürlerReel'in kullandığı açık kaynak yazılımlarGösterKayıt başlığıÖnizlemeZaman çizelgesiKırpma başlangıcıKırpma sonuKırpmak için tutamaçları sürükleyin · atlamak için çizelgeye tıklayınBiçimSilFarklı Kaydet…KopyalaKaydetDışa aktarılıyorKayıt silindiKopyalandı — istediğiniz yere yapıştırınÖnizleme için GStreamer'ın H.264 kod çözücüsü gerekir: gst-libav paketini yükleyin (Debian ve Ubuntu'da gstreamer1.0-libav). Kaydetme ve dışa aktarma çalışmaya devam eder.Yakınlaştırma iziYakınlaştırma başlangıcıYakınlaştırma sonuYakınlaştırmayı kaldırYakınlaştırma kaldırıldıOynatma konumuna yakınlaştırma ekleKayıt kontrolleriDurdur ve kaydetDaraltKayıt kontrollerini gösterKayıt kontrollerini taşıKayıt başlatılıyorKayıt durduruluyorKaydediliyorYakınlaştırma işaretlendiReel'e hoş geldinizHoş geldinizEkran KaydıKısayolTek bir izin verin, kayda hazırsınız.BaşlayınReel bir pencerenin bir alanını kaydediyorEkran kaydına izin verinSistem Ayarları › Gizlilik ve Güvenlik › Ekran Kaydı bölümünde Reel'i etkinleştirin, ardından Reel'i yeniden açın.Sistem Ayarları'nı AçEtkinleştirdimEtkinReel'i Yeniden BaşlatSistem Ayarları'nda etkinleştirmeniz bekleniyor…Reel ekranı kaydedebilirmacOS bunu Reel yeniden açıldığında uygular.Toplantı uygulamasıTarayıcıBu kısayolu unutmayınAlan kaydı başlatmak için herhangi bir uygulamada bu kısayola basın.Kısayol ayarlanmadı.Kısayolu değiştirGeriİleriBitir ve kayda başlaReel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir.Reel'in bu derlemesinde üçüncü taraf bildirimi yok.",
 	[]uint16{
-		4,
-		7,
-		6,
-		3,
-		7,
-		13,
-		7,
-		11,
-		7,
-		75,
-		64,
-		50,
-		23,
-		76,
-		5,
-		28,
-		48,
-		69,
-		21,
-		73,
-		64,
-		14,
-		15,
-		12,
-		19,
-		11,
-		20,
-		15,
-		19,
-		14,
-		11,
-		35,
-		37,
-		23,
-		20,
-		28,
-		13,
-		20,
-		10,
-		14,
-		6,
-		10,
-		3,
-		13,
-		14,
-		16,
-		14,
-		19,
-		14,
-		15,
-		5,
-		7,
-		4,
-		13,
-		17,
-		16,
-		7,
-		5,
-		8,
-		4,
-		14,
-		5,
-		3,
-		6,
-		5,
-		11,
-		11,
-		7,
-		12,
-		18,
-		15,
-		27,
-		21,
-		41,
-		28,
-		8,
-		23,
-		26,
-		57,
-		16,
-		3,
-		12,
-		17,
-		44,
-		16,
-		37,
-		57,
-		24,
-		8,
-		11,
-		11,
-		7,
-		31,
-		4,
-		18,
-		15,
-		10,
-		9,
-		13,
-		48,
-		7,
-		18,
-		9,
-		16,
-		21,
-		12,
-		80,
-		6,
-		3,
-		17,
-		7,
-		6,
-		20,
-		14,
-		48,
-		185,
-		20,
-		30,
-		21,
-		27,
-		30,
-		38,
-		18,
-		16,
-		6,
-		28,
-		27,
-		22,
-		19,
-		12,
-		29,
-		20,
-		13,
-		12,
-		8,
-		40,
-		10,
-		44,
-		25,
-		128,
-		24,
-		15,
-		5,
-		22,
-		52,
-		25,
-		49,
-		21,
-		10,
-		23,
-		73,
-		22,
-		20,
-		4,
-		6,
-		21,
-		737,
-		55,
+		4, 7, 6, 3, 7, 13, 7, 11, 7, 75, 64, 50, 23, 76, 5, 28,
+		48, 69, 21, 73, 64, 14, 15, 12, 19, 11, 20, 15, 19, 14, 11, 35,
+		37, 23, 20, 28, 13, 20, 10, 14, 6, 10, 3, 13, 14, 16, 14, 19,
+		14, 15, 5, 7, 4, 13, 17, 16, 7, 5, 8, 4, 14, 5, 3, 6,
+		5, 11, 11, 7, 12, 18, 15, 27, 21, 41, 28, 8, 23, 26, 57, 16,
+		3, 12, 17, 44, 16, 37, 57, 24, 8, 11, 11, 7, 31, 4, 18, 15,
+		10, 9, 13, 48, 7, 18, 9, 16, 21, 12, 80, 6, 3, 17, 7, 6,
+		20, 14, 48, 185, 20, 30, 21, 27, 30, 38, 18, 16, 6, 28, 27, 22,
+		19, 12, 29, 20, 13, 12, 8, 40, 10, 44, 25, 128, 24, 15, 5, 22,
+		52, 25, 49, 21, 10, 23, 73, 22, 20, 4, 6, 21, 736, 55,
 	})
 
 // textsVi are the messages without arguments in vi.
-var textsVi = i18n.NewTexts(""+
-	"Reel"+
-	"Hủy"+
-	"Ghi"+
-	"Esc"+
-	"Phím cách"+
-	"Tỷ lệ khung hình"+
-	"Tự do"+
-	"Đã sao chép"+
-	"Hoàn tác"+
-	"HEVC không khả dụng trên máy tính này nên Reel ghi bằng H.264"+
-	"Quá trình ghi đã dừng đột ngột. Phần đã ghi được giữ lại."+
-	"Hệ thống không cho phép Reel ghi màn hình."+
-	"Không có màn hình nào để ghi."+
-	"Reel không thể ghi vì không tìm thấy bộ mã hóa video nào trên hệ thống này."+
-	"OK"+
-	"Chọn nội dung cần ghi"+
-	"Kéo ở bất kỳ đâu để chọn vùng mới"+
-	"Kéo bên trong để di chuyển · kéo góc để đổi kích thước"+
-	"Tỷ lệ giữ nguyên hình dạng"+
-	"Di con trỏ để làm nổi bật cửa sổ, nhấp để ghi"+
-	"Nhấp vào một màn hình để chọn, hoặc nhấn Phím cách"+
-	"Đang ghi · Vùng"+
-	"Đang ghi · Màn hình"+
-	"Bắt đầu ngay"+
-	"Tùy chọn ghi"+
-	"Đếm ngược"+
-	"Đếm ngược: tắt"+
-	"Hiện con trỏ"+
-	"Con trỏ: hiện"+
-	"Con trỏ: ẩn"+
-	"Chọn vùng"+
-	"Kéo để chọn vùng"+
-	"Ảnh tĩnh của màn hình để chọn vùng"+
-	"Reel · Đang bắt đầu"+
-	"Reel · Đang dừng"+
-	"Reel · Đang xuất"+
-	"Dừng ghi"+
-	"Đang xuất"+
-	"Cài đặt…"+
-	"Thoát Reel"+
-	"Dừng"+
-	"Bắt đầu lại"+
-	"Hủy"+
-	"Ghi vùng"+
-	"Ghi màn hình"+
-	"Ghi cửa sổ"+
-	"Mở bản ghi gần nhất"+
-	"Bảng nhanh Reel"+
-	"Bắt đầu ghi"+
-	"Nội dung cần ghi"+
-	"Màn hình"+
-	"Cửa sổ"+
-	"Vùng"+
-	"Gần đây"+
-	"Chưa có bản ghi nào"+
-	"Sao chép tệp"+
-	"Cài đặt"+
-	"Thoát"+
-	"Vừa xong"+
-	"Hôm qua"+
-	"Cài đặt Reel"+
-	"Chung"+
-	"Ngôn ngữ"+
-	"Hệ thống"+
-	"Video"+
-	"Tốc độ khung hình"+
-	"Đếm ngược"+
-	"Tắt"+
-	"Codec video"+
-	"Khi đang ghi"+
-	"Hiện con trỏ"+
-	"Hiển thị con trỏ trong bản ghi"+
-	"Làm nổi bật cú nhấp"+
-	"Một vòng tròn hiện ra nơi bạn nhấp"+
-	"Không khả dụng trên hệ thống này"+
-	"Phím tắt"+
-	"Bắt đầu / dừng ghi"+
-	"Đánh dấu phóng to"+
-	"Khi đang ghi, phóng to vào con trỏ"+
-	"Nhấn phím tắt"+
-	"Không có"+
-	"Không có phím tắt"+
-	"Xóa phím tắt"+
-	"Ứng dụng khác đang dùng phím tắt này"+
-	"Phóng to"+
-	"Tự động phóng to khi nhấp"+
-	"Phóng to nơi bạn nhấp trong các bản ghi mới"+
-	"Mức phóng to"+
-	"Lưu trữ"+
-	"Lưu vào"+
-	"Mặc định"+
-	"Chọn…"+
-	"Lưu bản ghi vào"+
-	"Chọn"+
-	"Định dạng mặc định"+
-	"Tốc độ khung hình GIF"+
-	"Kích thước GIF"+
-	"Giới thiệu"+
-	"Ghi công"+
-	"Phần mềm mã nguồn mở mà Reel sử dụng"+
-	"Xem"+
-	"Tiêu đề bản ghi"+
-	"Bản xem trước"+
-	"Dòng thời gian"+
-	"Điểm cắt đầu"+
-	"Điểm cắt cuối"+
-	"Kéo tay cầm để cắt · nhấp vào dòng thời gian để tua"+
-	"Định dạng"+
-	"Hủy"+
-	"Lưu thành…"+
-	"Sao chép"+
-	"Lưu"+
-	"Đang xuất"+
-	"Đã hủy bản ghi"+
-	"Đã sao chép — dán vào bất cứ đâu"+
-	"Bản xem trước cần bộ giải mã H.264 của GStreamer: hãy cài gst-libav (gstreamer1.0-libav trên Debian và Ubuntu). Việc lưu và xuất vẫn hoạt động bình thường."+
-	"Làn phóng to"+
-	"Đầu đoạn phóng to"+
-	"Cuối đoạn phóng to"+
-	"Xóa phóng to"+
-	"Đã xóa phóng to"+
-	"Thêm phóng to tại đầu phát"+
-	"Điều khiển ghi"+
-	"Dừng và lưu"+
-	"Thu gọn"+
-	"Hiện điều khiển ghi"+
-	"Di chuyển thanh điều khiển ghi"+
-	"Đang bắt đầu ghi"+
-	"Đang dừng ghi"+
-	"Đang ghi"+
-	"Đã đánh dấu phóng to"+
-	"Chào mừng đến với Reel"+
-	"Chào mừng"+
-	"Ghi màn hình"+
-	"Phím tắt"+
-	"Cấp một quyền là bạn có thể bắt đầu ghi."+
-	"Bắt đầu"+
-	"Reel đang ghi một vùng của cửa sổ"+
-	"Cho phép ghi màn hình"+
-	"Bật Reel trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Ghi màn hình, rồi mở lại Reel."+
-	"Mở Cài đặt hệ thống"+
-	"Tôi đã bật"+
-	"Đã bật"+
-	"Khởi động lại Reel"+
-	"Đang chờ bạn bật trong Cài đặt hệ thống…"+
-	"Reel có thể ghi màn hình"+
-	"macOS sẽ áp dụng sau khi Reel mở lại."+
-	"Ứng dụng họp"+
-	"Trình duyệt"+
-	"Hãy nhớ phím tắt này"+
-	"Nhấn trong bất kỳ ứng dụng nào để bắt đầu ghi một vùng."+
-	"Chưa đặt phím tắt."+
-	"Đổi phím tắt"+
-	"Quay lại"+
-	"Tiếp"+
-	"Hoàn tất và ghi"+
-	"Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/nsgo-reel/releases."+
-	"Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba.",
+var textsVi = i18n.NewTexts("ReelHủyGhiEscPhím cáchTỷ lệ khung hìnhTự doĐã sao chépHoàn tácHEVC không khả dụng trên máy tính này nên Reel ghi bằng H.264Quá trình ghi đã dừng đột ngột. Phần đã ghi được giữ lại.Hệ thống không cho phép Reel ghi màn hình.Không có màn hình nào để ghi.Reel không thể ghi vì không tìm thấy bộ mã hóa video nào trên hệ thống này.OKChọn nội dung cần ghiKéo ở bất kỳ đâu để chọn vùng mớiKéo bên trong để di chuyển · kéo góc để đổi kích thướcTỷ lệ giữ nguyên hình dạngDi con trỏ để làm nổi bật cửa sổ, nhấp để ghiNhấp vào một màn hình để chọn, hoặc nhấn Phím cáchĐang ghi · VùngĐang ghi · Màn hìnhBắt đầu ngayTùy chọn ghiĐếm ngượcĐếm ngược: tắtHiện con trỏCon trỏ: hiệnCon trỏ: ẩnChọn vùngKéo để chọn vùngẢnh tĩnh của màn hình để chọn vùngReel · Đang bắt đầuReel · Đang dừngReel · Đang xuấtDừng ghiĐang xuấtCài đặt…Thoát ReelDừngBắt đầu lạiHủyGhi vùngGhi màn hìnhGhi cửa sổMở bản ghi gần nhấtBảng nhanh ReelBắt đầu ghiNội dung cần ghiMàn hìnhCửa sổVùngGần đâyChưa có bản ghi nàoSao chép tệpCài đặtThoátVừa xongHôm quaCài đặt ReelChungNgôn ngữHệ thốngVideoTốc độ khung hìnhĐếm ngượcTắtCodec videoKhi đang ghiHiện con trỏHiển thị con trỏ trong bản ghiLàm nổi bật cú nhấpMột vòng tròn hiện ra nơi bạn nhấpKhông khả dụng trên hệ thống nàyPhím tắtBắt đầu / dừng ghiĐánh dấu phóng toKhi đang ghi, phóng to vào con trỏNhấn phím tắtKhông cóKhông có phím tắtXóa phím tắtỨng dụng khác đang dùng phím tắt nàyPhóng toTự động phóng to khi nhấpPhóng to nơi bạn nhấp trong các bản ghi mớiMức phóng toLưu trữLưu vàoMặc địnhChọn…Lưu bản ghi vàoChọnĐịnh dạng mặc địnhTốc độ khung hình GIFKích thước GIFGiới thiệuGhi côngPhần mềm mã nguồn mở mà Reel sử dụngXemTiêu đề bản ghiBản xem trướcDòng thời gianĐiểm cắt đầuĐiểm cắt cuốiKéo tay cầm để cắt · nhấp vào dòng thời gian để tuaĐịnh dạngHủyLưu thành…Sao chépLưuĐang xuấtĐã hủy bản ghiĐã sao chép — dán vào bất cứ đâuBản xem trước cần bộ giải mã H.264 của GStreamer: hãy cài gst-libav (gstreamer1.0-libav trên Debian và Ubuntu). Việc lưu và xuất vẫn hoạt động bình thường.Làn phóng toĐầu đoạn phóng toCuối đoạn phóng toXóa phóng toĐã xóa phóng toThêm phóng to tại đầu phátĐiều khiển ghiDừng và lưuThu gọnHiện điều khiển ghiDi chuyển thanh điều khiển ghiĐang bắt đầu ghiĐang dừng ghiĐang ghiĐã đánh dấu phóng toChào mừng đến với ReelChào mừngGhi màn hìnhPhím tắtCấp một quyền là bạn có thể bắt đầu ghi.Bắt đầuReel đang ghi một vùng của cửa sổCho phép ghi màn hìnhBật Reel trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Ghi màn hình, rồi mở lại Reel.Mở Cài đặt hệ thốngTôi đã bậtĐã bậtKhởi động lại ReelĐang chờ bạn bật trong Cài đặt hệ thống…Reel có thể ghi màn hìnhmacOS sẽ áp dụng sau khi Reel mở lại.Ứng dụng họpTrình duyệtHãy nhớ phím tắt nàyNhấn trong bất kỳ ứng dụng nào để bắt đầu ghi một vùng.Chưa đặt phím tắt.Đổi phím tắtQuay lạiTiếpHoàn tất và ghiReel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases.Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba.",
 	[]uint16{
-		4,
-		5,
-		3,
-		3,
-		11,
-		21,
-		7,
-		14,
-		10,
-		73,
-		80,
-		50,
-		37,
-		94,
-		2,
-		27,
-		50,
-		74,
-		36,
-		64,
-		68,
-		18,
-		23,
-		17,
-		15,
-		15,
-		22,
-		16,
-		17,
-		15,
-		12,
-		23,
-		47,
-		26,
-		20,
-		20,
-		10,
-		12,
-		14,
-		11,
-		6,
-		18,
-		5,
-		9,
-		14,
-		14,
-		27,
-		17,
-		16,
-		20,
-		10,
-		10,
-		5,
-		11,
-		24,
-		15,
-		11,
-		6,
-		10,
-		8,
-		16,
-		5,
-		11,
-		12,
-		5,
-		23,
-		15,
-		5,
-		11,
-		13,
-		16,
-		38,
-		27,
-		45,
-		43,
-		11,
-		25,
-		22,
-		39,
-		18,
-		10,
-		22,
-		16,
-		47,
-		9,
-		33,
-		54,
-		15,
-		10,
-		9,
-		13,
-		9,
-		19,
-		6,
-		28,
-		27,
-		18,
-		14,
-		9,
-		50,
-		3,
-		21,
-		18,
-		17,
-		20,
-		20,
-		69,
-		14,
-		5,
-		14,
-		9,
-		4,
-		12,
-		20,
-		45,
-		190,
-		14,
-		24,
-		24,
-		14,
-		19,
-		34,
-		19,
-		15,
-		9,
-		26,
-		37,
-		22,
-		16,
-		9,
-		27,
-		30,
-		12,
-		14,
-		11,
-		57,
-		12,
-		43,
-		24,
-		121,
-		29,
-		15,
-		10,
-		25,
-		57,
-		29,
-		46,
-		18,
-		14,
-		27,
-		77,
-		25,
-		18,
-		10,
-		6,
-		19,
-		821,
-		78,
+		4, 5, 3, 3, 11, 21, 7, 14, 10, 73, 80, 50, 37, 94, 2, 27,
+		50, 74, 36, 64, 68, 18, 23, 17, 15, 15, 22, 16, 17, 15, 12, 23,
+		47, 26, 20, 20, 10, 12, 14, 11, 6, 18, 5, 9, 14, 14, 27, 17,
+		16, 20, 10, 10, 5, 11, 24, 15, 11, 6, 10, 8, 16, 5, 11, 12,
+		5, 23, 15, 5, 11, 13, 16, 38, 27, 45, 43, 11, 25, 22, 39, 18,
+		10, 22, 16, 47, 9, 33, 54, 15, 10, 9, 13, 9, 19, 6, 28, 27,
+		18, 14, 9, 50, 3, 21, 18, 17, 20, 20, 69, 14, 5, 14, 9, 4,
+		12, 20, 45, 190, 14, 24, 24, 14, 19, 34, 19, 15, 9, 26, 37, 22,
+		16, 9, 27, 30, 12, 14, 11, 57, 12, 43, 24, 121, 29, 15, 10, 25,
+		57, 29, 46, 18, 14, 27, 77, 25, 18, 10, 6, 19, 820, 78,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts(""+
-	"Reel"+
-	"取消"+
-	"录制"+
-	"Esc"+
-	"空格"+
-	"宽高比"+
-	"自由"+
-	"已复制"+
-	"撤销"+
-	"此电脑无法使用 HEVC，Reel 改用 H.264 录制"+
-	"录制意外停止，已录下的内容已保留。"+
-	"系统不允许 Reel 录制屏幕。"+
-	"没有可录制的显示器。"+
-	"Reel 无法录制，因为在此系统上找不到视频编码器。"+
-	"好"+
-	"选择要录制的内容"+
-	"在任意处拖动以重新框选"+
-	"在框内拖动以移动 · 拖动边角以调整大小"+
-	"选定比例后形状固定"+
-	"移动指针以高亮窗口，点击即可录制"+
-	"点击屏幕进行选择，或按空格键"+
-	"录制 · 区域"+
-	"录制 · 屏幕"+
-	"立即开始"+
-	"录制选项"+
-	"倒计时"+
-	"倒计时：关"+
-	"显示指针"+
-	"指针：显示"+
-	"指针：隐藏"+
-	"选择区域"+
-	"拖动以选择区域"+
-	"用于框选区域的屏幕定格画面"+
-	"Reel · 正在开始"+
-	"Reel · 正在停止"+
-	"Reel · 正在导出"+
-	"停止录制"+
-	"正在导出"+
-	"设置…"+
-	"退出 Reel"+
-	"停止"+
-	"重录"+
-	"丢弃"+
-	"录制区域"+
-	"录制屏幕"+
-	"录制窗口"+
-	"打开上次的录制"+
-	"Reel 快捷面板"+
-	"开始录制"+
-	"录制内容"+
-	"屏幕"+
-	"窗口"+
-	"区域"+
-	"最近录制"+
-	"还没有录制"+
-	"复制文件"+
-	"设置"+
-	"退出"+
-	"刚刚"+
-	"昨天"+
-	"Reel 设置"+
-	"通用"+
-	"语言"+
-	"跟随系统"+
-	"视频"+
-	"帧率"+
-	"倒计时"+
-	"关"+
-	"视频编码"+
-	"录制时"+
-	"显示指针"+
-	"将指针录入画面"+
-	"突出显示点击"+
-	"点击处会出现一个圆环"+
-	"此系统不支持"+
-	"快捷键"+
-	"开始 / 停止录制"+
-	"标记放大"+
-	"录制时放大指针所在位置"+
-	"按下快捷键"+
-	"无"+
-	"无快捷键"+
-	"移除快捷键"+
-	"其他应用正在使用此快捷键"+
-	"放大"+
-	"点击时自动放大"+
-	"新录制中在点击处自动放大"+
-	"放大倍数"+
-	"保存"+
-	"保存到"+
-	"默认"+
-	"选择…"+
-	"将录制保存到"+
-	"选择"+
-	"默认格式"+
-	"GIF 帧率"+
-	"GIF 尺寸"+
-	"关于"+
-	"致谢"+
-	"Reel 使用的开源软件"+
-	"查看"+
-	"录制标题"+
-	"预览"+
-	"时间轴"+
-	"裁剪起点"+
-	"裁剪终点"+
-	"拖动手柄裁剪 · 点击轨道跳转"+
-	"格式"+
-	"丢弃"+
-	"另存为…"+
-	"复制"+
-	"保存"+
-	"正在导出"+
-	"录制已丢弃"+
-	"已复制，可粘贴到任何地方"+
-	"预览需要 GStreamer 的 H.264 解码器：请安装 gst-libav（Debian 和 Ubuntu 上为 gstreamer1.0-libav）。保存和导出不受影响。"+
-	"放大轨道"+
-	"放大起点"+
-	"放大终点"+
-	"移除放大"+
-	"已移除放大"+
-	"在播放头处添加放大"+
-	"录制控制"+
-	"停止并保存"+
-	"收起"+
-	"显示录制控制条"+
-	"移动录制控制条"+
-	"正在开始录制"+
-	"正在停止录制"+
-	"正在录制"+
-	"已标记放大"+
-	"欢迎使用 Reel"+
-	"欢迎"+
-	"录屏"+
-	"快捷键"+
-	"只需授予一项权限，就能开始录制。"+
-	"开始使用"+
-	"Reel 正在录制窗口中的一块区域"+
-	"允许录屏"+
-	"在“系统设置 › 隐私与安全性 › 录屏”中打开 Reel，然后重新打开 Reel。"+
-	"打开系统设置"+
-	"我已打开"+
-	"已打开"+
-	"重新启动 Reel"+
-	"正在等待你在系统设置中打开…"+
-	"Reel 可以录制屏幕了"+
-	"Reel 重新打开后，macOS 才会应用此权限。"+
-	"会议应用"+
-	"浏览器"+
-	"记住这个快捷键"+
-	"在任意应用中按下它，即可开始区域录制。"+
-	"未设置快捷键。"+
-	"更改快捷键"+
-	"上一步"+
-	"下一步"+
-	"完成并开始录制"+
-	"Reel 使用 FFmpeg 项目（ffmpeg.org）的库，依据 GNU Lesser General Public License 2.1 授权，其中链接的 LAME 也依据同一许可证授权；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依据下方的 BSD 和 MIT 许可证授权。这些库以共享库的形式随 Reel 一同提供，你可以将其替换为自己的版本，也可以对 Reel 进行逆向工程以调试此类修改。它们的完整源代码，即 FFmpeg 和 LAME 的发布归档以及应用于 FFmpeg 的补丁，附在 Reel 每个 Windows 和 Linux 发布版本中：https://github.com/nsgo-dev/nsgo-reel/releases"+
-	"此 Reel 版本未列出任何第三方声明。",
+var textsZhHans = i18n.NewTexts("Reel取消录制Esc空格宽高比自由已复制撤销此电脑无法使用 HEVC，Reel 改用 H.264 录制录制意外停止，已录下的内容已保留。系统不允许 Reel 录制屏幕。没有可录制的显示器。Reel 无法录制，因为在此系统上找不到视频编码器。好选择要录制的内容在任意处拖动以重新框选在框内拖动以移动 · 拖动边角以调整大小选定比例后形状固定移动指针以高亮窗口，点击即可录制点击屏幕进行选择，或按空格键录制 · 区域录制 · 屏幕立即开始录制选项倒计时倒计时：关显示指针指针：显示指针：隐藏选择区域拖动以选择区域用于框选区域的屏幕定格画面Reel · 正在开始Reel · 正在停止Reel · 正在导出停止录制正在导出设置…退出 Reel停止重录丢弃录制区域录制屏幕录制窗口打开上次的录制Reel 快捷面板开始录制录制内容屏幕窗口区域最近录制还没有录制复制文件设置退出刚刚昨天Reel 设置通用语言跟随系统视频帧率倒计时关视频编码录制时显示指针将指针录入画面突出显示点击点击处会出现一个圆环此系统不支持快捷键开始 / 停止录制标记放大录制时放大指针所在位置按下快捷键无无快捷键移除快捷键其他应用正在使用此快捷键放大点击时自动放大新录制中在点击处自动放大放大倍数保存保存到默认选择…将录制保存到选择默认格式GIF 帧率GIF 尺寸关于致谢Reel 使用的开源软件查看录制标题预览时间轴裁剪起点裁剪终点拖动手柄裁剪 · 点击轨道跳转格式丢弃另存为…复制保存正在导出录制已丢弃已复制，可粘贴到任何地方预览需要 GStreamer 的 H.264 解码器：请安装 gst-libav（Debian 和 Ubuntu 上为 gstreamer1.0-libav）。保存和导出不受影响。放大轨道放大起点放大终点移除放大已移除放大在播放头处添加放大录制控制停止并保存收起显示录制控制条移动录制控制条正在开始录制正在停止录制正在录制已标记放大欢迎使用 Reel欢迎录屏快捷键只需授予一项权限，就能开始录制。开始使用Reel 正在录制窗口中的一块区域允许录屏在“系统设置 › 隐私与安全性 › 录屏”中打开 Reel，然后重新打开 Reel。打开系统设置我已打开已打开重新启动 Reel正在等待你在系统设置中打开…Reel 可以录制屏幕了Reel 重新打开后，macOS 才会应用此权限。会议应用浏览器记住这个快捷键在任意应用中按下它，即可开始区域录制。未设置快捷键。更改快捷键上一步下一步完成并开始录制Reel 使用 FFmpeg 项目（ffmpeg.org）的库，依据 GNU Lesser General Public License 2.1 授权，其中链接的 LAME 也依据同一许可证授权；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依据下方的 BSD 和 MIT 许可证授权。这些库以共享库的形式随 Reel 一同提供，你可以将其替换为自己的版本，也可以对 Reel 进行逆向工程以调试此类修改。它们的完整源代码，即 FFmpeg 和 LAME 的发布归档以及应用于 FFmpeg 的补丁，附在 Reel 每个 Windows 和 Linux 发布版本中：https://github.com/nsgo-dev/reel-app/releases此 Reel 版本未列出任何第三方声明。",
 	[]uint16{
-		4,
-		6,
-		6,
-		3,
-		6,
-		9,
-		6,
-		9,
-		6,
-		53,
-		51,
-		36,
-		30,
-		68,
-		3,
-		24,
-		33,
-		55,
-		27,
-		48,
-		42,
-		16,
-		16,
-		12,
-		12,
-		9,
-		15,
-		12,
-		15,
-		15,
-		12,
-		21,
-		39,
-		20,
-		20,
-		20,
-		12,
-		12,
-		9,
-		11,
-		6,
-		6,
-		6,
-		12,
-		12,
-		12,
-		21,
-		17,
-		12,
-		12,
-		6,
-		6,
-		6,
-		12,
-		15,
-		12,
-		6,
-		6,
-		6,
-		6,
-		11,
-		6,
-		6,
-		12,
-		6,
-		6,
-		9,
-		3,
-		12,
-		9,
-		12,
-		21,
-		18,
-		30,
-		18,
-		9,
-		21,
-		12,
-		33,
-		15,
-		3,
-		12,
-		15,
-		36,
-		6,
-		21,
-		36,
-		12,
-		6,
-		9,
-		6,
-		9,
-		18,
-		6,
-		12,
-		10,
-		10,
-		6,
-		6,
-		26,
-		6,
-		12,
-		6,
-		9,
-		12,
-		12,
-		40,
-		6,
-		6,
-		12,
-		6,
-		6,
-		12,
-		15,
-		36,
-		146,
-		12,
-		12,
-		12,
-		12,
-		15,
-		27,
-		12,
-		15,
-		6,
-		21,
-		21,
-		18,
-		18,
-		12,
-		15,
-		17,
-		6,
-		6,
-		9,
-		48,
-		12,
-		41,
-		12,
-		98,
-		18,
-		12,
-		9,
-		17,
-		42,
-		26,
-		53,
-		12,
-		9,
-		21,
-		57,
-		21,
-		15,
-		9,
-		9,
-		21,
-		659,
-		48,
+		4, 6, 6, 3, 6, 9, 6, 9, 6, 53, 51, 36, 30, 68, 3, 24,
+		33, 55, 27, 48, 42, 16, 16, 12, 12, 9, 15, 12, 15, 15, 12, 21,
+		39, 20, 20, 20, 12, 12, 9, 11, 6, 6, 6, 12, 12, 12, 21, 17,
+		12, 12, 6, 6, 6, 12, 15, 12, 6, 6, 6, 6, 11, 6, 6, 12,
+		6, 6, 9, 3, 12, 9, 12, 21, 18, 30, 18, 9, 21, 12, 33, 15,
+		3, 12, 15, 36, 6, 21, 36, 12, 6, 9, 6, 9, 18, 6, 12, 10,
+		10, 6, 6, 26, 6, 12, 6, 9, 12, 12, 40, 6, 6, 12, 6, 6,
+		12, 15, 36, 146, 12, 12, 12, 12, 15, 27, 12, 15, 6, 21, 21, 18,
+		18, 12, 15, 17, 6, 6, 9, 48, 12, 41, 12, 98, 18, 12, 9, 17,
+		42, 26, 53, 12, 9, 21, 57, 21, 15, 9, 9, 21, 658, 48,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
-var textsZhHant = i18n.NewTexts(""+
-	"Reel"+
-	"取消"+
-	"錄影"+
-	"Esc"+
-	"空白鍵"+
-	"長寬比"+
-	"自由"+
-	"已複製"+
-	"還原"+
-	"此電腦無法使用 HEVC，Reel 改用 H.264 錄製"+
-	"錄製意外停止，已錄下的內容已保留。"+
-	"系統不允許 Reel 錄製螢幕。"+
-	"沒有可錄製的顯示器。"+
-	"Reel 無法錄製，因為在此系統上找不到視訊編碼器。"+
-	"好"+
-	"選擇要錄製的內容"+
-	"在任意處拖曳以重新選取"+
-	"在框內拖曳以移動 · 拖曳角落以調整大小"+
-	"選定比例後形狀固定"+
-	"移動指標以醒目標示視窗，點按即可錄影"+
-	"點按螢幕來選擇，或按空白鍵"+
-	"錄影 · 區域"+
-	"錄影 · 螢幕"+
-	"立即開始"+
-	"錄影選項"+
-	"倒數"+
-	"倒數：關閉"+
-	"顯示指標"+
-	"指標：顯示"+
-	"指標：隱藏"+
-	"選擇區域"+
-	"拖曳以選擇區域"+
-	"用來選取區域的螢幕靜止畫面"+
-	"Reel · 正在開始"+
-	"Reel · 正在停止"+
-	"Reel · 正在匯出"+
-	"停止錄影"+
-	"正在匯出"+
-	"設定…"+
-	"結束 Reel"+
-	"停止"+
-	"重錄"+
-	"捨棄"+
-	"錄製區域"+
-	"錄製螢幕"+
-	"錄製視窗"+
-	"打開上一段錄影"+
-	"Reel 快速面板"+
-	"開始錄影"+
-	"錄製內容"+
-	"螢幕"+
-	"視窗"+
-	"區域"+
-	"最近錄影"+
-	"還沒有錄影"+
-	"複製檔案"+
-	"設定"+
-	"結束"+
-	"剛剛"+
-	"昨天"+
-	"Reel 設定"+
-	"一般"+
-	"語言"+
-	"跟隨系統"+
-	"影片"+
-	"影格速率"+
-	"倒數"+
-	"關閉"+
-	"影片編碼"+
-	"錄影時"+
-	"顯示指標"+
-	"將指標錄進影片"+
-	"標示點按位置"+
-	"點按處會出現一個圓圈"+
-	"此系統不支援"+
-	"快速鍵"+
-	"開始／停止錄影"+
-	"標記縮放"+
-	"錄影時放大指標所在位置"+
-	"按下快速鍵"+
-	"無"+
-	"沒有快速鍵"+
-	"移除快速鍵"+
-	"其他 App 正在使用此快速鍵"+
-	"縮放"+
-	"點按時自動縮放"+
-	"在新的錄影中放大點按的位置"+
-	"縮放倍率"+
-	"儲存"+
-	"儲存到"+
-	"預設"+
-	"選擇…"+
-	"將錄影儲存到"+
-	"選擇"+
-	"預設格式"+
-	"GIF 影格速率"+
-	"GIF 尺寸"+
-	"關於"+
-	"致謝"+
-	"Reel 使用的開源軟體"+
-	"查看"+
-	"錄影標題"+
-	"預覽"+
-	"時間軸"+
-	"修剪起點"+
-	"修剪終點"+
-	"拖曳控點來修剪 · 點按軌道來跳轉"+
-	"格式"+
-	"捨棄"+
-	"另存新檔…"+
-	"複製"+
-	"儲存"+
-	"正在匯出"+
-	"已捨棄錄影"+
-	"已複製，可貼到任何地方"+
-	"預覽需要 GStreamer 的 H.264 解碼器：請安裝 gst-libav（在 Debian 和 Ubuntu 上為 gstreamer1.0-libav）。儲存和匯出不受影響。"+
-	"縮放軌道"+
-	"縮放起點"+
-	"縮放終點"+
-	"移除縮放"+
-	"已移除縮放"+
-	"在播放點加入縮放"+
-	"錄影控制項"+
-	"停止並儲存"+
-	"收合"+
-	"顯示錄影控制項"+
-	"移動錄影控制項"+
-	"正在開始錄影"+
-	"正在停止錄影"+
-	"正在錄影"+
-	"已標記縮放"+
-	"歡迎使用 Reel"+
-	"歡迎"+
-	"螢幕錄製"+
-	"快速鍵"+
-	"只要授予一項權限，就能開始錄影。"+
-	"開始使用"+
-	"Reel 正在錄製視窗中的一塊區域"+
-	"允許螢幕錄製"+
-	"在「系統設定 › 隱私權與安全性 › 螢幕錄製」中開啟 Reel，然後重新打開 Reel。"+
-	"打開系統設定"+
-	"我已開啟"+
-	"已開啟"+
-	"重新啟動 Reel"+
-	"正在等待你在系統設定中開啟…"+
-	"Reel 可以錄製螢幕了"+
-	"Reel 重新打開後，macOS 才會套用此權限。"+
-	"會議 App"+
-	"瀏覽器"+
-	"記住這組快速鍵"+
-	"在任何 App 中按下它，即可開始區域錄影。"+
-	"尚未設定快速鍵。"+
-	"更改快速鍵"+
-	"上一步"+
-	"下一步"+
-	"完成並開始錄影"+
-	"Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/nsgo-reel/releases"+
-	"此 Reel 版本未列出任何第三方聲明。",
+var textsZhHant = i18n.NewTexts("Reel取消錄影Esc空白鍵長寬比自由已複製還原此電腦無法使用 HEVC，Reel 改用 H.264 錄製錄製意外停止，已錄下的內容已保留。系統不允許 Reel 錄製螢幕。沒有可錄製的顯示器。Reel 無法錄製，因為在此系統上找不到視訊編碼器。好選擇要錄製的內容在任意處拖曳以重新選取在框內拖曳以移動 · 拖曳角落以調整大小選定比例後形狀固定移動指標以醒目標示視窗，點按即可錄影點按螢幕來選擇，或按空白鍵錄影 · 區域錄影 · 螢幕立即開始錄影選項倒數倒數：關閉顯示指標指標：顯示指標：隱藏選擇區域拖曳以選擇區域用來選取區域的螢幕靜止畫面Reel · 正在開始Reel · 正在停止Reel · 正在匯出停止錄影正在匯出設定…結束 Reel停止重錄捨棄錄製區域錄製螢幕錄製視窗打開上一段錄影Reel 快速面板開始錄影錄製內容螢幕視窗區域最近錄影還沒有錄影複製檔案設定結束剛剛昨天Reel 設定一般語言跟隨系統影片影格速率倒數關閉影片編碼錄影時顯示指標將指標錄進影片標示點按位置點按處會出現一個圓圈此系統不支援快速鍵開始／停止錄影標記縮放錄影時放大指標所在位置按下快速鍵無沒有快速鍵移除快速鍵其他 App 正在使用此快速鍵縮放點按時自動縮放在新的錄影中放大點按的位置縮放倍率儲存儲存到預設選擇…將錄影儲存到選擇預設格式GIF 影格速率GIF 尺寸關於致謝Reel 使用的開源軟體查看錄影標題預覽時間軸修剪起點修剪終點拖曳控點來修剪 · 點按軌道來跳轉格式捨棄另存新檔…複製儲存正在匯出已捨棄錄影已複製，可貼到任何地方預覽需要 GStreamer 的 H.264 解碼器：請安裝 gst-libav（在 Debian 和 Ubuntu 上為 gstreamer1.0-libav）。儲存和匯出不受影響。縮放軌道縮放起點縮放終點移除縮放已移除縮放在播放點加入縮放錄影控制項停止並儲存收合顯示錄影控制項移動錄影控制項正在開始錄影正在停止錄影正在錄影已標記縮放歡迎使用 Reel歡迎螢幕錄製快速鍵只要授予一項權限，就能開始錄影。開始使用Reel 正在錄製視窗中的一塊區域允許螢幕錄製在「系統設定 › 隱私權與安全性 › 螢幕錄製」中開啟 Reel，然後重新打開 Reel。打開系統設定我已開啟已開啟重新啟動 Reel正在等待你在系統設定中開啟…Reel 可以錄製螢幕了Reel 重新打開後，macOS 才會套用此權限。會議 App瀏覽器記住這組快速鍵在任何 App 中按下它，即可開始區域錄影。尚未設定快速鍵。更改快速鍵上一步下一步完成並開始錄影Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/reel-app/releases此 Reel 版本未列出任何第三方聲明。",
 	[]uint16{
-		4,
-		6,
-		6,
-		3,
-		9,
-		9,
-		6,
-		9,
-		6,
-		53,
-		51,
-		36,
-		30,
-		68,
-		3,
-		24,
-		33,
-		55,
-		27,
-		54,
-		39,
-		16,
-		16,
-		12,
-		12,
-		6,
-		15,
-		12,
-		15,
-		15,
-		12,
-		21,
-		39,
-		20,
-		20,
-		20,
-		12,
-		12,
-		9,
-		11,
-		6,
-		6,
-		6,
-		12,
-		12,
-		12,
-		21,
-		17,
-		12,
-		12,
-		6,
-		6,
-		6,
-		12,
-		15,
-		12,
-		6,
-		6,
-		6,
-		6,
-		11,
-		6,
-		6,
-		12,
-		6,
-		12,
-		6,
-		6,
-		12,
-		9,
-		12,
-		21,
-		18,
-		30,
-		18,
-		9,
-		21,
-		12,
-		33,
-		15,
-		3,
-		15,
-		15,
-		35,
-		6,
-		21,
-		39,
-		12,
-		6,
-		9,
-		6,
-		9,
-		18,
-		6,
-		12,
-		16,
-		10,
-		6,
-		6,
-		26,
-		6,
-		12,
-		6,
-		9,
-		12,
-		12,
-		46,
-		6,
-		6,
-		15,
-		6,
-		6,
-		12,
-		15,
-		33,
-		150,
-		12,
-		12,
-		12,
-		12,
-		15,
-		24,
-		15,
-		15,
-		6,
-		21,
-		21,
-		18,
-		18,
-		12,
-		15,
-		17,
-		6,
-		12,
-		9,
-		48,
-		12,
-		41,
-		18,
-		107,
-		18,
-		12,
-		9,
-		17,
-		42,
-		26,
-		53,
-		10,
-		9,
-		21,
-		56,
-		24,
-		15,
-		9,
-		9,
-		21,
-		686,
-		48,
+		4, 6, 6, 3, 9, 9, 6, 9, 6, 53, 51, 36, 30, 68, 3, 24,
+		33, 55, 27, 54, 39, 16, 16, 12, 12, 6, 15, 12, 15, 15, 12, 21,
+		39, 20, 20, 20, 12, 12, 9, 11, 6, 6, 6, 12, 12, 12, 21, 17,
+		12, 12, 6, 6, 6, 12, 15, 12, 6, 6, 6, 6, 11, 6, 6, 12,
+		6, 12, 6, 6, 12, 9, 12, 21, 18, 30, 18, 9, 21, 12, 33, 15,
+		3, 15, 15, 35, 6, 21, 39, 12, 6, 9, 6, 9, 18, 6, 12, 16,
+		10, 6, 6, 26, 6, 12, 6, 9, 12, 12, 46, 6, 6, 15, 6, 6,
+		12, 15, 33, 150, 12, 12, 12, 12, 15, 24, 15, 15, 6, 21, 21, 18,
+		18, 12, 15, 17, 6, 12, 9, 48, 12, 41, 18, 107, 18, 12, 9, 17,
+		42, 26, 53, 10, 9, 21, 56, 24, 15, 9, 9, 21, 685, 48,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -9196,19 +4811,40 @@ func texts(lang string) *i18n.Texts {
 
 // suppliedTexts are the messages without arguments other packages
 // supply, by language and index.
-var suppliedTexts = map[string]*[numTexts]string{}
+var suppliedTexts atomic.Pointer[map[string]*[numTexts]string]
 
 // text says the message without arguments at i in the language of msgs,
 // else of the languages it falls back to, else of the source.
+//
+//go:noinline
 func (msgs Messages) text(i int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, textsEn.At(i))
 	}
+	st := suppliedTexts.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if t := suppliedTexts[lang]; t != nil && t[i] != "" {
-			return t[i]
-		}
-		if lang == "" {
+		if lang != "" {
+			if msgs.overlay != nil {
+				if s, ok := msgs.overlay.Text(lang, keyOfText[i]); ok {
+					return s
+				}
+			}
+			if st != nil {
+				if t := (*st)[lang]; t != nil && t[i] != "" {
+					return t[i]
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if s, ok := msgs.overlay.Text(Source, keyOfText[i]); ok {
+					return s
+				}
+			}
+			if st != nil {
+				if t := (*st)[Source]; t != nil && t[i] != "" {
+					return t[i]
+				}
+			}
 			return textsEn.At(i)
 		}
 		if t := texts(lang); t != nil {
@@ -9219,23 +4855,100 @@ func (msgs Messages) text(i int) string {
 	}
 }
 
+// textFor says the message without arguments at i in the language the app
+// shows under cx.
+//
+//go:noinline
+func textFor(cx *core.Scope, i int) string {
+	overlay := Catalog.Overlay(cx)
+	return Messages{lang: Catalog.MatchFor(cx, i18n.Language(cx)), overlay: overlay}.text(i)
+}
+
+// Register the catalog's message schema for runtime partial merges.
+func init() {
+	Catalog.Define(keyOfText[:],
+		i18n.MessageSpec{Key: "noticeSaved", Params: []i18n.Param{{Name: "folder", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "noticeDiscarded", Params: []i18n.Param{{Name: "duration", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorRecord", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorExport", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorSave", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorCopy", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorDelete", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorSettings", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorStorage", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorFolder", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorOpen", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "overlayWindowCard", Params: []i18n.Param{{Name: "width", Kind: i18n.ParamInt}, {Name: "height", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "overlaySize", Params: []i18n.Param{{Name: "width", Kind: i18n.ParamInt}, {Name: "height", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "countdownCaptionWindow", Params: []i18n.Param{{Name: "app", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "toolbarCancelTooltip", Params: []i18n.Param{{Name: "key", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "toolbarCountdownOn", Params: []i18n.Param{{Name: "seconds", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "toolbarCountdownBadge", Params: []i18n.Param{{Name: "seconds", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "trayTooltipCountdown", Params: []i18n.Param{{Name: "seconds", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "trayTooltipRecording", Params: []i18n.Param{{Name: "time", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "trayTooltipExportingPercent", Params: []i18n.Param{{Name: "progress", Kind: i18n.ParamFloat}}},
+		i18n.MessageSpec{Key: "panelRecentMeta", Params: []i18n.Param{{Name: "duration", Kind: i18n.ParamString}, {Name: "when", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "panelCopyLabel", Params: []i18n.Param{{Name: "title", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "panelMinutesAgo", Params: []i18n.Param{{Name: "minutes", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "panelHoursAgo", Params: []i18n.Param{{Name: "hours", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "panelDaysAgo", Params: []i18n.Param{{Name: "days", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "panelDate", Params: []i18n.Param{{Name: "date", Kind: i18n.ParamTime}}},
+		i18n.MessageSpec{Key: "panelDateYear", Params: []i18n.Param{{Name: "date", Kind: i18n.ParamTime}}},
+		i18n.MessageSpec{Key: "errorReveal", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "settingsFPS", Params: []i18n.Param{{Name: "fps", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "settingsSeconds", Params: []i18n.Param{{Name: "seconds", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "settingsShortcutLabel", Params: []i18n.Param{{Name: "keys", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "gifScale", Params: []i18n.Param{{Name: "scale", Kind: i18n.ParamFloat}}},
+		i18n.MessageSpec{Key: "zoomScale", Params: []i18n.Param{{Name: "scale", Kind: i18n.ParamFloat}}},
+		i18n.MessageSpec{Key: "titleRegion", Params: []i18n.Param{{Name: "time", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "titleScreen", Params: []i18n.Param{{Name: "time", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "titleWindow", Params: []i18n.Param{{Name: "time", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "titleApp", Params: []i18n.Param{{Name: "app", Kind: i18n.ParamString}, {Name: "time", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "editorMeta", Params: []i18n.Param{{Name: "width", Kind: i18n.ParamInt}, {Name: "height", Kind: i18n.ParamInt}, {Name: "fps", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "editorKeep", Params: []i18n.Param{{Name: "duration", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "sizeGB", Params: []i18n.Param{{Name: "size", Kind: i18n.ParamFloat}}},
+		i18n.MessageSpec{Key: "sizeMB", Params: []i18n.Param{{Name: "size", Kind: i18n.ParamFloat}}},
+		i18n.MessageSpec{Key: "sizeKB", Params: []i18n.Param{{Name: "size", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "sizeBytes", Params: []i18n.Param{{Name: "size", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "sizeApprox", Params: []i18n.Param{{Name: "size", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "errorPreview", Params: []i18n.Param{{Name: "detail", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "editorZoomSegment", Params: []i18n.Param{{Name: "scale", Kind: i18n.ParamString}, {Name: "start", Kind: i18n.ParamString}, {Name: "end", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "editorAddZoomTooltip", Params: []i18n.Param{{Name: "key", Kind: i18n.ParamString}}},
+		i18n.MessageSpec{Key: "hudRecordingMinutes", Params: []i18n.Param{{Name: "minutes", Kind: i18n.ParamInt}}},
+		i18n.MessageSpec{Key: "onboardingStepOf", Params: []i18n.Param{{Name: "step", Kind: i18n.ParamInt}, {Name: "count", Kind: i18n.ParamInt}}},
+	)
+}
+
 // Supply adds the messages t has in lang to the catalog, over its own.
 // nsgo writes the calls, in the package that supplies them, which runs
 // them as it initializes.
 func Supply(lang string, t Translation) {
+	supplyMu.Lock()
+	defer supplyMu.Unlock()
 	if len(t.Texts) > 0 {
-		st := suppliedTexts[lang]
-		if st == nil {
-			st = new([numTexts]string)
-			suppliedTexts[lang] = st
+		next := map[string]*[numTexts]string{}
+		if old := suppliedTexts.Load(); old != nil {
+			next = make(map[string]*[numTexts]string, len(*old)+1)
+			maps.Copy(next, *old)
+		}
+		var st [numTexts]string
+		if prev := next[lang]; prev != nil {
+			st = *prev
 		}
 		for i, key := range keyOfText {
 			if s, ok := t.Texts[key]; ok {
 				st[i] = s
 			}
 		}
+		next[lang] = &st
+		suppliedTexts.Store(&next)
 	}
-	s := supplied[lang]
+	next := map[string]Translation{}
+	if old := supplied.Load(); old != nil {
+		next = make(map[string]Translation, len(*old)+1)
+		maps.Copy(next, *old)
+	}
+	s := next[lang]
 	if t.NoticeSaved != nil {
 		s.NoticeSaved = t.NoticeSaved
 	}
@@ -9383,7 +5096,8 @@ func Supply(lang string, t Translation) {
 	if t.OnboardingStepOf != nil {
 		s.OnboardingStepOf = t.OnboardingStepOf
 	}
-	supplied[lang] = s
+	next[lang] = s
+	supplied.Store(&next)
 	Catalog.Add(lang)
 }
 
@@ -9400,7 +5114,7 @@ func (msgs Messages) arg(s string) string {
 // in the language the app shows under cx.
 //
 // The app's name, shown under its icon and in the system's menus. A brand name; keep it as it is.
-func AppName(cx *core.Scope) string { return For(cx).AppName() }
+func AppName(cx *core.Scope) string { return textFor(cx, textAppName) }
 
 // AppName is the package's AppName in the language of msgs.
 func (msgs Messages) AppName() string { return msgs.text(textAppName) }
@@ -9409,7 +5123,7 @@ func (msgs Messages) AppName() string { return msgs.text(textAppName) }
 // in the language the app shows under cx.
 //
 // A button that stops what is in progress (selecting, the countdown, an export) without saving. Keep it short.
-func Cancel(cx *core.Scope) string { return For(cx).Cancel() }
+func Cancel(cx *core.Scope) string { return textFor(cx, textCancel) }
 
 // Cancel is the package's Cancel in the language of msgs.
 func (msgs Messages) Cancel() string { return msgs.text(textCancel) }
@@ -9418,7 +5132,7 @@ func (msgs Messages) Cancel() string { return msgs.text(textCancel) }
 // in the language the app shows under cx.
 //
 // The button that starts recording the chosen region, window or screen. Short; it sits on a toolbar beside a key symbol.
-func Record(cx *core.Scope) string { return For(cx).Record() }
+func Record(cx *core.Scope) string { return textFor(cx, textRecord) }
 
 // Record is the package's Record in the language of msgs.
 func (msgs Messages) Record() string { return msgs.text(textRecord) }
@@ -9427,7 +5141,7 @@ func (msgs Messages) Record() string { return msgs.text(textRecord) }
 // in the language the app shows under cx.
 //
 // The Escape key's name as keyboards print it, shown beside a button as its shortcut. Keep the usual abbreviation; most languages keep "Esc".
-func KeyEsc(cx *core.Scope) string { return For(cx).KeyEsc() }
+func KeyEsc(cx *core.Scope) string { return textFor(cx, textKeyEsc) }
 
 // KeyEsc is the package's KeyEsc in the language of msgs.
 func (msgs Messages) KeyEsc() string { return msgs.text(textKeyEsc) }
@@ -9436,7 +5150,7 @@ func (msgs Messages) KeyEsc() string { return msgs.text(textKeyEsc) }
 // in the language the app shows under cx.
 //
 // The space bar's name, shown beside a button as its shortcut, as in "Start now  Space".
-func KeySpace(cx *core.Scope) string { return For(cx).KeySpace() }
+func KeySpace(cx *core.Scope) string { return textFor(cx, textKeySpace) }
 
 // KeySpace is the package's KeySpace in the language of msgs.
 func (msgs Messages) KeySpace() string { return msgs.text(textKeySpace) }
@@ -9445,7 +5159,7 @@ func (msgs Messages) KeySpace() string { return msgs.text(textKeySpace) }
 // in the language the app shows under cx.
 //
 // The accessibility label of the control choosing a region's shape (Free, 16:9, 9:16, 1:1, 4:3).
-func AspectRatio(cx *core.Scope) string { return For(cx).AspectRatio() }
+func AspectRatio(cx *core.Scope) string { return textFor(cx, textAspectRatio) }
 
 // AspectRatio is the package's AspectRatio in the language of msgs.
 func (msgs Messages) AspectRatio() string { return msgs.text(textAspectRatio) }
@@ -9454,7 +5168,7 @@ func (msgs Messages) AspectRatio() string { return msgs.text(textAspectRatio) }
 // in the language the app shows under cx.
 //
 // The aspect ratio choice that leaves a region's shape free, beside 16:9, 9:16, 1:1 and 4:3. One short word.
-func AspectFree(cx *core.Scope) string { return For(cx).AspectFree() }
+func AspectFree(cx *core.Scope) string { return textFor(cx, textAspectFree) }
 
 // AspectFree is the package's AspectFree in the language of msgs.
 func (msgs Messages) AspectFree() string { return msgs.text(textAspectFree) }
@@ -9463,7 +5177,7 @@ func (msgs Messages) AspectFree() string { return msgs.text(textAspectFree) }
 // in the language the app shows under cx.
 //
 // A toast after a recording was put on the clipboard.
-func NoticeCopied(cx *core.Scope) string { return For(cx).NoticeCopied() }
+func NoticeCopied(cx *core.Scope) string { return textFor(cx, textNoticeCopied) }
 
 // NoticeCopied is the package's NoticeCopied in the language of msgs.
 func (msgs Messages) NoticeCopied() string { return msgs.text(textNoticeCopied) }
@@ -9479,9 +5193,30 @@ func (msgs Messages) NoticeSaved(folder string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.NoticeSaved(folder))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].NoticeSaved; f != nil {
-			return f(folder)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "noticeSaved", folder); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].NoticeSaved; f != nil {
+					return f(folder)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "noticeSaved", folder); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].NoticeSaved; f != nil {
+					return f(folder)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9533,9 +5268,30 @@ func (msgs Messages) NoticeDiscarded(duration string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.NoticeDiscarded(duration))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].NoticeDiscarded; f != nil {
-			return f(duration)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "noticeDiscarded", duration); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].NoticeDiscarded; f != nil {
+					return f(duration)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "noticeDiscarded", duration); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].NoticeDiscarded; f != nil {
+					return f(duration)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9578,7 +5334,7 @@ func (msgs Messages) NoticeDiscarded(duration string) string {
 // in the language the app shows under cx.
 //
 // The toast's button that brings back a recording just discarded, or the editor's button that brings back a recording just discarded. One short word.
-func NoticeUndo(cx *core.Scope) string { return For(cx).NoticeUndo() }
+func NoticeUndo(cx *core.Scope) string { return textFor(cx, textNoticeUndo) }
 
 // NoticeUndo is the package's NoticeUndo in the language of msgs.
 func (msgs Messages) NoticeUndo() string { return msgs.text(textNoticeUndo) }
@@ -9587,7 +5343,7 @@ func (msgs Messages) NoticeUndo() string { return msgs.text(textNoticeUndo) }
 // in the language the app shows under cx.
 //
 // A toast when a recording starts in H.264 because the codec chosen in the settings, HEVC, cannot be encoded on this computer, as when it was chosen on another one; the settings switch to H.264 too. Shown once.
-func NoticeCodecFallback(cx *core.Scope) string { return For(cx).NoticeCodecFallback() }
+func NoticeCodecFallback(cx *core.Scope) string { return textFor(cx, textNoticeCodecFallback) }
 
 // NoticeCodecFallback is the package's NoticeCodecFallback in the language of msgs.
 func (msgs Messages) NoticeCodecFallback() string { return msgs.text(textNoticeCodecFallback) }
@@ -9596,7 +5352,7 @@ func (msgs Messages) NoticeCodecFallback() string { return msgs.text(textNoticeC
 // in the language the app shows under cx.
 //
 // A toast over the processing panel when a recording ended by itself because something failed (a display was unplugged, the graphics card reset, the disk filled up) and Reel kept the part recorded before it.
-func NoticeRecordingKept(cx *core.Scope) string { return For(cx).NoticeRecordingKept() }
+func NoticeRecordingKept(cx *core.Scope) string { return textFor(cx, textNoticeRecordingKept) }
 
 // NoticeRecordingKept is the package's NoticeRecordingKept in the language of msgs.
 func (msgs Messages) NoticeRecordingKept() string { return msgs.text(textNoticeRecordingKept) }
@@ -9612,9 +5368,30 @@ func (msgs Messages) ErrorRecord(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorRecord(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorRecord; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorRecord", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorRecord; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorRecord", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorRecord; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9664,9 +5441,30 @@ func (msgs Messages) ErrorExport(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorExport(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorExport; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorExport", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorExport; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorExport", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorExport; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9716,9 +5514,30 @@ func (msgs Messages) ErrorSave(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorSave(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorSave; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorSave", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorSave; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorSave", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorSave; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9768,9 +5587,30 @@ func (msgs Messages) ErrorCopy(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorCopy(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorCopy; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorCopy", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorCopy; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorCopy", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorCopy; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9820,9 +5660,30 @@ func (msgs Messages) ErrorDelete(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorDelete(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorDelete; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorDelete", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorDelete; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorDelete", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorDelete; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9872,9 +5733,30 @@ func (msgs Messages) ErrorSettings(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorSettings(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorSettings; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorSettings", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorSettings; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorSettings", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorSettings; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9924,9 +5806,30 @@ func (msgs Messages) ErrorStorage(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorStorage(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorStorage; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorStorage", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorStorage; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorStorage", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorStorage; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -9976,9 +5879,30 @@ func (msgs Messages) ErrorFolder(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorFolder(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorFolder; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorFolder", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorFolder; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorFolder", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorFolder; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10028,9 +5952,30 @@ func (msgs Messages) ErrorOpen(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorOpen(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorOpen; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorOpen", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorOpen; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorOpen", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorOpen; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10073,7 +6018,7 @@ func (msgs Messages) ErrorOpen(detail string) string {
 // in the language the app shows under cx.
 //
 // An alert on desktops without a Screen Recording setting (such as Linux under Wayland) when the system refused to share the screen.
-func ErrorCaptureRefused(cx *core.Scope) string { return For(cx).ErrorCaptureRefused() }
+func ErrorCaptureRefused(cx *core.Scope) string { return textFor(cx, textErrorCaptureRefused) }
 
 // ErrorCaptureRefused is the package's ErrorCaptureRefused in the language of msgs.
 func (msgs Messages) ErrorCaptureRefused() string { return msgs.text(textErrorCaptureRefused) }
@@ -10082,7 +6027,7 @@ func (msgs Messages) ErrorCaptureRefused() string { return msgs.text(textErrorCa
 // in the language the app shows under cx.
 //
 // An alert when no screen is connected.
-func ErrorNoDisplay(cx *core.Scope) string { return For(cx).ErrorNoDisplay() }
+func ErrorNoDisplay(cx *core.Scope) string { return textFor(cx, textErrorNoDisplay) }
 
 // ErrorNoDisplay is the package's ErrorNoDisplay in the language of msgs.
 func (msgs Messages) ErrorNoDisplay() string { return msgs.text(textErrorNoDisplay) }
@@ -10091,7 +6036,7 @@ func (msgs Messages) ErrorNoDisplay() string { return msgs.text(textErrorNoDispl
 // in the language the app shows under cx.
 //
 // An alert when the user starts a recording on a system where no video encoder (H.264 or HEVC) is available, so nothing can be recorded.
-func ErrorNoEncoder(cx *core.Scope) string { return For(cx).ErrorNoEncoder() }
+func ErrorNoEncoder(cx *core.Scope) string { return textFor(cx, textErrorNoEncoder) }
 
 // ErrorNoEncoder is the package's ErrorNoEncoder in the language of msgs.
 func (msgs Messages) ErrorNoEncoder() string { return msgs.text(textErrorNoEncoder) }
@@ -10100,7 +6045,7 @@ func (msgs Messages) ErrorNoEncoder() string { return msgs.text(textErrorNoEncod
 // in the language the app shows under cx.
 //
 // The button that closes an error alert.
-func ErrorOK(cx *core.Scope) string { return For(cx).ErrorOK() }
+func ErrorOK(cx *core.Scope) string { return textFor(cx, textErrorOK) }
 
 // ErrorOK is the package's ErrorOK in the language of msgs.
 func (msgs Messages) ErrorOK() string { return msgs.text(textErrorOK) }
@@ -10109,7 +6054,7 @@ func (msgs Messages) ErrorOK() string { return msgs.text(textErrorOK) }
 // in the language the app shows under cx.
 //
 // The accessibility label of the dimmed screen on which the user picks a region, a window or a screen.
-func OverlayLabel(cx *core.Scope) string { return For(cx).OverlayLabel() }
+func OverlayLabel(cx *core.Scope) string { return textFor(cx, textOverlayLabel) }
 
 // OverlayLabel is the package's OverlayLabel in the language of msgs.
 func (msgs Messages) OverlayLabel() string { return msgs.text(textOverlayLabel) }
@@ -10118,7 +6063,7 @@ func (msgs Messages) OverlayLabel() string { return msgs.text(textOverlayLabel) 
 // in the language the app shows under cx.
 //
 // A hint at the top of the screen while choosing a region. The pill holds three hints and a Cancel button on one line, so keep it short.
-func OverlayHintRegionNew(cx *core.Scope) string { return For(cx).OverlayHintRegionNew() }
+func OverlayHintRegionNew(cx *core.Scope) string { return textFor(cx, textOverlayHintRegionNew) }
 
 // OverlayHintRegionNew is the package's OverlayHintRegionNew in the language of msgs.
 func (msgs Messages) OverlayHintRegionNew() string { return msgs.text(textOverlayHintRegionNew) }
@@ -10127,7 +6072,7 @@ func (msgs Messages) OverlayHintRegionNew() string { return msgs.text(textOverla
 // in the language the app shows under cx.
 //
 // A hint at the top of the screen once a region is chosen. Keep it short.
-func OverlayHintRegionEdit(cx *core.Scope) string { return For(cx).OverlayHintRegionEdit() }
+func OverlayHintRegionEdit(cx *core.Scope) string { return textFor(cx, textOverlayHintRegionEdit) }
 
 // OverlayHintRegionEdit is the package's OverlayHintRegionEdit in the language of msgs.
 func (msgs Messages) OverlayHintRegionEdit() string { return msgs.text(textOverlayHintRegionEdit) }
@@ -10136,7 +6081,7 @@ func (msgs Messages) OverlayHintRegionEdit() string { return msgs.text(textOverl
 // in the language the app shows under cx.
 //
 // A hint at the top of the screen saying that choosing an aspect ratio keeps the region's shape. Keep it short.
-func OverlayHintRegionRatio(cx *core.Scope) string { return For(cx).OverlayHintRegionRatio() }
+func OverlayHintRegionRatio(cx *core.Scope) string { return textFor(cx, textOverlayHintRegionRatio) }
 
 // OverlayHintRegionRatio is the package's OverlayHintRegionRatio in the language of msgs.
 func (msgs Messages) OverlayHintRegionRatio() string { return msgs.text(textOverlayHintRegionRatio) }
@@ -10145,7 +6090,7 @@ func (msgs Messages) OverlayHintRegionRatio() string { return msgs.text(textOver
 // in the language the app shows under cx.
 //
 // The hint at the top of the screen while choosing a window.
-func OverlayHintWindow(cx *core.Scope) string { return For(cx).OverlayHintWindow() }
+func OverlayHintWindow(cx *core.Scope) string { return textFor(cx, textOverlayHintWindow) }
 
 // OverlayHintWindow is the package's OverlayHintWindow in the language of msgs.
 func (msgs Messages) OverlayHintWindow() string { return msgs.text(textOverlayHintWindow) }
@@ -10154,7 +6099,7 @@ func (msgs Messages) OverlayHintWindow() string { return msgs.text(textOverlayHi
 // in the language the app shows under cx.
 //
 // The hint at the top of the screen while choosing a whole screen; Space is the space bar.
-func OverlayHintDisplay(cx *core.Scope) string { return For(cx).OverlayHintDisplay() }
+func OverlayHintDisplay(cx *core.Scope) string { return textFor(cx, textOverlayHintDisplay) }
 
 // OverlayHintDisplay is the package's OverlayHintDisplay in the language of msgs.
 func (msgs Messages) OverlayHintDisplay() string { return msgs.text(textOverlayHintDisplay) }
@@ -10172,9 +6117,30 @@ func (msgs Messages) OverlayWindowCard(width int, height int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.OverlayWindowCard(width, height))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].OverlayWindowCard; f != nil {
-			return f(width, height)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "overlayWindowCard", width, height); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].OverlayWindowCard; f != nil {
+					return f(width, height)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "overlayWindowCard", width, height); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].OverlayWindowCard; f != nil {
+					return f(width, height)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10226,9 +6192,30 @@ func (msgs Messages) OverlaySize(width int, height int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.OverlaySize(width, height))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].OverlaySize; f != nil {
-			return f(width, height)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "overlaySize", width, height); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].OverlaySize; f != nil {
+					return f(width, height)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "overlaySize", width, height); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].OverlaySize; f != nil {
+					return f(width, height)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10271,7 +6258,7 @@ func (msgs Messages) OverlaySize(width int, height int) string {
 // in the language the app shows under cx.
 //
 // The caption under the countdown before a region is recorded.
-func CountdownCaptionRegion(cx *core.Scope) string { return For(cx).CountdownCaptionRegion() }
+func CountdownCaptionRegion(cx *core.Scope) string { return textFor(cx, textCountdownCaptionRegion) }
 
 // CountdownCaptionRegion is the package's CountdownCaptionRegion in the language of msgs.
 func (msgs Messages) CountdownCaptionRegion() string { return msgs.text(textCountdownCaptionRegion) }
@@ -10280,7 +6267,7 @@ func (msgs Messages) CountdownCaptionRegion() string { return msgs.text(textCoun
 // in the language the app shows under cx.
 //
 // The caption under the countdown before a whole screen is recorded.
-func CountdownCaptionScreen(cx *core.Scope) string { return For(cx).CountdownCaptionScreen() }
+func CountdownCaptionScreen(cx *core.Scope) string { return textFor(cx, textCountdownCaptionScreen) }
 
 // CountdownCaptionScreen is the package's CountdownCaptionScreen in the language of msgs.
 func (msgs Messages) CountdownCaptionScreen() string { return msgs.text(textCountdownCaptionScreen) }
@@ -10298,9 +6285,30 @@ func (msgs Messages) CountdownCaptionWindow(app string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.CountdownCaptionWindow(app))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].CountdownCaptionWindow; f != nil {
-			return f(app)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "countdownCaptionWindow", app); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].CountdownCaptionWindow; f != nil {
+					return f(app)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "countdownCaptionWindow", app); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].CountdownCaptionWindow; f != nil {
+					return f(app)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10343,7 +6351,7 @@ func (msgs Messages) CountdownCaptionWindow(app string) string {
 // in the language the app shows under cx.
 //
 // The countdown's button that skips the rest of it and starts recording. Short.
-func CountdownStartNow(cx *core.Scope) string { return For(cx).CountdownStartNow() }
+func CountdownStartNow(cx *core.Scope) string { return textFor(cx, textCountdownStartNow) }
 
 // CountdownStartNow is the package's CountdownStartNow in the language of msgs.
 func (msgs Messages) CountdownStartNow() string { return msgs.text(textCountdownStartNow) }
@@ -10352,7 +6360,7 @@ func (msgs Messages) CountdownStartNow() string { return msgs.text(textCountdown
 // in the language the app shows under cx.
 //
 // The accessibility label of the toolbar under a chosen region.
-func ToolbarLabel(cx *core.Scope) string { return For(cx).ToolbarLabel() }
+func ToolbarLabel(cx *core.Scope) string { return textFor(cx, textToolbarLabel) }
 
 // ToolbarLabel is the package's ToolbarLabel in the language of msgs.
 func (msgs Messages) ToolbarLabel() string { return msgs.text(textToolbarLabel) }
@@ -10370,9 +6378,30 @@ func (msgs Messages) ToolbarCancelTooltip(key string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ToolbarCancelTooltip(key))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ToolbarCancelTooltip; f != nil {
-			return f(key)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "toolbarCancelTooltip", key); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ToolbarCancelTooltip; f != nil {
+					return f(key)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "toolbarCancelTooltip", key); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ToolbarCancelTooltip; f != nil {
+					return f(key)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10415,7 +6444,7 @@ func (msgs Messages) ToolbarCancelTooltip(key string) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the toolbar's countdown toggle.
-func ToolbarCountdown(cx *core.Scope) string { return For(cx).ToolbarCountdown() }
+func ToolbarCountdown(cx *core.Scope) string { return textFor(cx, textToolbarCountdown) }
 
 // ToolbarCountdown is the package's ToolbarCountdown in the language of msgs.
 func (msgs Messages) ToolbarCountdown() string { return msgs.text(textToolbarCountdown) }
@@ -10433,9 +6462,30 @@ func (msgs Messages) ToolbarCountdownOn(seconds int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ToolbarCountdownOn(seconds))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ToolbarCountdownOn; f != nil {
-			return f(seconds)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "toolbarCountdownOn", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ToolbarCountdownOn; f != nil {
+					return f(seconds)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "toolbarCountdownOn", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ToolbarCountdownOn; f != nil {
+					return f(seconds)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10629,7 +6679,7 @@ func (msgs Messages) ToolbarCountdownOn(seconds int) string {
 // in the language the app shows under cx.
 //
 // The tooltip of the toolbar's countdown toggle while the countdown is off.
-func ToolbarCountdownOff(cx *core.Scope) string { return For(cx).ToolbarCountdownOff() }
+func ToolbarCountdownOff(cx *core.Scope) string { return textFor(cx, textToolbarCountdownOff) }
 
 // ToolbarCountdownOff is the package's ToolbarCountdownOff in the language of msgs.
 func (msgs Messages) ToolbarCountdownOff() string { return msgs.text(textToolbarCountdownOff) }
@@ -10647,9 +6697,30 @@ func (msgs Messages) ToolbarCountdownBadge(seconds int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ToolbarCountdownBadge(seconds))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ToolbarCountdownBadge; f != nil {
-			return f(seconds)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "toolbarCountdownBadge", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ToolbarCountdownBadge; f != nil {
+					return f(seconds)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "toolbarCountdownBadge", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ToolbarCountdownBadge; f != nil {
+					return f(seconds)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10692,7 +6763,7 @@ func (msgs Messages) ToolbarCountdownBadge(seconds int) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the toolbar's toggle that includes the mouse pointer in the recording.
-func ToolbarShowPointer(cx *core.Scope) string { return For(cx).ToolbarShowPointer() }
+func ToolbarShowPointer(cx *core.Scope) string { return textFor(cx, textToolbarShowPointer) }
 
 // ToolbarShowPointer is the package's ToolbarShowPointer in the language of msgs.
 func (msgs Messages) ToolbarShowPointer() string { return msgs.text(textToolbarShowPointer) }
@@ -10701,7 +6772,7 @@ func (msgs Messages) ToolbarShowPointer() string { return msgs.text(textToolbarS
 // in the language the app shows under cx.
 //
 // The tooltip of the pointer toggle while the pointer will be recorded.
-func ToolbarPointerShown(cx *core.Scope) string { return For(cx).ToolbarPointerShown() }
+func ToolbarPointerShown(cx *core.Scope) string { return textFor(cx, textToolbarPointerShown) }
 
 // ToolbarPointerShown is the package's ToolbarPointerShown in the language of msgs.
 func (msgs Messages) ToolbarPointerShown() string { return msgs.text(textToolbarPointerShown) }
@@ -10710,7 +6781,7 @@ func (msgs Messages) ToolbarPointerShown() string { return msgs.text(textToolbar
 // in the language the app shows under cx.
 //
 // The tooltip of the pointer toggle while the pointer will not be recorded.
-func ToolbarPointerHidden(cx *core.Scope) string { return For(cx).ToolbarPointerHidden() }
+func ToolbarPointerHidden(cx *core.Scope) string { return textFor(cx, textToolbarPointerHidden) }
 
 // ToolbarPointerHidden is the package's ToolbarPointerHidden in the language of msgs.
 func (msgs Messages) ToolbarPointerHidden() string { return msgs.text(textToolbarPointerHidden) }
@@ -10719,7 +6790,7 @@ func (msgs Messages) ToolbarPointerHidden() string { return msgs.text(textToolba
 // in the language the app shows under cx.
 //
 // The title of the full-screen window that shows a still of the screen to drag a region on (Linux under Wayland).
-func RegionPickerTitle(cx *core.Scope) string { return For(cx).RegionPickerTitle() }
+func RegionPickerTitle(cx *core.Scope) string { return textFor(cx, textRegionPickerTitle) }
 
 // RegionPickerTitle is the package's RegionPickerTitle in the language of msgs.
 func (msgs Messages) RegionPickerTitle() string { return msgs.text(textRegionPickerTitle) }
@@ -10728,7 +6799,7 @@ func (msgs Messages) RegionPickerTitle() string { return msgs.text(textRegionPic
 // in the language the app shows under cx.
 //
 // The hint over the still of the screen.
-func RegionPickerHint(cx *core.Scope) string { return For(cx).RegionPickerHint() }
+func RegionPickerHint(cx *core.Scope) string { return textFor(cx, textRegionPickerHint) }
 
 // RegionPickerHint is the package's RegionPickerHint in the language of msgs.
 func (msgs Messages) RegionPickerHint() string { return msgs.text(textRegionPickerHint) }
@@ -10737,7 +6808,7 @@ func (msgs Messages) RegionPickerHint() string { return msgs.text(textRegionPick
 // in the language the app shows under cx.
 //
 // The accessibility label of the still of the screen.
-func RegionPickerLabel(cx *core.Scope) string { return For(cx).RegionPickerLabel() }
+func RegionPickerLabel(cx *core.Scope) string { return textFor(cx, textRegionPickerLabel) }
 
 // RegionPickerLabel is the package's RegionPickerLabel in the language of msgs.
 func (msgs Messages) RegionPickerLabel() string { return msgs.text(textRegionPickerLabel) }
@@ -10755,9 +6826,30 @@ func (msgs Messages) TrayTooltipCountdown(seconds int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TrayTooltipCountdown(seconds))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TrayTooltipCountdown; f != nil {
-			return f(seconds)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "trayTooltipCountdown", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TrayTooltipCountdown; f != nil {
+					return f(seconds)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "trayTooltipCountdown", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TrayTooltipCountdown; f != nil {
+					return f(seconds)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10800,7 +6892,7 @@ func (msgs Messages) TrayTooltipCountdown(seconds int) string {
 // in the language the app shows under cx.
 //
 // The menu bar icon's tooltip while a recording starts (Windows, Linux).
-func TrayTooltipStarting(cx *core.Scope) string { return For(cx).TrayTooltipStarting() }
+func TrayTooltipStarting(cx *core.Scope) string { return textFor(cx, textTrayTooltipStarting) }
 
 // TrayTooltipStarting is the package's TrayTooltipStarting in the language of msgs.
 func (msgs Messages) TrayTooltipStarting() string { return msgs.text(textTrayTooltipStarting) }
@@ -10818,9 +6910,30 @@ func (msgs Messages) TrayTooltipRecording(time_ string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TrayTooltipRecording(time_))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TrayTooltipRecording; f != nil {
-			return f(time_)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "trayTooltipRecording", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TrayTooltipRecording; f != nil {
+					return f(time_)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "trayTooltipRecording", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TrayTooltipRecording; f != nil {
+					return f(time_)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10863,7 +6976,7 @@ func (msgs Messages) TrayTooltipRecording(time_ string) string {
 // in the language the app shows under cx.
 //
 // The menu bar icon's tooltip while a recording stops (Windows, Linux).
-func TrayTooltipStopping(cx *core.Scope) string { return For(cx).TrayTooltipStopping() }
+func TrayTooltipStopping(cx *core.Scope) string { return textFor(cx, textTrayTooltipStopping) }
 
 // TrayTooltipStopping is the package's TrayTooltipStopping in the language of msgs.
 func (msgs Messages) TrayTooltipStopping() string { return msgs.text(textTrayTooltipStopping) }
@@ -10872,7 +6985,7 @@ func (msgs Messages) TrayTooltipStopping() string { return msgs.text(textTrayToo
 // in the language the app shows under cx.
 //
 // The menu bar icon's tooltip while a recording is exported and its progress is unknown (Windows, Linux).
-func TrayTooltipExporting(cx *core.Scope) string { return For(cx).TrayTooltipExporting() }
+func TrayTooltipExporting(cx *core.Scope) string { return textFor(cx, textTrayTooltipExporting) }
 
 // TrayTooltipExporting is the package's TrayTooltipExporting in the language of msgs.
 func (msgs Messages) TrayTooltipExporting() string { return msgs.text(textTrayTooltipExporting) }
@@ -10890,9 +7003,30 @@ func (msgs Messages) TrayTooltipExportingPercent(progress float64) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TrayTooltipExportingPercent(progress))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TrayTooltipExportingPercent; f != nil {
-			return f(progress)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "trayTooltipExportingPercent", progress); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TrayTooltipExportingPercent; f != nil {
+					return f(progress)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "trayTooltipExportingPercent", progress); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TrayTooltipExportingPercent; f != nil {
+					return f(progress)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -10935,7 +7069,7 @@ func (msgs Messages) TrayTooltipExportingPercent(progress float64) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the menu bar icon while recording, when clicking it stops the recording.
-func TrayStopRecording(cx *core.Scope) string { return For(cx).TrayStopRecording() }
+func TrayStopRecording(cx *core.Scope) string { return textFor(cx, textTrayStopRecording) }
 
 // TrayStopRecording is the package's TrayStopRecording in the language of msgs.
 func (msgs Messages) TrayStopRecording() string { return msgs.text(textTrayStopRecording) }
@@ -10944,7 +7078,7 @@ func (msgs Messages) TrayStopRecording() string { return msgs.text(textTrayStopR
 // in the language the app shows under cx.
 //
 // The accessibility label of the menu bar icon's progress ring while a recording is exported.
-func TrayExporting(cx *core.Scope) string { return For(cx).TrayExporting() }
+func TrayExporting(cx *core.Scope) string { return textFor(cx, textTrayExporting) }
 
 // TrayExporting is the package's TrayExporting in the language of msgs.
 func (msgs Messages) TrayExporting() string { return msgs.text(textTrayExporting) }
@@ -10953,7 +7087,7 @@ func (msgs Messages) TrayExporting() string { return msgs.text(textTrayExporting
 // in the language the app shows under cx.
 //
 // The menu bar icon's menu item that opens the settings window.
-func MenuSettings(cx *core.Scope) string { return For(cx).MenuSettings() }
+func MenuSettings(cx *core.Scope) string { return textFor(cx, textMenuSettings) }
 
 // MenuSettings is the package's MenuSettings in the language of msgs.
 func (msgs Messages) MenuSettings() string { return msgs.text(textMenuSettings) }
@@ -10962,7 +7096,7 @@ func (msgs Messages) MenuSettings() string { return msgs.text(textMenuSettings) 
 // in the language the app shows under cx.
 //
 // The menu bar icon's menu item that quits the app.
-func MenuQuit(cx *core.Scope) string { return For(cx).MenuQuit() }
+func MenuQuit(cx *core.Scope) string { return textFor(cx, textMenuQuit) }
 
 // MenuQuit is the package's MenuQuit in the language of msgs.
 func (msgs Messages) MenuQuit() string { return msgs.text(textMenuQuit) }
@@ -10971,7 +7105,7 @@ func (msgs Messages) MenuQuit() string { return msgs.text(textMenuQuit) }
 // in the language the app shows under cx.
 //
 // The menu item that stops the recording and opens it in the processing panel.
-func MenuStop(cx *core.Scope) string { return For(cx).MenuStop() }
+func MenuStop(cx *core.Scope) string { return textFor(cx, textMenuStop) }
 
 // MenuStop is the package's MenuStop in the language of msgs.
 func (msgs Messages) MenuStop() string { return msgs.text(textMenuStop) }
@@ -10980,7 +7114,7 @@ func (msgs Messages) MenuStop() string { return msgs.text(textMenuStop) }
 // in the language the app shows under cx.
 //
 // The menu item that throws the recording away and starts again on the same target.
-func MenuRestart(cx *core.Scope) string { return For(cx).MenuRestart() }
+func MenuRestart(cx *core.Scope) string { return textFor(cx, textMenuRestart) }
 
 // MenuRestart is the package's MenuRestart in the language of msgs.
 func (msgs Messages) MenuRestart() string { return msgs.text(textMenuRestart) }
@@ -10989,7 +7123,7 @@ func (msgs Messages) MenuRestart() string { return msgs.text(textMenuRestart) }
 // in the language the app shows under cx.
 //
 // The menu item that stops the recording and throws it away.
-func MenuDiscard(cx *core.Scope) string { return For(cx).MenuDiscard() }
+func MenuDiscard(cx *core.Scope) string { return textFor(cx, textMenuDiscard) }
 
 // MenuDiscard is the package's MenuDiscard in the language of msgs.
 func (msgs Messages) MenuDiscard() string { return msgs.text(textMenuDiscard) }
@@ -10998,7 +7132,7 @@ func (msgs Messages) MenuDiscard() string { return msgs.text(textMenuDiscard) }
 // in the language the app shows under cx.
 //
 // The menu item that starts choosing a region of the screen to record.
-func MenuRecordRegion(cx *core.Scope) string { return For(cx).MenuRecordRegion() }
+func MenuRecordRegion(cx *core.Scope) string { return textFor(cx, textMenuRecordRegion) }
 
 // MenuRecordRegion is the package's MenuRecordRegion in the language of msgs.
 func (msgs Messages) MenuRecordRegion() string { return msgs.text(textMenuRecordRegion) }
@@ -11007,7 +7141,7 @@ func (msgs Messages) MenuRecordRegion() string { return msgs.text(textMenuRecord
 // in the language the app shows under cx.
 //
 // The menu item that starts choosing a whole screen to record.
-func MenuRecordScreen(cx *core.Scope) string { return For(cx).MenuRecordScreen() }
+func MenuRecordScreen(cx *core.Scope) string { return textFor(cx, textMenuRecordScreen) }
 
 // MenuRecordScreen is the package's MenuRecordScreen in the language of msgs.
 func (msgs Messages) MenuRecordScreen() string { return msgs.text(textMenuRecordScreen) }
@@ -11016,7 +7150,7 @@ func (msgs Messages) MenuRecordScreen() string { return msgs.text(textMenuRecord
 // in the language the app shows under cx.
 //
 // The menu item that starts choosing a window to record.
-func MenuRecordWindow(cx *core.Scope) string { return For(cx).MenuRecordWindow() }
+func MenuRecordWindow(cx *core.Scope) string { return textFor(cx, textMenuRecordWindow) }
 
 // MenuRecordWindow is the package's MenuRecordWindow in the language of msgs.
 func (msgs Messages) MenuRecordWindow() string { return msgs.text(textMenuRecordWindow) }
@@ -11025,7 +7159,7 @@ func (msgs Messages) MenuRecordWindow() string { return msgs.text(textMenuRecord
 // in the language the app shows under cx.
 //
 // The menu item that reopens the last recording, whose processing panel was closed without saving.
-func MenuOpenLast(cx *core.Scope) string { return For(cx).MenuOpenLast() }
+func MenuOpenLast(cx *core.Scope) string { return textFor(cx, textMenuOpenLast) }
 
 // MenuOpenLast is the package's MenuOpenLast in the language of msgs.
 func (msgs Messages) MenuOpenLast() string { return msgs.text(textMenuOpenLast) }
@@ -11034,7 +7168,7 @@ func (msgs Messages) MenuOpenLast() string { return msgs.text(textMenuOpenLast) 
 // in the language the app shows under cx.
 //
 // The accessibility label of the panel that opens under the menu bar icon.
-func PanelLabel(cx *core.Scope) string { return For(cx).PanelLabel() }
+func PanelLabel(cx *core.Scope) string { return textFor(cx, textPanelLabel) }
 
 // PanelLabel is the package's PanelLabel in the language of msgs.
 func (msgs Messages) PanelLabel() string { return msgs.text(textPanelLabel) }
@@ -11043,7 +7177,7 @@ func (msgs Messages) PanelLabel() string { return msgs.text(textPanelLabel) }
 // in the language the app shows under cx.
 //
 // The quick panel's large red button; a shortcut chip follows it, so keep it short.
-func PanelRecord(cx *core.Scope) string { return For(cx).PanelRecord() }
+func PanelRecord(cx *core.Scope) string { return textFor(cx, textPanelRecord) }
 
 // PanelRecord is the package's PanelRecord in the language of msgs.
 func (msgs Messages) PanelRecord() string { return msgs.text(textPanelRecord) }
@@ -11052,7 +7186,7 @@ func (msgs Messages) PanelRecord() string { return msgs.text(textPanelRecord) }
 // in the language the app shows under cx.
 //
 // The accessibility label of the quick panel's three choices (Screen, Window, Region).
-func PanelModeLabel(cx *core.Scope) string { return For(cx).PanelModeLabel() }
+func PanelModeLabel(cx *core.Scope) string { return textFor(cx, textPanelModeLabel) }
 
 // PanelModeLabel is the package's PanelModeLabel in the language of msgs.
 func (msgs Messages) PanelModeLabel() string { return msgs.text(textPanelModeLabel) }
@@ -11061,7 +7195,7 @@ func (msgs Messages) PanelModeLabel() string { return msgs.text(textPanelModeLab
 // in the language the app shows under cx.
 //
 // The choice that records a whole screen (display), in the quick panel and onboarding. One short word; three of these share a 300-point row.
-func ModeScreen(cx *core.Scope) string { return For(cx).ModeScreen() }
+func ModeScreen(cx *core.Scope) string { return textFor(cx, textModeScreen) }
 
 // ModeScreen is the package's ModeScreen in the language of msgs.
 func (msgs Messages) ModeScreen() string { return msgs.text(textModeScreen) }
@@ -11070,7 +7204,7 @@ func (msgs Messages) ModeScreen() string { return msgs.text(textModeScreen) }
 // in the language the app shows under cx.
 //
 // The choice that records one window, in the quick panel and onboarding. One short word.
-func ModeWindow(cx *core.Scope) string { return For(cx).ModeWindow() }
+func ModeWindow(cx *core.Scope) string { return textFor(cx, textModeWindow) }
 
 // ModeWindow is the package's ModeWindow in the language of msgs.
 func (msgs Messages) ModeWindow() string { return msgs.text(textModeWindow) }
@@ -11079,7 +7213,7 @@ func (msgs Messages) ModeWindow() string { return msgs.text(textModeWindow) }
 // in the language the app shows under cx.
 //
 // The choice that records a rectangle the user drags, in the quick panel and onboarding. One short word.
-func ModeRegion(cx *core.Scope) string { return For(cx).ModeRegion() }
+func ModeRegion(cx *core.Scope) string { return textFor(cx, textModeRegion) }
 
 // ModeRegion is the package's ModeRegion in the language of msgs.
 func (msgs Messages) ModeRegion() string { return msgs.text(textModeRegion) }
@@ -11088,7 +7222,7 @@ func (msgs Messages) ModeRegion() string { return msgs.text(textModeRegion) }
 // in the language the app shows under cx.
 //
 // The heading of the quick panel's list of the recordings saved last.
-func PanelRecent(cx *core.Scope) string { return For(cx).PanelRecent() }
+func PanelRecent(cx *core.Scope) string { return textFor(cx, textPanelRecent) }
 
 // PanelRecent is the package's PanelRecent in the language of msgs.
 func (msgs Messages) PanelRecent() string { return msgs.text(textPanelRecent) }
@@ -11097,7 +7231,7 @@ func (msgs Messages) PanelRecent() string { return msgs.text(textPanelRecent) }
 // in the language the app shows under cx.
 //
 // What the recent list says before anything was saved.
-func PanelNoRecent(cx *core.Scope) string { return For(cx).PanelNoRecent() }
+func PanelNoRecent(cx *core.Scope) string { return textFor(cx, textPanelNoRecent) }
 
 // PanelNoRecent is the package's PanelNoRecent in the language of msgs.
 func (msgs Messages) PanelNoRecent() string { return msgs.text(textPanelNoRecent) }
@@ -11115,9 +7249,30 @@ func (msgs Messages) PanelRecentMeta(duration string, when string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelRecentMeta(duration, when))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelRecentMeta; f != nil {
-			return f(duration, when)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelRecentMeta", duration, when); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelRecentMeta; f != nil {
+					return f(duration, when)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelRecentMeta", duration, when); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelRecentMeta; f != nil {
+					return f(duration, when)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11167,9 +7322,30 @@ func (msgs Messages) PanelCopyLabel(title string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelCopyLabel(title))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelCopyLabel; f != nil {
-			return f(title)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelCopyLabel", title); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelCopyLabel; f != nil {
+					return f(title)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelCopyLabel", title); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelCopyLabel; f != nil {
+					return f(title)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11212,7 +7388,7 @@ func (msgs Messages) PanelCopyLabel(title string) string {
 // in the language the app shows under cx.
 //
 // The tooltip of a recent recording's copy button.
-func PanelCopyTooltip(cx *core.Scope) string { return For(cx).PanelCopyTooltip() }
+func PanelCopyTooltip(cx *core.Scope) string { return textFor(cx, textPanelCopyTooltip) }
 
 // PanelCopyTooltip is the package's PanelCopyTooltip in the language of msgs.
 func (msgs Messages) PanelCopyTooltip() string { return msgs.text(textPanelCopyTooltip) }
@@ -11221,7 +7397,7 @@ func (msgs Messages) PanelCopyTooltip() string { return msgs.text(textPanelCopyT
 // in the language the app shows under cx.
 //
 // The quick panel's gear button that opens the settings (tooltip and accessibility label).
-func PanelSettings(cx *core.Scope) string { return For(cx).PanelSettings() }
+func PanelSettings(cx *core.Scope) string { return textFor(cx, textPanelSettings) }
 
 // PanelSettings is the package's PanelSettings in the language of msgs.
 func (msgs Messages) PanelSettings() string { return msgs.text(textPanelSettings) }
@@ -11230,7 +7406,7 @@ func (msgs Messages) PanelSettings() string { return msgs.text(textPanelSettings
 // in the language the app shows under cx.
 //
 // The quick panel's small button that quits Reel.
-func PanelQuit(cx *core.Scope) string { return For(cx).PanelQuit() }
+func PanelQuit(cx *core.Scope) string { return textFor(cx, textPanelQuit) }
 
 // PanelQuit is the package's PanelQuit in the language of msgs.
 func (msgs Messages) PanelQuit() string { return msgs.text(textPanelQuit) }
@@ -11239,7 +7415,7 @@ func (msgs Messages) PanelQuit() string { return msgs.text(textPanelQuit) }
 // in the language the app shows under cx.
 //
 // A recording saved less than a minute ago, in the recent list. Short.
-func PanelJustNow(cx *core.Scope) string { return For(cx).PanelJustNow() }
+func PanelJustNow(cx *core.Scope) string { return textFor(cx, textPanelJustNow) }
 
 // PanelJustNow is the package's PanelJustNow in the language of msgs.
 func (msgs Messages) PanelJustNow() string { return msgs.text(textPanelJustNow) }
@@ -11255,9 +7431,30 @@ func (msgs Messages) PanelMinutesAgo(minutes int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelMinutesAgo(minutes))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelMinutesAgo; f != nil {
-			return f(minutes)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelMinutesAgo", minutes); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelMinutesAgo; f != nil {
+					return f(minutes)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelMinutesAgo", minutes); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelMinutesAgo; f != nil {
+					return f(minutes)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11450,9 +7647,30 @@ func (msgs Messages) PanelHoursAgo(hours int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelHoursAgo(hours))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelHoursAgo; f != nil {
-			return f(hours)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelHoursAgo", hours); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelHoursAgo; f != nil {
+					return f(hours)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelHoursAgo", hours); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelHoursAgo; f != nil {
+					return f(hours)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11638,7 +7856,7 @@ func (msgs Messages) PanelHoursAgo(hours int) string {
 // in the language the app shows under cx.
 //
 // A recording saved yesterday, in the recent list.
-func PanelYesterday(cx *core.Scope) string { return For(cx).PanelYesterday() }
+func PanelYesterday(cx *core.Scope) string { return textFor(cx, textPanelYesterday) }
 
 // PanelYesterday is the package's PanelYesterday in the language of msgs.
 func (msgs Messages) PanelYesterday() string { return msgs.text(textPanelYesterday) }
@@ -11654,9 +7872,30 @@ func (msgs Messages) PanelDaysAgo(days int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelDaysAgo(days))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelDaysAgo; f != nil {
-			return f(days)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelDaysAgo", days); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelDaysAgo; f != nil {
+					return f(days)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelDaysAgo", days); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelDaysAgo; f != nil {
+					return f(days)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11849,9 +8088,30 @@ func (msgs Messages) PanelDate(date time.Time) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelDate(date))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelDate; f != nil {
-			return f(msgs.hc, date)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelDate", date); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelDate; f != nil {
+					return f(msgs.hc, date)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelDate", date); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelDate; f != nil {
+					return f(msgs.hc, date)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11901,9 +8161,30 @@ func (msgs Messages) PanelDateYear(date time.Time) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.PanelDateYear(date))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].PanelDateYear; f != nil {
-			return f(msgs.hc, date)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "panelDateYear", date); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].PanelDateYear; f != nil {
+					return f(msgs.hc, date)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "panelDateYear", date); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].PanelDateYear; f != nil {
+					return f(msgs.hc, date)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11953,9 +8234,30 @@ func (msgs Messages) ErrorReveal(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorReveal(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorReveal; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorReveal", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorReveal; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorReveal", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorReveal; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -11998,7 +8300,7 @@ func (msgs Messages) ErrorReveal(detail string) string {
 // in the language the app shows under cx.
 //
 // The settings window's title.
-func SettingsTitle(cx *core.Scope) string { return For(cx).SettingsTitle() }
+func SettingsTitle(cx *core.Scope) string { return textFor(cx, textSettingsTitle) }
 
 // SettingsTitle is the package's SettingsTitle in the language of msgs.
 func (msgs Messages) SettingsTitle() string { return msgs.text(textSettingsTitle) }
@@ -12007,7 +8309,7 @@ func (msgs Messages) SettingsTitle() string { return msgs.text(textSettingsTitle
 // in the language the app shows under cx.
 //
 // The heading of the settings group that holds the language.
-func SettingsGeneral(cx *core.Scope) string { return For(cx).SettingsGeneral() }
+func SettingsGeneral(cx *core.Scope) string { return textFor(cx, textSettingsGeneral) }
 
 // SettingsGeneral is the package's SettingsGeneral in the language of msgs.
 func (msgs Messages) SettingsGeneral() string { return msgs.text(textSettingsGeneral) }
@@ -12016,7 +8318,7 @@ func (msgs Messages) SettingsGeneral() string { return msgs.text(textSettingsGen
 // in the language the app shows under cx.
 //
 // The settings row that chooses the language Reel shows; its select lists "System" and every language in its own name.
-func SettingsLanguage(cx *core.Scope) string { return For(cx).SettingsLanguage() }
+func SettingsLanguage(cx *core.Scope) string { return textFor(cx, textSettingsLanguage) }
 
 // SettingsLanguage is the package's SettingsLanguage in the language of msgs.
 func (msgs Messages) SettingsLanguage() string { return msgs.text(textSettingsLanguage) }
@@ -12025,7 +8327,7 @@ func (msgs Messages) SettingsLanguage() string { return msgs.text(textSettingsLa
 // in the language the app shows under cx.
 //
 // The language choice that follows the system's language. Short; it shares a 140-point select with the languages' own names.
-func SettingsLanguageSystem(cx *core.Scope) string { return For(cx).SettingsLanguageSystem() }
+func SettingsLanguageSystem(cx *core.Scope) string { return textFor(cx, textSettingsLanguageSystem) }
 
 // SettingsLanguageSystem is the package's SettingsLanguageSystem in the language of msgs.
 func (msgs Messages) SettingsLanguageSystem() string { return msgs.text(textSettingsLanguageSystem) }
@@ -12034,7 +8336,7 @@ func (msgs Messages) SettingsLanguageSystem() string { return msgs.text(textSett
 // in the language the app shows under cx.
 //
 // The heading of the settings group about the recording's video.
-func SettingsVideo(cx *core.Scope) string { return For(cx).SettingsVideo() }
+func SettingsVideo(cx *core.Scope) string { return textFor(cx, textSettingsVideo) }
 
 // SettingsVideo is the package's SettingsVideo in the language of msgs.
 func (msgs Messages) SettingsVideo() string { return msgs.text(textSettingsVideo) }
@@ -12043,7 +8345,7 @@ func (msgs Messages) SettingsVideo() string { return msgs.text(textSettingsVideo
 // in the language the app shows under cx.
 //
 // The settings row choosing the recording's frames per second (30 fps, 60 fps).
-func SettingsFrameRate(cx *core.Scope) string { return For(cx).SettingsFrameRate() }
+func SettingsFrameRate(cx *core.Scope) string { return textFor(cx, textSettingsFrameRate) }
 
 // SettingsFrameRate is the package's SettingsFrameRate in the language of msgs.
 func (msgs Messages) SettingsFrameRate() string { return msgs.text(textSettingsFrameRate) }
@@ -12059,9 +8361,30 @@ func (msgs Messages) SettingsFPS(fps int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SettingsFPS(fps))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SettingsFPS; f != nil {
-			return f(fps)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "settingsFPS", fps); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SettingsFPS; f != nil {
+					return f(fps)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "settingsFPS", fps); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SettingsFPS; f != nil {
+					return f(fps)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12104,7 +8427,7 @@ func (msgs Messages) SettingsFPS(fps int) string {
 // in the language the app shows under cx.
 //
 // The settings row choosing the seconds counted down before recording starts.
-func SettingsCountdown(cx *core.Scope) string { return For(cx).SettingsCountdown() }
+func SettingsCountdown(cx *core.Scope) string { return textFor(cx, textSettingsCountdown) }
 
 // SettingsCountdown is the package's SettingsCountdown in the language of msgs.
 func (msgs Messages) SettingsCountdown() string { return msgs.text(textSettingsCountdown) }
@@ -12113,7 +8436,7 @@ func (msgs Messages) SettingsCountdown() string { return msgs.text(textSettingsC
 // in the language the app shows under cx.
 //
 // The countdown choice with no countdown, beside "3 s" and "5 s". One short word.
-func SettingsCountdownOff(cx *core.Scope) string { return For(cx).SettingsCountdownOff() }
+func SettingsCountdownOff(cx *core.Scope) string { return textFor(cx, textSettingsCountdownOff) }
 
 // SettingsCountdownOff is the package's SettingsCountdownOff in the language of msgs.
 func (msgs Messages) SettingsCountdownOff() string { return msgs.text(textSettingsCountdownOff) }
@@ -12129,9 +8452,30 @@ func (msgs Messages) SettingsSeconds(seconds int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SettingsSeconds(seconds))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SettingsSeconds; f != nil {
-			return f(seconds)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "settingsSeconds", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SettingsSeconds; f != nil {
+					return f(seconds)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "settingsSeconds", seconds); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SettingsSeconds; f != nil {
+					return f(seconds)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12174,7 +8518,7 @@ func (msgs Messages) SettingsSeconds(seconds int) string {
 // in the language the app shows under cx.
 //
 // The settings row choosing the codec, H.264 or HEVC (names that stay as they are).
-func SettingsCodec(cx *core.Scope) string { return For(cx).SettingsCodec() }
+func SettingsCodec(cx *core.Scope) string { return textFor(cx, textSettingsCodec) }
 
 // SettingsCodec is the package's SettingsCodec in the language of msgs.
 func (msgs Messages) SettingsCodec() string { return msgs.text(textSettingsCodec) }
@@ -12183,7 +8527,7 @@ func (msgs Messages) SettingsCodec() string { return msgs.text(textSettingsCodec
 // in the language the app shows under cx.
 //
 // The heading of the settings group about what a recording shows.
-func SettingsWhileRecording(cx *core.Scope) string { return For(cx).SettingsWhileRecording() }
+func SettingsWhileRecording(cx *core.Scope) string { return textFor(cx, textSettingsWhileRecording) }
 
 // SettingsWhileRecording is the package's SettingsWhileRecording in the language of msgs.
 func (msgs Messages) SettingsWhileRecording() string { return msgs.text(textSettingsWhileRecording) }
@@ -12192,7 +8536,7 @@ func (msgs Messages) SettingsWhileRecording() string { return msgs.text(textSett
 // in the language the app shows under cx.
 //
 // The settings switch that includes the mouse pointer in recordings.
-func SettingsPointer(cx *core.Scope) string { return For(cx).SettingsPointer() }
+func SettingsPointer(cx *core.Scope) string { return textFor(cx, textSettingsPointer) }
 
 // SettingsPointer is the package's SettingsPointer in the language of msgs.
 func (msgs Messages) SettingsPointer() string { return msgs.text(textSettingsPointer) }
@@ -12201,7 +8545,7 @@ func (msgs Messages) SettingsPointer() string { return msgs.text(textSettingsPoi
 // in the language the app shows under cx.
 //
 // The second line under "Show pointer".
-func SettingsPointerSub(cx *core.Scope) string { return For(cx).SettingsPointerSub() }
+func SettingsPointerSub(cx *core.Scope) string { return textFor(cx, textSettingsPointerSub) }
 
 // SettingsPointerSub is the package's SettingsPointerSub in the language of msgs.
 func (msgs Messages) SettingsPointerSub() string { return msgs.text(textSettingsPointerSub) }
@@ -12210,7 +8554,7 @@ func (msgs Messages) SettingsPointerSub() string { return msgs.text(textSettings
 // in the language the app shows under cx.
 //
 // The settings switch that draws a ring where the user clicks.
-func SettingsClicks(cx *core.Scope) string { return For(cx).SettingsClicks() }
+func SettingsClicks(cx *core.Scope) string { return textFor(cx, textSettingsClicks) }
 
 // SettingsClicks is the package's SettingsClicks in the language of msgs.
 func (msgs Messages) SettingsClicks() string { return msgs.text(textSettingsClicks) }
@@ -12219,7 +8563,7 @@ func (msgs Messages) SettingsClicks() string { return msgs.text(textSettingsClic
 // in the language the app shows under cx.
 //
 // The second line under "Highlight clicks".
-func SettingsClicksSub(cx *core.Scope) string { return For(cx).SettingsClicksSub() }
+func SettingsClicksSub(cx *core.Scope) string { return textFor(cx, textSettingsClicksSub) }
 
 // SettingsClicksSub is the package's SettingsClicksSub in the language of msgs.
 func (msgs Messages) SettingsClicksSub() string { return msgs.text(textSettingsClicksSub) }
@@ -12228,7 +8572,7 @@ func (msgs Messages) SettingsClicksSub() string { return msgs.text(textSettingsC
 // in the language the app shows under cx.
 //
 // The second line under "Highlight clicks" where the system cannot draw clicks; the switch is greyed out.
-func SettingsClicksNone(cx *core.Scope) string { return For(cx).SettingsClicksNone() }
+func SettingsClicksNone(cx *core.Scope) string { return textFor(cx, textSettingsClicksNone) }
 
 // SettingsClicksNone is the package's SettingsClicksNone in the language of msgs.
 func (msgs Messages) SettingsClicksNone() string { return msgs.text(textSettingsClicksNone) }
@@ -12237,7 +8581,7 @@ func (msgs Messages) SettingsClicksNone() string { return msgs.text(textSettings
 // in the language the app shows under cx.
 //
 // The heading of the settings group with the keyboard shortcuts.
-func SettingsShortcut(cx *core.Scope) string { return For(cx).SettingsShortcut() }
+func SettingsShortcut(cx *core.Scope) string { return textFor(cx, textSettingsShortcut) }
 
 // SettingsShortcut is the package's SettingsShortcut in the language of msgs.
 func (msgs Messages) SettingsShortcut() string { return msgs.text(textSettingsShortcut) }
@@ -12246,7 +8590,7 @@ func (msgs Messages) SettingsShortcut() string { return msgs.text(textSettingsSh
 // in the language the app shows under cx.
 //
 // The settings row with the global shortcut that starts and stops a recording.
-func SettingsStartStop(cx *core.Scope) string { return For(cx).SettingsStartStop() }
+func SettingsStartStop(cx *core.Scope) string { return textFor(cx, textSettingsStartStop) }
 
 // SettingsStartStop is the package's SettingsStartStop in the language of msgs.
 func (msgs Messages) SettingsStartStop() string { return msgs.text(textSettingsStartStop) }
@@ -12255,7 +8599,7 @@ func (msgs Messages) SettingsStartStop() string { return msgs.text(textSettingsS
 // in the language the app shows under cx.
 //
 // The settings row with the shortcut that marks a zoom while recording.
-func SettingsZoomMark(cx *core.Scope) string { return For(cx).SettingsZoomMark() }
+func SettingsZoomMark(cx *core.Scope) string { return textFor(cx, textSettingsZoomMark) }
 
 // SettingsZoomMark is the package's SettingsZoomMark in the language of msgs.
 func (msgs Messages) SettingsZoomMark() string { return msgs.text(textSettingsZoomMark) }
@@ -12264,7 +8608,7 @@ func (msgs Messages) SettingsZoomMark() string { return msgs.text(textSettingsZo
 // in the language the app shows under cx.
 //
 // The second line under "Mark a zoom".
-func SettingsZoomMarkSub(cx *core.Scope) string { return For(cx).SettingsZoomMarkSub() }
+func SettingsZoomMarkSub(cx *core.Scope) string { return textFor(cx, textSettingsZoomMarkSub) }
 
 // SettingsZoomMarkSub is the package's SettingsZoomMarkSub in the language of msgs.
 func (msgs Messages) SettingsZoomMarkSub() string { return msgs.text(textSettingsZoomMarkSub) }
@@ -12273,7 +8617,7 @@ func (msgs Messages) SettingsZoomMarkSub() string { return msgs.text(textSetting
 // in the language the app shows under cx.
 //
 // What the shortcut field says while it waits for the user to press a key combination. Short; it sits on a small key chip.
-func SettingsTypeShortcut(cx *core.Scope) string { return For(cx).SettingsTypeShortcut() }
+func SettingsTypeShortcut(cx *core.Scope) string { return textFor(cx, textSettingsTypeShortcut) }
 
 // SettingsTypeShortcut is the package's SettingsTypeShortcut in the language of msgs.
 func (msgs Messages) SettingsTypeShortcut() string { return msgs.text(textSettingsTypeShortcut) }
@@ -12282,7 +8626,7 @@ func (msgs Messages) SettingsTypeShortcut() string { return msgs.text(textSettin
 // in the language the app shows under cx.
 //
 // What the shortcut field shows when no shortcut is set. One short word.
-func SettingsNoShortcut(cx *core.Scope) string { return For(cx).SettingsNoShortcut() }
+func SettingsNoShortcut(cx *core.Scope) string { return textFor(cx, textSettingsNoShortcut) }
 
 // SettingsNoShortcut is the package's SettingsNoShortcut in the language of msgs.
 func (msgs Messages) SettingsNoShortcut() string { return msgs.text(textSettingsNoShortcut) }
@@ -12300,9 +8644,30 @@ func (msgs Messages) SettingsShortcutLabel(keys string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SettingsShortcutLabel(keys))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SettingsShortcutLabel; f != nil {
-			return f(keys)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "settingsShortcutLabel", keys); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SettingsShortcutLabel; f != nil {
+					return f(keys)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "settingsShortcutLabel", keys); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SettingsShortcutLabel; f != nil {
+					return f(keys)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12345,7 +8710,7 @@ func (msgs Messages) SettingsShortcutLabel(keys string) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of a shortcut field with no shortcut.
-func SettingsNoShortcutLabel(cx *core.Scope) string { return For(cx).SettingsNoShortcutLabel() }
+func SettingsNoShortcutLabel(cx *core.Scope) string { return textFor(cx, textSettingsNoShortcutLabel) }
 
 // SettingsNoShortcutLabel is the package's SettingsNoShortcutLabel in the language of msgs.
 func (msgs Messages) SettingsNoShortcutLabel() string { return msgs.text(textSettingsNoShortcutLabel) }
@@ -12354,7 +8719,7 @@ func (msgs Messages) SettingsNoShortcutLabel() string { return msgs.text(textSet
 // in the language the app shows under cx.
 //
 // The accessibility label of the small × button beside a shortcut.
-func SettingsRemoveShortcut(cx *core.Scope) string { return For(cx).SettingsRemoveShortcut() }
+func SettingsRemoveShortcut(cx *core.Scope) string { return textFor(cx, textSettingsRemoveShortcut) }
 
 // SettingsRemoveShortcut is the package's SettingsRemoveShortcut in the language of msgs.
 func (msgs Messages) SettingsRemoveShortcut() string { return msgs.text(textSettingsRemoveShortcut) }
@@ -12363,7 +8728,7 @@ func (msgs Messages) SettingsRemoveShortcut() string { return msgs.text(textSett
 // in the language the app shows under cx.
 //
 // A red line under "Start / stop recording" when another app already registered the shortcut.
-func SettingsShortcutTaken(cx *core.Scope) string { return For(cx).SettingsShortcutTaken() }
+func SettingsShortcutTaken(cx *core.Scope) string { return textFor(cx, textSettingsShortcutTaken) }
 
 // SettingsShortcutTaken is the package's SettingsShortcutTaken in the language of msgs.
 func (msgs Messages) SettingsShortcutTaken() string { return msgs.text(textSettingsShortcutTaken) }
@@ -12372,7 +8737,7 @@ func (msgs Messages) SettingsShortcutTaken() string { return msgs.text(textSetti
 // in the language the app shows under cx.
 //
 // The heading of the settings group about auto-zoom.
-func SettingsZoom(cx *core.Scope) string { return For(cx).SettingsZoom() }
+func SettingsZoom(cx *core.Scope) string { return textFor(cx, textSettingsZoom) }
 
 // SettingsZoom is the package's SettingsZoom in the language of msgs.
 func (msgs Messages) SettingsZoom() string { return msgs.text(textSettingsZoom) }
@@ -12381,7 +8746,7 @@ func (msgs Messages) SettingsZoom() string { return msgs.text(textSettingsZoom) 
 // in the language the app shows under cx.
 //
 // The settings switch that zooms in where the user clicked in new recordings.
-func SettingsAutoZoom(cx *core.Scope) string { return For(cx).SettingsAutoZoom() }
+func SettingsAutoZoom(cx *core.Scope) string { return textFor(cx, textSettingsAutoZoom) }
 
 // SettingsAutoZoom is the package's SettingsAutoZoom in the language of msgs.
 func (msgs Messages) SettingsAutoZoom() string { return msgs.text(textSettingsAutoZoom) }
@@ -12390,7 +8755,7 @@ func (msgs Messages) SettingsAutoZoom() string { return msgs.text(textSettingsAu
 // in the language the app shows under cx.
 //
 // The second line under "Auto-zoom on clicks".
-func SettingsAutoZoomSub(cx *core.Scope) string { return For(cx).SettingsAutoZoomSub() }
+func SettingsAutoZoomSub(cx *core.Scope) string { return textFor(cx, textSettingsAutoZoomSub) }
 
 // SettingsAutoZoomSub is the package's SettingsAutoZoomSub in the language of msgs.
 func (msgs Messages) SettingsAutoZoomSub() string { return msgs.text(textSettingsAutoZoomSub) }
@@ -12399,7 +8764,7 @@ func (msgs Messages) SettingsAutoZoomSub() string { return msgs.text(textSetting
 // in the language the app shows under cx.
 //
 // The settings row choosing how far a zoom magnifies (1.25×, 1.5×, 2×).
-func SettingsZoomScale(cx *core.Scope) string { return For(cx).SettingsZoomScale() }
+func SettingsZoomScale(cx *core.Scope) string { return textFor(cx, textSettingsZoomScale) }
 
 // SettingsZoomScale is the package's SettingsZoomScale in the language of msgs.
 func (msgs Messages) SettingsZoomScale() string { return msgs.text(textSettingsZoomScale) }
@@ -12408,7 +8773,7 @@ func (msgs Messages) SettingsZoomScale() string { return msgs.text(textSettingsZ
 // in the language the app shows under cx.
 //
 // The heading of the settings group about where and how recordings are saved.
-func SettingsSaving(cx *core.Scope) string { return For(cx).SettingsSaving() }
+func SettingsSaving(cx *core.Scope) string { return textFor(cx, textSettingsSaving) }
 
 // SettingsSaving is the package's SettingsSaving in the language of msgs.
 func (msgs Messages) SettingsSaving() string { return msgs.text(textSettingsSaving) }
@@ -12417,7 +8782,7 @@ func (msgs Messages) SettingsSaving() string { return msgs.text(textSettingsSavi
 // in the language the app shows under cx.
 //
 // The settings row with the folder recordings are saved to; the folder's path shows under it.
-func SettingsSaveTo(cx *core.Scope) string { return For(cx).SettingsSaveTo() }
+func SettingsSaveTo(cx *core.Scope) string { return textFor(cx, textSettingsSaveTo) }
 
 // SettingsSaveTo is the package's SettingsSaveTo in the language of msgs.
 func (msgs Messages) SettingsSaveTo() string { return msgs.text(textSettingsSaveTo) }
@@ -12426,7 +8791,7 @@ func (msgs Messages) SettingsSaveTo() string { return msgs.text(textSettingsSave
 // in the language the app shows under cx.
 //
 // The button that goes back to the default save folder. Short.
-func SettingsDefault(cx *core.Scope) string { return For(cx).SettingsDefault() }
+func SettingsDefault(cx *core.Scope) string { return textFor(cx, textSettingsDefault) }
 
 // SettingsDefault is the package's SettingsDefault in the language of msgs.
 func (msgs Messages) SettingsDefault() string { return msgs.text(textSettingsDefault) }
@@ -12435,7 +8800,7 @@ func (msgs Messages) SettingsDefault() string { return msgs.text(textSettingsDef
 // in the language the app shows under cx.
 //
 // The button that opens the folder picker to choose the save folder. Short.
-func SettingsChoose(cx *core.Scope) string { return For(cx).SettingsChoose() }
+func SettingsChoose(cx *core.Scope) string { return textFor(cx, textSettingsChoose) }
 
 // SettingsChoose is the package's SettingsChoose in the language of msgs.
 func (msgs Messages) SettingsChoose() string { return msgs.text(textSettingsChoose) }
@@ -12444,7 +8809,7 @@ func (msgs Messages) SettingsChoose() string { return msgs.text(textSettingsChoo
 // in the language the app shows under cx.
 //
 // The title of the system's folder picker for the save folder.
-func SettingsPickTitle(cx *core.Scope) string { return For(cx).SettingsPickTitle() }
+func SettingsPickTitle(cx *core.Scope) string { return textFor(cx, textSettingsPickTitle) }
 
 // SettingsPickTitle is the package's SettingsPickTitle in the language of msgs.
 func (msgs Messages) SettingsPickTitle() string { return msgs.text(textSettingsPickTitle) }
@@ -12453,7 +8818,7 @@ func (msgs Messages) SettingsPickTitle() string { return msgs.text(textSettingsP
 // in the language the app shows under cx.
 //
 // The folder picker's confirm button.
-func SettingsPickButton(cx *core.Scope) string { return For(cx).SettingsPickButton() }
+func SettingsPickButton(cx *core.Scope) string { return textFor(cx, textSettingsPickButton) }
 
 // SettingsPickButton is the package's SettingsPickButton in the language of msgs.
 func (msgs Messages) SettingsPickButton() string { return msgs.text(textSettingsPickButton) }
@@ -12462,7 +8827,7 @@ func (msgs Messages) SettingsPickButton() string { return msgs.text(textSettings
 // in the language the app shows under cx.
 //
 // The settings row choosing MP4 or GIF (names that stay as they are) as the format the processing panel starts with.
-func SettingsFormat(cx *core.Scope) string { return For(cx).SettingsFormat() }
+func SettingsFormat(cx *core.Scope) string { return textFor(cx, textSettingsFormat) }
 
 // SettingsFormat is the package's SettingsFormat in the language of msgs.
 func (msgs Messages) SettingsFormat() string { return msgs.text(textSettingsFormat) }
@@ -12471,7 +8836,7 @@ func (msgs Messages) SettingsFormat() string { return msgs.text(textSettingsForm
 // in the language the app shows under cx.
 //
 // The settings row, and the processing panel's select, choosing a GIF's frames per second.
-func SettingsGIFFPS(cx *core.Scope) string { return For(cx).SettingsGIFFPS() }
+func SettingsGIFFPS(cx *core.Scope) string { return textFor(cx, textSettingsGIFFPS) }
 
 // SettingsGIFFPS is the package's SettingsGIFFPS in the language of msgs.
 func (msgs Messages) SettingsGIFFPS() string { return msgs.text(textSettingsGIFFPS) }
@@ -12480,7 +8845,7 @@ func (msgs Messages) SettingsGIFFPS() string { return msgs.text(textSettingsGIFF
 // in the language the app shows under cx.
 //
 // The settings row, and the processing panel's select, choosing a GIF's size as a percentage of the recording's.
-func SettingsGIFSize(cx *core.Scope) string { return For(cx).SettingsGIFSize() }
+func SettingsGIFSize(cx *core.Scope) string { return textFor(cx, textSettingsGIFSize) }
 
 // SettingsGIFSize is the package's SettingsGIFSize in the language of msgs.
 func (msgs Messages) SettingsGIFSize() string { return msgs.text(textSettingsGIFSize) }
@@ -12496,9 +8861,30 @@ func (msgs Messages) GifScale(scale float64) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.GifScale(scale))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].GifScale; f != nil {
-			return f(scale)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "gifScale", scale); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].GifScale; f != nil {
+					return f(scale)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "gifScale", scale); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].GifScale; f != nil {
+					return f(scale)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12541,7 +8927,7 @@ func (msgs Messages) GifScale(scale float64) string {
 // in the language the app shows under cx.
 //
 // The heading of the settings group with the acknowledgements.
-func SettingsAbout(cx *core.Scope) string { return For(cx).SettingsAbout() }
+func SettingsAbout(cx *core.Scope) string { return textFor(cx, textSettingsAbout) }
 
 // SettingsAbout is the package's SettingsAbout in the language of msgs.
 func (msgs Messages) SettingsAbout() string { return msgs.text(textSettingsAbout) }
@@ -12550,7 +8936,7 @@ func (msgs Messages) SettingsAbout() string { return msgs.text(textSettingsAbout
 // in the language the app shows under cx.
 //
 // The settings row that opens the licenses of the open source software Reel uses.
-func SettingsNotices(cx *core.Scope) string { return For(cx).SettingsNotices() }
+func SettingsNotices(cx *core.Scope) string { return textFor(cx, textSettingsNotices) }
 
 // SettingsNotices is the package's SettingsNotices in the language of msgs.
 func (msgs Messages) SettingsNotices() string { return msgs.text(textSettingsNotices) }
@@ -12559,7 +8945,7 @@ func (msgs Messages) SettingsNotices() string { return msgs.text(textSettingsNot
 // in the language the app shows under cx.
 //
 // The second line under "Acknowledgements".
-func SettingsNoticesSub(cx *core.Scope) string { return For(cx).SettingsNoticesSub() }
+func SettingsNoticesSub(cx *core.Scope) string { return textFor(cx, textSettingsNoticesSub) }
 
 // SettingsNoticesSub is the package's SettingsNoticesSub in the language of msgs.
 func (msgs Messages) SettingsNoticesSub() string { return msgs.text(textSettingsNoticesSub) }
@@ -12568,7 +8954,7 @@ func (msgs Messages) SettingsNoticesSub() string { return msgs.text(textSettings
 // in the language the app shows under cx.
 //
 // The button that opens the acknowledgements window. Short.
-func SettingsNoticesShow(cx *core.Scope) string { return For(cx).SettingsNoticesShow() }
+func SettingsNoticesShow(cx *core.Scope) string { return textFor(cx, textSettingsNoticesShow) }
 
 // SettingsNoticesShow is the package's SettingsNoticesShow in the language of msgs.
 func (msgs Messages) SettingsNoticesShow() string { return msgs.text(textSettingsNoticesShow) }
@@ -12584,9 +8970,30 @@ func (msgs Messages) ZoomScale(scale float64) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ZoomScale(scale))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ZoomScale; f != nil {
-			return f(scale)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "zoomScale", scale); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ZoomScale; f != nil {
+					return f(scale)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "zoomScale", scale); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ZoomScale; f != nil {
+					return f(scale)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12636,9 +9043,30 @@ func (msgs Messages) TitleRegion(time_ string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TitleRegion(time_))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TitleRegion; f != nil {
-			return f(time_)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "titleRegion", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TitleRegion; f != nil {
+					return f(time_)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "titleRegion", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TitleRegion; f != nil {
+					return f(time_)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12688,9 +9116,30 @@ func (msgs Messages) TitleScreen(time_ string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TitleScreen(time_))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TitleScreen; f != nil {
-			return f(time_)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "titleScreen", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TitleScreen; f != nil {
+					return f(time_)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "titleScreen", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TitleScreen; f != nil {
+					return f(time_)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12740,9 +9189,30 @@ func (msgs Messages) TitleWindow(time_ string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TitleWindow(time_))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TitleWindow; f != nil {
-			return f(time_)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "titleWindow", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TitleWindow; f != nil {
+					return f(time_)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "titleWindow", time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TitleWindow; f != nil {
+					return f(time_)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12792,9 +9262,30 @@ func (msgs Messages) TitleApp(app string, time_ string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TitleApp(app, time_))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TitleApp; f != nil {
-			return f(app, time_)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "titleApp", app, time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].TitleApp; f != nil {
+					return f(app, time_)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "titleApp", app, time_); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].TitleApp; f != nil {
+					return f(app, time_)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12837,7 +9328,7 @@ func (msgs Messages) TitleApp(app string, time_ string) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the field with the recording's title, which names the saved file.
-func EditorTitleLabel(cx *core.Scope) string { return For(cx).EditorTitleLabel() }
+func EditorTitleLabel(cx *core.Scope) string { return textFor(cx, textEditorTitleLabel) }
 
 // EditorTitleLabel is the package's EditorTitleLabel in the language of msgs.
 func (msgs Messages) EditorTitleLabel() string { return msgs.text(textEditorTitleLabel) }
@@ -12855,9 +9346,30 @@ func (msgs Messages) EditorMeta(width int, height int, fps int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.EditorMeta(width, height, fps))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].EditorMeta; f != nil {
-			return f(width, height, fps)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "editorMeta", width, height, fps); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].EditorMeta; f != nil {
+					return f(width, height, fps)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "editorMeta", width, height, fps); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].EditorMeta; f != nil {
+					return f(width, height, fps)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12900,7 +9412,7 @@ func (msgs Messages) EditorMeta(width int, height int, fps int) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the video preview; pressing it plays and pauses.
-func EditorPreview(cx *core.Scope) string { return For(cx).EditorPreview() }
+func EditorPreview(cx *core.Scope) string { return textFor(cx, textEditorPreview) }
 
 // EditorPreview is the package's EditorPreview in the language of msgs.
 func (msgs Messages) EditorPreview() string { return msgs.text(textEditorPreview) }
@@ -12909,7 +9421,7 @@ func (msgs Messages) EditorPreview() string { return msgs.text(textEditorPreview
 // in the language the app shows under cx.
 //
 // The accessibility label of the track with the trim handles.
-func EditorTimeline(cx *core.Scope) string { return For(cx).EditorTimeline() }
+func EditorTimeline(cx *core.Scope) string { return textFor(cx, textEditorTimeline) }
 
 // EditorTimeline is the package's EditorTimeline in the language of msgs.
 func (msgs Messages) EditorTimeline() string { return msgs.text(textEditorTimeline) }
@@ -12918,7 +9430,7 @@ func (msgs Messages) EditorTimeline() string { return msgs.text(textEditorTimeli
 // in the language the app shows under cx.
 //
 // The accessibility label of the handle that sets where the kept part starts.
-func EditorTrimStart(cx *core.Scope) string { return For(cx).EditorTrimStart() }
+func EditorTrimStart(cx *core.Scope) string { return textFor(cx, textEditorTrimStart) }
 
 // EditorTrimStart is the package's EditorTrimStart in the language of msgs.
 func (msgs Messages) EditorTrimStart() string { return msgs.text(textEditorTrimStart) }
@@ -12927,7 +9439,7 @@ func (msgs Messages) EditorTrimStart() string { return msgs.text(textEditorTrimS
 // in the language the app shows under cx.
 //
 // The accessibility label of the handle that sets where the kept part ends.
-func EditorTrimEnd(cx *core.Scope) string { return For(cx).EditorTrimEnd() }
+func EditorTrimEnd(cx *core.Scope) string { return textFor(cx, textEditorTrimEnd) }
 
 // EditorTrimEnd is the package's EditorTrimEnd in the language of msgs.
 func (msgs Messages) EditorTrimEnd() string { return msgs.text(textEditorTrimEnd) }
@@ -12936,7 +9448,7 @@ func (msgs Messages) EditorTrimEnd() string { return msgs.text(textEditorTrimEnd
 // in the language the app shows under cx.
 //
 // The hint under the timeline; the kept range and its length follow it on the same line.
-func EditorTrimHint(cx *core.Scope) string { return For(cx).EditorTrimHint() }
+func EditorTrimHint(cx *core.Scope) string { return textFor(cx, textEditorTrimHint) }
 
 // EditorTrimHint is the package's EditorTrimHint in the language of msgs.
 func (msgs Messages) EditorTrimHint() string { return msgs.text(textEditorTrimHint) }
@@ -12952,9 +9464,30 @@ func (msgs Messages) EditorKeep(duration string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.EditorKeep(duration))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].EditorKeep; f != nil {
-			return f(duration)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "editorKeep", duration); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].EditorKeep; f != nil {
+					return f(duration)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "editorKeep", duration); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].EditorKeep; f != nil {
+					return f(duration)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -12997,7 +9530,7 @@ func (msgs Messages) EditorKeep(duration string) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the MP4 / GIF choice.
-func EditorFormat(cx *core.Scope) string { return For(cx).EditorFormat() }
+func EditorFormat(cx *core.Scope) string { return textFor(cx, textEditorFormat) }
 
 // EditorFormat is the package's EditorFormat in the language of msgs.
 func (msgs Messages) EditorFormat() string { return msgs.text(textEditorFormat) }
@@ -13006,7 +9539,7 @@ func (msgs Messages) EditorFormat() string { return msgs.text(textEditorFormat) 
 // in the language the app shows under cx.
 //
 // The button that throws the recording away (Undo can bring it back for a few seconds).
-func EditorDiscard(cx *core.Scope) string { return For(cx).EditorDiscard() }
+func EditorDiscard(cx *core.Scope) string { return textFor(cx, textEditorDiscard) }
 
 // EditorDiscard is the package's EditorDiscard in the language of msgs.
 func (msgs Messages) EditorDiscard() string { return msgs.text(textEditorDiscard) }
@@ -13015,7 +9548,7 @@ func (msgs Messages) EditorDiscard() string { return msgs.text(textEditorDiscard
 // in the language the app shows under cx.
 //
 // The button that saves the recording where the user picks.
-func EditorSaveAs(cx *core.Scope) string { return For(cx).EditorSaveAs() }
+func EditorSaveAs(cx *core.Scope) string { return textFor(cx, textEditorSaveAs) }
 
 // EditorSaveAs is the package's EditorSaveAs in the language of msgs.
 func (msgs Messages) EditorSaveAs() string { return msgs.text(textEditorSaveAs) }
@@ -13024,7 +9557,7 @@ func (msgs Messages) EditorSaveAs() string { return msgs.text(textEditorSaveAs) 
 // in the language the app shows under cx.
 //
 // The button that puts the recording's file on the clipboard; a shortcut chip follows it. Short.
-func EditorCopy(cx *core.Scope) string { return For(cx).EditorCopy() }
+func EditorCopy(cx *core.Scope) string { return textFor(cx, textEditorCopy) }
 
 // EditorCopy is the package's EditorCopy in the language of msgs.
 func (msgs Messages) EditorCopy() string { return msgs.text(textEditorCopy) }
@@ -13033,7 +9566,7 @@ func (msgs Messages) EditorCopy() string { return msgs.text(textEditorCopy) }
 // in the language the app shows under cx.
 //
 // The main button that saves the recording to the save folder; a shortcut chip follows it. Short.
-func EditorSave(cx *core.Scope) string { return For(cx).EditorSave() }
+func EditorSave(cx *core.Scope) string { return textFor(cx, textEditorSave) }
 
 // EditorSave is the package's EditorSave in the language of msgs.
 func (msgs Messages) EditorSave() string { return msgs.text(textEditorSave) }
@@ -13042,7 +9575,7 @@ func (msgs Messages) EditorSave() string { return msgs.text(textEditorSave) }
 // in the language the app shows under cx.
 //
 // The accessibility label of the export's progress bar.
-func EditorExporting(cx *core.Scope) string { return For(cx).EditorExporting() }
+func EditorExporting(cx *core.Scope) string { return textFor(cx, textEditorExporting) }
 
 // EditorExporting is the package's EditorExporting in the language of msgs.
 func (msgs Messages) EditorExporting() string { return msgs.text(textEditorExporting) }
@@ -13051,7 +9584,7 @@ func (msgs Messages) EditorExporting() string { return msgs.text(textEditorExpor
 // in the language the app shows under cx.
 //
 // What the processing panel's footer says after Discard, beside an Undo button.
-func EditorDiscarded(cx *core.Scope) string { return For(cx).EditorDiscarded() }
+func EditorDiscarded(cx *core.Scope) string { return textFor(cx, textEditorDiscarded) }
 
 // EditorDiscarded is the package's EditorDiscarded in the language of msgs.
 func (msgs Messages) EditorDiscarded() string { return msgs.text(textEditorDiscarded) }
@@ -13060,7 +9593,7 @@ func (msgs Messages) EditorDiscarded() string { return msgs.text(textEditorDisca
 // in the language the app shows under cx.
 //
 // The processing panel's toast after Copy put the file on the clipboard.
-func EditorCopied(cx *core.Scope) string { return For(cx).EditorCopied() }
+func EditorCopied(cx *core.Scope) string { return textFor(cx, textEditorCopied) }
 
 // EditorCopied is the package's EditorCopied in the language of msgs.
 func (msgs Messages) EditorCopied() string { return msgs.text(textEditorCopied) }
@@ -13076,9 +9609,30 @@ func (msgs Messages) SizeGB(size float64) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SizeGB(size))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SizeGB; f != nil {
-			return f(size)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sizeGB", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SizeGB; f != nil {
+					return f(size)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sizeGB", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SizeGB; f != nil {
+					return f(size)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13128,9 +9682,30 @@ func (msgs Messages) SizeMB(size float64) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SizeMB(size))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SizeMB; f != nil {
-			return f(size)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sizeMB", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SizeMB; f != nil {
+					return f(size)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sizeMB", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SizeMB; f != nil {
+					return f(size)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13180,9 +9755,30 @@ func (msgs Messages) SizeKB(size int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SizeKB(size))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SizeKB; f != nil {
-			return f(size)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sizeKB", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SizeKB; f != nil {
+					return f(size)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sizeKB", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SizeKB; f != nil {
+					return f(size)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13232,9 +9828,30 @@ func (msgs Messages) SizeBytes(size int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SizeBytes(size))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SizeBytes; f != nil {
-			return f(size)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sizeBytes", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SizeBytes; f != nil {
+					return f(size)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sizeBytes", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SizeBytes; f != nil {
+					return f(size)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13419,9 +10036,30 @@ func (msgs Messages) SizeApprox(size string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SizeApprox(size))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SizeApprox; f != nil {
-			return f(size)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "sizeApprox", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].SizeApprox; f != nil {
+					return f(size)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "sizeApprox", size); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].SizeApprox; f != nil {
+					return f(size)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13471,9 +10109,30 @@ func (msgs Messages) ErrorPreview(detail string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.ErrorPreview(detail))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].ErrorPreview; f != nil {
-			return f(detail)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "errorPreview", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].ErrorPreview; f != nil {
+					return f(detail)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "errorPreview", detail); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].ErrorPreview; f != nil {
+					return f(detail)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13516,7 +10175,7 @@ func (msgs Messages) ErrorPreview(detail string) string {
 // in the language the app shows under cx.
 //
 // Added to errorPreview on Linux. Keep GStreamer, H.264, gst-libav, gstreamer1.0-libav, Debian and Ubuntu as they are.
-func ErrorPreviewGStreamer(cx *core.Scope) string { return For(cx).ErrorPreviewGStreamer() }
+func ErrorPreviewGStreamer(cx *core.Scope) string { return textFor(cx, textErrorPreviewGStreamer) }
 
 // ErrorPreviewGStreamer is the package's ErrorPreviewGStreamer in the language of msgs.
 func (msgs Messages) ErrorPreviewGStreamer() string { return msgs.text(textErrorPreviewGStreamer) }
@@ -13525,7 +10184,7 @@ func (msgs Messages) ErrorPreviewGStreamer() string { return msgs.text(textError
 // in the language the app shows under cx.
 //
 // The accessibility label of the lane under the timeline with the zoom segments.
-func EditorZoomLane(cx *core.Scope) string { return For(cx).EditorZoomLane() }
+func EditorZoomLane(cx *core.Scope) string { return textFor(cx, textEditorZoomLane) }
 
 // EditorZoomLane is the package's EditorZoomLane in the language of msgs.
 func (msgs Messages) EditorZoomLane() string { return msgs.text(textEditorZoomLane) }
@@ -13543,9 +10202,30 @@ func (msgs Messages) EditorZoomSegment(scale string, start string, end string) s
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.EditorZoomSegment(scale, start, end))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].EditorZoomSegment; f != nil {
-			return f(scale, start, end)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "editorZoomSegment", scale, start, end); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].EditorZoomSegment; f != nil {
+					return f(scale, start, end)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "editorZoomSegment", scale, start, end); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].EditorZoomSegment; f != nil {
+					return f(scale, start, end)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13588,7 +10268,7 @@ func (msgs Messages) EditorZoomSegment(scale string, start string, end string) s
 // in the language the app shows under cx.
 //
 // The accessibility label of the handle that moves a zoom segment's start.
-func EditorZoomStart(cx *core.Scope) string { return For(cx).EditorZoomStart() }
+func EditorZoomStart(cx *core.Scope) string { return textFor(cx, textEditorZoomStart) }
 
 // EditorZoomStart is the package's EditorZoomStart in the language of msgs.
 func (msgs Messages) EditorZoomStart() string { return msgs.text(textEditorZoomStart) }
@@ -13597,7 +10277,7 @@ func (msgs Messages) EditorZoomStart() string { return msgs.text(textEditorZoomS
 // in the language the app shows under cx.
 //
 // The accessibility label of the handle that moves a zoom segment's end.
-func EditorZoomEnd(cx *core.Scope) string { return For(cx).EditorZoomEnd() }
+func EditorZoomEnd(cx *core.Scope) string { return textFor(cx, textEditorZoomEnd) }
 
 // EditorZoomEnd is the package's EditorZoomEnd in the language of msgs.
 func (msgs Messages) EditorZoomEnd() string { return msgs.text(textEditorZoomEnd) }
@@ -13606,7 +10286,7 @@ func (msgs Messages) EditorZoomEnd() string { return msgs.text(textEditorZoomEnd
 // in the language the app shows under cx.
 //
 // The button that removes the selected zoom segment (tooltip and accessibility label).
-func EditorDeleteZoom(cx *core.Scope) string { return For(cx).EditorDeleteZoom() }
+func EditorDeleteZoom(cx *core.Scope) string { return textFor(cx, textEditorDeleteZoom) }
 
 // EditorDeleteZoom is the package's EditorDeleteZoom in the language of msgs.
 func (msgs Messages) EditorDeleteZoom() string { return msgs.text(textEditorDeleteZoom) }
@@ -13615,7 +10295,7 @@ func (msgs Messages) EditorDeleteZoom() string { return msgs.text(textEditorDele
 // in the language the app shows under cx.
 //
 // The processing panel's toast after a zoom segment was removed, beside an Undo button.
-func EditorZoomRemoved(cx *core.Scope) string { return For(cx).EditorZoomRemoved() }
+func EditorZoomRemoved(cx *core.Scope) string { return textFor(cx, textEditorZoomRemoved) }
 
 // EditorZoomRemoved is the package's EditorZoomRemoved in the language of msgs.
 func (msgs Messages) EditorZoomRemoved() string { return msgs.text(textEditorZoomRemoved) }
@@ -13624,7 +10304,7 @@ func (msgs Messages) EditorZoomRemoved() string { return msgs.text(textEditorZoo
 // in the language the app shows under cx.
 //
 // The accessibility label of the button that adds a zoom segment where the preview is.
-func EditorAddZoom(cx *core.Scope) string { return For(cx).EditorAddZoom() }
+func EditorAddZoom(cx *core.Scope) string { return textFor(cx, textEditorAddZoom) }
 
 // EditorAddZoom is the package's EditorAddZoom in the language of msgs.
 func (msgs Messages) EditorAddZoom() string { return msgs.text(textEditorAddZoom) }
@@ -13642,9 +10322,30 @@ func (msgs Messages) EditorAddZoomTooltip(key string) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.EditorAddZoomTooltip(key))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].EditorAddZoomTooltip; f != nil {
-			return f(key)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "editorAddZoomTooltip", key); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].EditorAddZoomTooltip; f != nil {
+					return f(key)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "editorAddZoomTooltip", key); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].EditorAddZoomTooltip; f != nil {
+					return f(key)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13687,7 +10388,7 @@ func (msgs Messages) EditorAddZoomTooltip(key string) string {
 // in the language the app shows under cx.
 //
 // The accessibility label of the floating bar shown while recording.
-func HudLabel(cx *core.Scope) string { return For(cx).HudLabel() }
+func HudLabel(cx *core.Scope) string { return textFor(cx, textHudLabel) }
 
 // HudLabel is the package's HudLabel in the language of msgs.
 func (msgs Messages) HudLabel() string { return msgs.text(textHudLabel) }
@@ -13696,7 +10397,7 @@ func (msgs Messages) HudLabel() string { return msgs.text(textHudLabel) }
 // in the language the app shows under cx.
 //
 // The recording bar's red stop button (tooltip and accessibility label); it opens the recording in the processing panel.
-func HudStop(cx *core.Scope) string { return For(cx).HudStop() }
+func HudStop(cx *core.Scope) string { return textFor(cx, textHudStop) }
 
 // HudStop is the package's HudStop in the language of msgs.
 func (msgs Messages) HudStop() string { return msgs.text(textHudStop) }
@@ -13705,7 +10406,7 @@ func (msgs Messages) HudStop() string { return msgs.text(textHudStop) }
 // in the language the app shows under cx.
 //
 // The recording bar's button that shrinks it to a small capsule with the time.
-func HudCollapse(cx *core.Scope) string { return For(cx).HudCollapse() }
+func HudCollapse(cx *core.Scope) string { return textFor(cx, textHudCollapse) }
 
 // HudCollapse is the package's HudCollapse in the language of msgs.
 func (msgs Messages) HudCollapse() string { return msgs.text(textHudCollapse) }
@@ -13714,7 +10415,7 @@ func (msgs Messages) HudCollapse() string { return msgs.text(textHudCollapse) }
 // in the language the app shows under cx.
 //
 // The accessibility label of the small capsule that expands back to the recording bar.
-func HudExpand(cx *core.Scope) string { return For(cx).HudExpand() }
+func HudExpand(cx *core.Scope) string { return textFor(cx, textHudExpand) }
 
 // HudExpand is the package's HudExpand in the language of msgs.
 func (msgs Messages) HudExpand() string { return msgs.text(textHudExpand) }
@@ -13723,7 +10424,7 @@ func (msgs Messages) HudExpand() string { return msgs.text(textHudExpand) }
 // in the language the app shows under cx.
 //
 // The accessibility label of the grip that drags the recording bar to the top or bottom of the screen.
-func HudMove(cx *core.Scope) string { return For(cx).HudMove() }
+func HudMove(cx *core.Scope) string { return textFor(cx, textHudMove) }
 
 // HudMove is the package's HudMove in the language of msgs.
 func (msgs Messages) HudMove() string { return msgs.text(textHudMove) }
@@ -13732,7 +10433,7 @@ func (msgs Messages) HudMove() string { return msgs.text(textHudMove) }
 // in the language the app shows under cx.
 //
 // What a screen reader says of the recording bar's time while the recording starts.
-func HudStarting(cx *core.Scope) string { return For(cx).HudStarting() }
+func HudStarting(cx *core.Scope) string { return textFor(cx, textHudStarting) }
 
 // HudStarting is the package's HudStarting in the language of msgs.
 func (msgs Messages) HudStarting() string { return msgs.text(textHudStarting) }
@@ -13741,7 +10442,7 @@ func (msgs Messages) HudStarting() string { return msgs.text(textHudStarting) }
 // in the language the app shows under cx.
 //
 // What a screen reader says of the recording bar's time while the recording stops.
-func HudStopping(cx *core.Scope) string { return For(cx).HudStopping() }
+func HudStopping(cx *core.Scope) string { return textFor(cx, textHudStopping) }
 
 // HudStopping is the package's HudStopping in the language of msgs.
 func (msgs Messages) HudStopping() string { return msgs.text(textHudStopping) }
@@ -13750,7 +10451,7 @@ func (msgs Messages) HudStopping() string { return msgs.text(textHudStopping) }
 // in the language the app shows under cx.
 //
 // What a screen reader says of the recording bar's time during the first minute.
-func HudRecording(cx *core.Scope) string { return For(cx).HudRecording() }
+func HudRecording(cx *core.Scope) string { return textFor(cx, textHudRecording) }
 
 // HudRecording is the package's HudRecording in the language of msgs.
 func (msgs Messages) HudRecording() string { return msgs.text(textHudRecording) }
@@ -13768,9 +10469,30 @@ func (msgs Messages) HudRecordingMinutes(minutes int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.HudRecordingMinutes(minutes))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].HudRecordingMinutes; f != nil {
-			return f(minutes)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "hudRecordingMinutes", minutes); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].HudRecordingMinutes; f != nil {
+					return f(minutes)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "hudRecordingMinutes", minutes); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].HudRecordingMinutes; f != nil {
+					return f(minutes)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -13977,7 +10699,7 @@ func (msgs Messages) HudRecordingMinutes(minutes int) string {
 // in the language the app shows under cx.
 //
 // What a screen reader says when the zoom shortcut marked a zoom during the recording.
-func HudZoomMarked(cx *core.Scope) string { return For(cx).HudZoomMarked() }
+func HudZoomMarked(cx *core.Scope) string { return textFor(cx, textHudZoomMarked) }
 
 // HudZoomMarked is the package's HudZoomMarked in the language of msgs.
 func (msgs Messages) HudZoomMarked() string { return msgs.text(textHudZoomMarked) }
@@ -13986,7 +10708,7 @@ func (msgs Messages) HudZoomMarked() string { return msgs.text(textHudZoomMarked
 // in the language the app shows under cx.
 //
 // The first-run window's title and the welcome step's large heading.
-func OnboardingTitle(cx *core.Scope) string { return For(cx).OnboardingTitle() }
+func OnboardingTitle(cx *core.Scope) string { return textFor(cx, textOnboardingTitle) }
 
 // OnboardingTitle is the package's OnboardingTitle in the language of msgs.
 func (msgs Messages) OnboardingTitle() string { return msgs.text(textOnboardingTitle) }
@@ -14004,9 +10726,30 @@ func (msgs Messages) OnboardingStepOf(step int, count int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.OnboardingStepOf(step, count))
 	}
+	s := supplied.Load()
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].OnboardingStepOf; f != nil {
-			return f(step, count)
+		if lang != "" {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(lang, msgs.hc, "onboardingStepOf", step, count); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[lang].OnboardingStepOf; f != nil {
+					return f(step, count)
+				}
+			}
+		} else {
+			if msgs.overlay != nil {
+				if t, ok := msgs.overlay.Format(Source, msgs.hc, "onboardingStepOf", step, count); ok {
+					return t
+				}
+			}
+			if s != nil {
+				if f := (*s)[Source].OnboardingStepOf; f != nil {
+					return f(step, count)
+				}
+			}
 		}
 		switch lang {
 		case "", "en":
@@ -14049,7 +10792,7 @@ func (msgs Messages) OnboardingStepOf(step int, count int) string {
 // in the language the app shows under cx.
 //
 // The first step's name in the first-run window's stepper. Short; three step names share one centered row.
-func OnboardingStepWelcome(cx *core.Scope) string { return For(cx).OnboardingStepWelcome() }
+func OnboardingStepWelcome(cx *core.Scope) string { return textFor(cx, textOnboardingStepWelcome) }
 
 // OnboardingStepWelcome is the package's OnboardingStepWelcome in the language of msgs.
 func (msgs Messages) OnboardingStepWelcome() string { return msgs.text(textOnboardingStepWelcome) }
@@ -14058,7 +10801,9 @@ func (msgs Messages) OnboardingStepWelcome() string { return msgs.text(textOnboa
 // in the language the app shows under cx.
 //
 // The second step's name in the stepper, and the title of the pictured System Settings pane. Use the name macOS gives the Screen Recording privacy setting in your language.
-func OnboardingStepPermission(cx *core.Scope) string { return For(cx).OnboardingStepPermission() }
+func OnboardingStepPermission(cx *core.Scope) string {
+	return textFor(cx, textOnboardingStepPermission)
+}
 
 // OnboardingStepPermission is the package's OnboardingStepPermission in the language of msgs.
 func (msgs Messages) OnboardingStepPermission() string {
@@ -14069,7 +10814,7 @@ func (msgs Messages) OnboardingStepPermission() string {
 // in the language the app shows under cx.
 //
 // The third step's name in the stepper. Short.
-func OnboardingStepShortcut(cx *core.Scope) string { return For(cx).OnboardingStepShortcut() }
+func OnboardingStepShortcut(cx *core.Scope) string { return textFor(cx, textOnboardingStepShortcut) }
 
 // OnboardingStepShortcut is the package's OnboardingStepShortcut in the language of msgs.
 func (msgs Messages) OnboardingStepShortcut() string { return msgs.text(textOnboardingStepShortcut) }
@@ -14078,7 +10823,7 @@ func (msgs Messages) OnboardingStepShortcut() string { return msgs.text(textOnbo
 // in the language the app shows under cx.
 //
 // The line under the welcome step's heading.
-func OnboardingWelcomeBody(cx *core.Scope) string { return For(cx).OnboardingWelcomeBody() }
+func OnboardingWelcomeBody(cx *core.Scope) string { return textFor(cx, textOnboardingWelcomeBody) }
 
 // OnboardingWelcomeBody is the package's OnboardingWelcomeBody in the language of msgs.
 func (msgs Messages) OnboardingWelcomeBody() string { return msgs.text(textOnboardingWelcomeBody) }
@@ -14087,7 +10832,7 @@ func (msgs Messages) OnboardingWelcomeBody() string { return msgs.text(textOnboa
 // in the language the app shows under cx.
 //
 // The welcome step's main button.
-func OnboardingGetStarted(cx *core.Scope) string { return For(cx).OnboardingGetStarted() }
+func OnboardingGetStarted(cx *core.Scope) string { return textFor(cx, textOnboardingGetStarted) }
 
 // OnboardingGetStarted is the package's OnboardingGetStarted in the language of msgs.
 func (msgs Messages) OnboardingGetStarted() string { return msgs.text(textOnboardingGetStarted) }
@@ -14096,7 +10841,7 @@ func (msgs Messages) OnboardingGetStarted() string { return msgs.text(textOnboar
 // in the language the app shows under cx.
 //
 // The accessibility label of the welcome step's picture.
-func OnboardingIllustration(cx *core.Scope) string { return For(cx).OnboardingIllustration() }
+func OnboardingIllustration(cx *core.Scope) string { return textFor(cx, textOnboardingIllustration) }
 
 // OnboardingIllustration is the package's OnboardingIllustration in the language of msgs.
 func (msgs Messages) OnboardingIllustration() string { return msgs.text(textOnboardingIllustration) }
@@ -14105,7 +10850,7 @@ func (msgs Messages) OnboardingIllustration() string { return msgs.text(textOnbo
 // in the language the app shows under cx.
 //
 // The heading of the Screen Recording permission step (macOS).
-func OnboardingPermTitle(cx *core.Scope) string { return For(cx).OnboardingPermTitle() }
+func OnboardingPermTitle(cx *core.Scope) string { return textFor(cx, textOnboardingPermTitle) }
 
 // OnboardingPermTitle is the package's OnboardingPermTitle in the language of msgs.
 func (msgs Messages) OnboardingPermTitle() string { return msgs.text(textOnboardingPermTitle) }
@@ -14114,7 +10859,7 @@ func (msgs Messages) OnboardingPermTitle() string { return msgs.text(textOnboard
 // in the language the app shows under cx.
 //
 // What the user does on macOS. Use the names macOS gives System Settings, Privacy & Security and Screen Recording in your language, joined by ›.
-func OnboardingPermBody(cx *core.Scope) string { return For(cx).OnboardingPermBody() }
+func OnboardingPermBody(cx *core.Scope) string { return textFor(cx, textOnboardingPermBody) }
 
 // OnboardingPermBody is the package's OnboardingPermBody in the language of msgs.
 func (msgs Messages) OnboardingPermBody() string { return msgs.text(textOnboardingPermBody) }
@@ -14123,7 +10868,7 @@ func (msgs Messages) OnboardingPermBody() string { return msgs.text(textOnboardi
 // in the language the app shows under cx.
 //
 // The button that opens macOS System Settings at Screen Recording. Use the name macOS gives System Settings in your language.
-func OnboardingOpenSettings(cx *core.Scope) string { return For(cx).OnboardingOpenSettings() }
+func OnboardingOpenSettings(cx *core.Scope) string { return textFor(cx, textOnboardingOpenSettings) }
 
 // OnboardingOpenSettings is the package's OnboardingOpenSettings in the language of msgs.
 func (msgs Messages) OnboardingOpenSettings() string { return msgs.text(textOnboardingOpenSettings) }
@@ -14132,7 +10877,7 @@ func (msgs Messages) OnboardingOpenSettings() string { return msgs.text(textOnbo
 // in the language the app shows under cx.
 //
 // The button the user presses after turning Reel on in System Settings.
-func OnboardingTurnedItOn(cx *core.Scope) string { return For(cx).OnboardingTurnedItOn() }
+func OnboardingTurnedItOn(cx *core.Scope) string { return textFor(cx, textOnboardingTurnedItOn) }
 
 // OnboardingTurnedItOn is the package's OnboardingTurnedItOn in the language of msgs.
 func (msgs Messages) OnboardingTurnedItOn() string { return msgs.text(textOnboardingTurnedItOn) }
@@ -14141,7 +10886,7 @@ func (msgs Messages) OnboardingTurnedItOn() string { return msgs.text(textOnboar
 // in the language the app shows under cx.
 //
 // The disabled button once Reel has the permission.
-func OnboardingTurnedOn(cx *core.Scope) string { return For(cx).OnboardingTurnedOn() }
+func OnboardingTurnedOn(cx *core.Scope) string { return textFor(cx, textOnboardingTurnedOn) }
 
 // OnboardingTurnedOn is the package's OnboardingTurnedOn in the language of msgs.
 func (msgs Messages) OnboardingTurnedOn() string { return msgs.text(textOnboardingTurnedOn) }
@@ -14150,7 +10895,7 @@ func (msgs Messages) OnboardingTurnedOn() string { return msgs.text(textOnboardi
 // in the language the app shows under cx.
 //
 // The button that quits and reopens Reel, which macOS needs before the permission applies.
-func OnboardingRestart(cx *core.Scope) string { return For(cx).OnboardingRestart() }
+func OnboardingRestart(cx *core.Scope) string { return textFor(cx, textOnboardingRestart) }
 
 // OnboardingRestart is the package's OnboardingRestart in the language of msgs.
 func (msgs Messages) OnboardingRestart() string { return msgs.text(textOnboardingRestart) }
@@ -14159,7 +10904,7 @@ func (msgs Messages) OnboardingRestart() string { return msgs.text(textOnboardin
 // in the language the app shows under cx.
 //
 // The line beside a spinner while Reel waits for the permission.
-func OnboardingWaiting(cx *core.Scope) string { return For(cx).OnboardingWaiting() }
+func OnboardingWaiting(cx *core.Scope) string { return textFor(cx, textOnboardingWaiting) }
 
 // OnboardingWaiting is the package's OnboardingWaiting in the language of msgs.
 func (msgs Messages) OnboardingWaiting() string { return msgs.text(textOnboardingWaiting) }
@@ -14168,7 +10913,7 @@ func (msgs Messages) OnboardingWaiting() string { return msgs.text(textOnboardin
 // in the language the app shows under cx.
 //
 // The line beside a green check once Reel has the permission.
-func OnboardingGranted(cx *core.Scope) string { return For(cx).OnboardingGranted() }
+func OnboardingGranted(cx *core.Scope) string { return textFor(cx, textOnboardingGranted) }
 
 // OnboardingGranted is the package's OnboardingGranted in the language of msgs.
 func (msgs Messages) OnboardingGranted() string { return msgs.text(textOnboardingGranted) }
@@ -14177,7 +10922,7 @@ func (msgs Messages) OnboardingGranted() string { return msgs.text(textOnboardin
 // in the language the app shows under cx.
 //
 // The line that explains why Reel must restart after the permission was turned on.
-func OnboardingNeedsRestart(cx *core.Scope) string { return For(cx).OnboardingNeedsRestart() }
+func OnboardingNeedsRestart(cx *core.Scope) string { return textFor(cx, textOnboardingNeedsRestart) }
 
 // OnboardingNeedsRestart is the package's OnboardingNeedsRestart in the language of msgs.
 func (msgs Messages) OnboardingNeedsRestart() string { return msgs.text(textOnboardingNeedsRestart) }
@@ -14186,7 +10931,7 @@ func (msgs Messages) OnboardingNeedsRestart() string { return msgs.text(textOnbo
 // in the language the app shows under cx.
 //
 // An example app's name in the pictured System Settings list, beside Reel. Decoration; keep it short.
-func OnboardingMockMeeting(cx *core.Scope) string { return For(cx).OnboardingMockMeeting() }
+func OnboardingMockMeeting(cx *core.Scope) string { return textFor(cx, textOnboardingMockMeeting) }
 
 // OnboardingMockMeeting is the package's OnboardingMockMeeting in the language of msgs.
 func (msgs Messages) OnboardingMockMeeting() string { return msgs.text(textOnboardingMockMeeting) }
@@ -14195,7 +10940,7 @@ func (msgs Messages) OnboardingMockMeeting() string { return msgs.text(textOnboa
 // in the language the app shows under cx.
 //
 // An example app's name in the pictured System Settings list, beside Reel. Decoration; keep it short.
-func OnboardingMockBrowser(cx *core.Scope) string { return For(cx).OnboardingMockBrowser() }
+func OnboardingMockBrowser(cx *core.Scope) string { return textFor(cx, textOnboardingMockBrowser) }
 
 // OnboardingMockBrowser is the package's OnboardingMockBrowser in the language of msgs.
 func (msgs Messages) OnboardingMockBrowser() string { return msgs.text(textOnboardingMockBrowser) }
@@ -14204,7 +10949,7 @@ func (msgs Messages) OnboardingMockBrowser() string { return msgs.text(textOnboa
 // in the language the app shows under cx.
 //
 // The heading of the shortcut step; the shortcut shows under it as large keys.
-func OnboardingShortcut(cx *core.Scope) string { return For(cx).OnboardingShortcut() }
+func OnboardingShortcut(cx *core.Scope) string { return textFor(cx, textOnboardingShortcut) }
 
 // OnboardingShortcut is the package's OnboardingShortcut in the language of msgs.
 func (msgs Messages) OnboardingShortcut() string { return msgs.text(textOnboardingShortcut) }
@@ -14213,7 +10958,7 @@ func (msgs Messages) OnboardingShortcut() string { return msgs.text(textOnboardi
 // in the language the app shows under cx.
 //
 // The line under the shortcut's keys.
-func OnboardingShortcutBody(cx *core.Scope) string { return For(cx).OnboardingShortcutBody() }
+func OnboardingShortcutBody(cx *core.Scope) string { return textFor(cx, textOnboardingShortcutBody) }
 
 // OnboardingShortcutBody is the package's OnboardingShortcutBody in the language of msgs.
 func (msgs Messages) OnboardingShortcutBody() string { return msgs.text(textOnboardingShortcutBody) }
@@ -14222,7 +10967,7 @@ func (msgs Messages) OnboardingShortcutBody() string { return msgs.text(textOnbo
 // in the language the app shows under cx.
 //
 // What the shortcut step shows in place of the keys when the shortcut was removed.
-func OnboardingNoShortcut(cx *core.Scope) string { return For(cx).OnboardingNoShortcut() }
+func OnboardingNoShortcut(cx *core.Scope) string { return textFor(cx, textOnboardingNoShortcut) }
 
 // OnboardingNoShortcut is the package's OnboardingNoShortcut in the language of msgs.
 func (msgs Messages) OnboardingNoShortcut() string { return msgs.text(textOnboardingNoShortcut) }
@@ -14231,7 +10976,7 @@ func (msgs Messages) OnboardingNoShortcut() string { return msgs.text(textOnboar
 // in the language the app shows under cx.
 //
 // The button that opens the settings to change the shortcut.
-func OnboardingChange(cx *core.Scope) string { return For(cx).OnboardingChange() }
+func OnboardingChange(cx *core.Scope) string { return textFor(cx, textOnboardingChange) }
 
 // OnboardingChange is the package's OnboardingChange in the language of msgs.
 func (msgs Messages) OnboardingChange() string { return msgs.text(textOnboardingChange) }
@@ -14240,7 +10985,7 @@ func (msgs Messages) OnboardingChange() string { return msgs.text(textOnboarding
 // in the language the app shows under cx.
 //
 // The button that goes to the previous step.
-func OnboardingBack(cx *core.Scope) string { return For(cx).OnboardingBack() }
+func OnboardingBack(cx *core.Scope) string { return textFor(cx, textOnboardingBack) }
 
 // OnboardingBack is the package's OnboardingBack in the language of msgs.
 func (msgs Messages) OnboardingBack() string { return msgs.text(textOnboardingBack) }
@@ -14249,7 +10994,7 @@ func (msgs Messages) OnboardingBack() string { return msgs.text(textOnboardingBa
 // in the language the app shows under cx.
 //
 // The button that goes to the next step.
-func OnboardingNext(cx *core.Scope) string { return For(cx).OnboardingNext() }
+func OnboardingNext(cx *core.Scope) string { return textFor(cx, textOnboardingNext) }
 
 // OnboardingNext is the package's OnboardingNext in the language of msgs.
 func (msgs Messages) OnboardingNext() string { return msgs.text(textOnboardingNext) }
@@ -14258,16 +11003,16 @@ func (msgs Messages) OnboardingNext() string { return msgs.text(textOnboardingNe
 // in the language the app shows under cx.
 //
 // The last step's main button; it closes the window and starts choosing what to record.
-func OnboardingFinish(cx *core.Scope) string { return For(cx).OnboardingFinish() }
+func OnboardingFinish(cx *core.Scope) string { return textFor(cx, textOnboardingFinish) }
 
 // OnboardingFinish is the package's OnboardingFinish in the language of msgs.
 func (msgs Messages) OnboardingFinish() string { return msgs.text(textOnboardingFinish) }
 
-// NoticesFFmpeg says "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/nsgo-reel/releases."
+// NoticesFFmpeg says "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases."
 // in the language the app shows under cx.
 //
 // The license statement the LGPL 2.1 asks for, at the top of the acknowledgements window on Windows and Linux. Translate it faithfully; keep the project, library and license names, "GNU Lesser General Public License 2.1" and the URL exactly as they are.
-func NoticesFFmpeg(cx *core.Scope) string { return For(cx).NoticesFFmpeg() }
+func NoticesFFmpeg(cx *core.Scope) string { return textFor(cx, textNoticesFFmpeg) }
 
 // NoticesFFmpeg is the package's NoticesFFmpeg in the language of msgs.
 func (msgs Messages) NoticesFFmpeg() string { return msgs.text(textNoticesFFmpeg) }
@@ -14276,7 +11021,7 @@ func (msgs Messages) NoticesFFmpeg() string { return msgs.text(textNoticesFFmpeg
 // in the language the app shows under cx.
 //
 // What the acknowledgements window says when the build carries no license notices.
-func NoticesNone(cx *core.Scope) string { return For(cx).NoticesNone() }
+func NoticesNone(cx *core.Scope) string { return textFor(cx, textNoticesNone) }
 
 // NoticesNone is the package's NoticesNone in the language of msgs.
 func (msgs Messages) NoticesNone() string { return msgs.text(textNoticesNone) }

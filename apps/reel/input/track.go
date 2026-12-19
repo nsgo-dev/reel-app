@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nsgo-dev/nsgo-reel/apps/reel/geom"
+	"github.com/nsgo-dev/reel-app/apps/reel/geom"
 )
 
 // Version is the sidecar format Save writes and Load reads.
