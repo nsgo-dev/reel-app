@@ -18,6 +18,8 @@ on:
       - apps/website/src/styles.css
       - .github/workflows/chrome.yml
   pull_request:
+    # A draft starts no job: its skipped checks count as passed, and marking it ready for review starts them. Converting it back to a draft cancels a run in progress.
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - apps/chrome/**
       - apps/reel/locales/**
@@ -44,11 +46,12 @@ permissions:
 # Called from the release workflow, github.workflow is the caller's name, so a release's run never cancels or waits on this workflow's own run for the same ref. A release is never cut off halfway.
 concurrency:
   group: chrome-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   extension:
     name: Extension
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     # LINUX_RUNNER=cirun-linux-qq moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep ubuntu-latest.
     runs-on: ${{ vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || 'ubuntu-latest' }}
     timeout-minutes: 25
