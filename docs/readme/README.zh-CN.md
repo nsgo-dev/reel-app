@@ -90,6 +90,10 @@ bun run dev     # http://localhost:3000
 
 修改代码前请先读 [ARCHITECTURE.md](../../ARCHITECTURE.md)，改动如何验证和写文档见 [AGENTS.md](../../AGENTS.md)。
 
+## 赞助
+
+<a href="https://blacksmith.sh"><img src="../../.github/sponsors/blacksmith-powered-wob.png" alt="CI powered by Blacksmith" width="300"></a>
+
 ## 许可证
 
 Reel 以 [Apache-2.0](../../LICENSE) 许可证发布。Windows 和 Linux 版附带 LGPL 2.1 授权的 FFmpeg 库；[THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES) 列出了它们及其源码位置。

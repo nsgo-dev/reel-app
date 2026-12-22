@@ -90,6 +90,10 @@ bun run dev     # http://localhost:3000
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code, and [AGENTS.md](AGENTS.md) for how changes are verified and documented.
 
+## Sponsors
+
+<a href="https://blacksmith.sh"><img src=".github/sponsors/blacksmith-powered-wob.png" alt="CI powered by Blacksmith" width="300"></a>
+
 ## License
 
 Reel is licensed under [Apache-2.0](LICENSE). The Windows and Linux builds ship FFmpeg libraries under the LGPL 2.1; [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) lists them and where their source is.
