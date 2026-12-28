@@ -4,16 +4,19 @@ Reel is licensed under the Apache License 2.0 (LICENSE). It is built with NSGo (
 
 FFmpeg (Windows and Linux builds)
 
-Reel's Windows and Linux builds use libraries of the FFmpeg project (https://ffmpeg.org), version 9.0.2, under the GNU Lesser General Public License version 2.1, built by nsgo-media (github.com/nsgo-dev/nsgo-media, release ffmpeg-9.0.2-5) with only LGPL parts configured and one line patched (ffmpeg.patch). Linked into them:
+Reel's Windows and Linux builds use libraries of the FFmpeg project (https://ffmpeg.org), version 9.1, under the GNU Lesser General Public License version 2.1, built by nsgo-media (github.com/nsgo-dev/nsgo-media, release ffmpeg-9.1-2) with only LGPL parts configured and one line patched (ffmpeg.patch). Linked into them:
 
 - LAME 3.100, GNU Lesser General Public License version 2.0 or later.
 - libvpx 1.17.0, BSD 3-Clause License.
 - libopus 1.5.2, BSD 3-Clause License.
+- dav1d 1.5.5, BSD 2-Clause License and Alliance for Open Media Patent License 1.0.
+- libaom 3.15.3, BSD 2-Clause License and Alliance for Open Media Patent License 1.0, with fastfeat, BSD 3-Clause License, and vector, MIT License.
 - libxml2, MIT License.
-- Windows: Intel's libvpl dispatcher, MIT License; the nv-codec-headers and AMF headers, MIT License.
+- The nv-codec-headers, MIT License.
+- Windows: Intel's libvpl dispatcher, MIT License; the AMF headers, MIT License.
 - Linux: Cisco's OpenH264, BSD 2-Clause License, built from source.
 
-The libraries ship beside Reel as replaceable shared libraries with their license texts. You may replace them with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives (ffmpeg-9.0.2.tar.xz, lame-3.100.tar.gz) and ffmpeg.patch, is attached to every Reel release with a Windows or Linux build at https://github.com/nsgo-dev/reel-app/releases.
+The libraries ship beside Reel as replaceable shared libraries with their license texts. You may replace them with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives (ffmpeg-9.1.tar.xz, lame-3.100.tar.gz) and ffmpeg.patch, is attached to every Reel release with a Windows or Linux build at https://github.com/nsgo-dev/reel-app/releases.
 
 FFmpeg is a trademark of Fabrice Bellard; Reel is not affiliated with or endorsed by the FFmpeg project.
 

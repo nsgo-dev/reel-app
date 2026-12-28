@@ -236,7 +236,7 @@ onboardingFinish: "เสร็จแล้วเริ่มอัด"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releases"
+noticesFFmpeg: "Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, dav1d, libaom, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releases"
 noticesNone: "Reel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม"
 
 # ---- NSGo ----
@@ -305,6 +305,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{value} จาก {max} ดาว"
   listResults: "{n, plural, =0 {ไม่มีผลลัพธ์} other {# ผลลัพธ์}}"
+  sheetGrabber: "ขนาดแผ่น"
+  editCut: "ตัด"
+  editCopy: "คัดลอก"
+  editPaste: "วาง"
+  editSelectAll: "เลือกทั้งหมด"
+  splitViewShowSidebar: "แสดงแถบด้านข้าง"
+  splitViewHideSidebar: "ซ่อนแถบด้านข้าง"
+  richEditorDetails: "รายละเอียด"
+  richEditorMoveBlock: "ลากเพื่อย้ายบล็อก"
+  resizeHandle: "ปรับขนาด"
+  resizeColumn: "ปรับความกว้างของ {column}"
+  editorFoldLine: "พับบรรทัดที่ {line}"
+  editorUnfoldLine: "ขยายบรรทัดที่ {line}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "หมายเหตุ"
@@ -312,6 +325,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "สำคัญ"
   alertWarning: "คำเตือน"
   alertCaution: "ข้อควรระวัง"
+  openLink: "เปิดลิงก์"
+  copyLink: "คัดลอกลิงก์"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "แก้ไข"
@@ -404,6 +419,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PgUp"
   keyPageDown: "PgDn"
   keySpace: "เว้นวรรค"
+  guidePickerAccessibility: "ใน “การแทนที่การปกป้องของระบบและแอป” ให้คลิก + แล้วเลือก {app} ใต้ “คำขอล่าสุด” หรือคลิก “เลือกแอป…”"
+  guidePickerAppManagement: "เปิด {app} ใน “การจัดการแอป” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+  guidePickerBluetooth: "เปิด {app} ใน “บลูทูธ” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+  guidePickerDeveloperTools: "เปิด {app} ใน “เครื่องมือนักพัฒนา” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+  guidePickerFullDiskAccess: "เปิด “การเข้าถึงดิสก์เต็มรูปแบบ” หากจำเป็น แล้วเลือก {app} หรือคลิก + เพื่อเพิ่ม"
+  guidePickerInputMonitoring: "เปิด {app} ใน “การตรวจสอบการป้อนข้อมูล” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+  guidePickerMediaLibrary: "เปิด {app} ใน “สื่อและ Apple Music” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+  guidePickerScreenRecording: "หากต้องการบันทึกหน้าจอ ให้เปิด {app} ในรายการด้านบน ใช้ + ด้านบนเพื่อเพิ่ม"
+  guidePickerCopy: "คัดลอกเส้นทางแอป"
+  guidePickerCopied: "คัดลอกแล้ว"
+  guidePickerFailed: "คัดลอกไม่สำเร็จ"
+  guidePickerPaste: "ในหน้าต่างเลือก ให้กด ⇧⌘G แล้ววาง"
+  permissionSystemAndAppProtectionOverride: "การแทนที่การปกป้องของระบบและแอป"
+  file: "ไฟล์"
+  view: "มุมมอง"
+  speech: "คำพูด"
+  roleTabPanel: "แผงแท็บ"
+  stateCurrent: "ปัจจุบัน"
+  stateCurrentPage: "หน้าปัจจุบัน"
+  stateCurrentStep: "ขั้นตอนปัจจุบัน"
+  stateCurrentLocation: "ตำแหน่งปัจจุบัน"
+  stateCurrentDate: "วันที่ปัจจุบัน"
+  stateCurrentTime: "เวลาปัจจุบัน"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "ใหม่"
@@ -412,6 +450,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "แชร์พร้อมกันมากเกินไป ลองแชร์ให้น้อยลงหรือใช้รายการที่เล็กลง"
   shareDone: "เสร็จสิ้น"
   shareCancel: "ยกเลิก"
+  headerBadgeNew: "รายการใหม่"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "{app} มีเวอร์ชันใหม่แล้ว"

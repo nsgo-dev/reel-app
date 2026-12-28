@@ -20,7 +20,6 @@ import (
 
 // main runs Reel on this platform's recorder and media reader, with no Dock icon.
 func main() {
-	useUpdaterHTTP()
 	nsgo.Run(App(ui.Deps{Recorder: recorder.New(), Media: media.New()}), nsgo.HideDock())
 }
 

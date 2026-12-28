@@ -6,8 +6,8 @@ require (
 	github.com/ebitengine/purego v0.11.3
 	github.com/ericpauley/go-quantize v0.0.0-20200331213906-ae555eb2afa4
 	github.com/godbus/dbus/v5 v5.1.0
-	github.com/nsgo-dev/nsgo v0.7.0
-	github.com/nsgo-dev/nsgo-media v0.2.1-0.20261218093524-6fbcbbb8a670
+	github.com/nsgo-dev/nsgo v0.8.0
+	github.com/nsgo-dev/nsgo-media v0.2.1-0.20261228182754-a7ff838ad30e
 	golang.org/x/image v0.49.0
 	golang.org/x/sys v0.51.0
 )

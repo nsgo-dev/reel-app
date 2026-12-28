@@ -85,6 +85,16 @@ func init() {
 			"emojiCategoryObjects":      "Objekte",
 			"emojiCategorySymbols":      "Symbole",
 			"emojiCategoryFlags":        "Flaggen",
+			"sheetGrabber":              "Größe des Blatts",
+			"editCut":                   "Ausschneiden",
+			"editCopy":                  "Kopieren",
+			"editPaste":                 "Einsetzen",
+			"editSelectAll":             "Alles auswählen",
+			"splitViewShowSidebar":      "Seitenleiste einblenden",
+			"splitViewHideSidebar":      "Seitenleiste ausblenden",
+			"richEditorDetails":         "Details",
+			"richEditorMoveBlock":       "Ziehen, um den Block zu verschieben",
+			"resizeHandle":              "Größe ändern",
 		},
 		SortBy: func(column string) string {
 			return "Nach " + column + " sortieren"
@@ -162,6 +172,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Breite von " + column + " ändern"
+		},
+		EditorFoldLine: func(line int) string {
+			return "Zeile " + i18n.FormatNumber("de", float64(line)) + " einklappen"
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Zeile " + i18n.FormatNumber("de", float64(line)) + " ausklappen"
+		},
 	})
 	baselocales.Supply("es", baselocales.Translation{
 		Texts: map[string]string{
@@ -218,6 +237,16 @@ func init() {
 			"emojiCategoryObjects":      "Objetos",
 			"emojiCategorySymbols":      "Símbolos",
 			"emojiCategoryFlags":        "Banderas",
+			"sheetGrabber":              "Tamaño del panel",
+			"editCut":                   "Cortar",
+			"editCopy":                  "Copiar",
+			"editPaste":                 "Pegar",
+			"editSelectAll":             "Seleccionar todo",
+			"splitViewShowSidebar":      "Mostrar barra lateral",
+			"splitViewHideSidebar":      "Ocultar barra lateral",
+			"richEditorDetails":         "Detalles",
+			"richEditorMoveBlock":       "Arrastra para mover el bloque",
+			"resizeHandle":              "Cambiar tamaño",
 		},
 		SortBy: func(column string) string {
 			return "Ordenar por " + column
@@ -295,6 +324,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Cambiar el ancho de " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Contraer la línea " + i18n.FormatNumber("es", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Expandir la línea " + i18n.FormatNumber("es", float64(line))
+		},
 	})
 	baselocales.Supply("fr", baselocales.Translation{
 		Texts: map[string]string{
@@ -351,6 +389,16 @@ func init() {
 			"emojiCategoryObjects":      "Objets",
 			"emojiCategorySymbols":      "Symboles",
 			"emojiCategoryFlags":        "Drapeaux",
+			"sheetGrabber":              "Taille du volet",
+			"editCut":                   "Couper",
+			"editCopy":                  "Copier",
+			"editPaste":                 "Coller",
+			"editSelectAll":             "Tout sélectionner",
+			"splitViewShowSidebar":      "Afficher la barre latérale",
+			"splitViewHideSidebar":      "Masquer la barre latérale",
+			"richEditorDetails":         "Détails",
+			"richEditorMoveBlock":       "Faire glisser pour déplacer le bloc",
+			"resizeHandle":              "Redimensionner",
 		},
 		SortBy: func(column string) string {
 			return "Trier par " + column
@@ -428,6 +476,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Redimensionner " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Replier la ligne " + i18n.FormatNumber("fr", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Déplier la ligne " + i18n.FormatNumber("fr", float64(line))
+		},
 	})
 	baselocales.Supply("id", baselocales.Translation{
 		Texts: map[string]string{
@@ -484,6 +541,16 @@ func init() {
 			"emojiCategoryObjects":      "Objek",
 			"emojiCategorySymbols":      "Simbol",
 			"emojiCategoryFlags":        "Bendera",
+			"sheetGrabber":              "Ukuran lembar",
+			"editCut":                   "Potong",
+			"editCopy":                  "Salin",
+			"editPaste":                 "Tempel",
+			"editSelectAll":             "Pilih Semua",
+			"splitViewShowSidebar":      "Tampilkan Bar Samping",
+			"splitViewHideSidebar":      "Sembunyikan Bar Samping",
+			"richEditorDetails":         "Detail",
+			"richEditorMoveBlock":       "Seret untuk memindahkan blok",
+			"resizeHandle":              "Ubah ukuran",
 		},
 		SortBy: func(column string) string {
 			return "Urutkan menurut " + column
@@ -549,6 +616,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Ubah lebar " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Lipat baris " + i18n.FormatNumber("id", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Bentangkan baris " + i18n.FormatNumber("id", float64(line))
+		},
 	})
 	baselocales.Supply("it", baselocales.Translation{
 		Texts: map[string]string{
@@ -605,6 +681,16 @@ func init() {
 			"emojiCategoryObjects":      "Oggetti",
 			"emojiCategorySymbols":      "Simboli",
 			"emojiCategoryFlags":        "Bandiere",
+			"sheetGrabber":              "Dimensioni del pannello",
+			"editCut":                   "Taglia",
+			"editCopy":                  "Copia",
+			"editPaste":                 "Incolla",
+			"editSelectAll":             "Seleziona tutto",
+			"splitViewShowSidebar":      "Mostra barra laterale",
+			"splitViewHideSidebar":      "Nascondi barra laterale",
+			"richEditorDetails":         "Dettagli",
+			"richEditorMoveBlock":       "Trascina per spostare il blocco",
+			"resizeHandle":              "Ridimensiona",
 		},
 		SortBy: func(column string) string {
 			return "Ordina per " + column
@@ -681,6 +767,15 @@ func init() {
 				}
 			}
 			return b.String()
+		},
+		ResizeColumn: func(column string) string {
+			return "Ridimensiona " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Comprimi la riga " + i18n.FormatNumber("it", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Espandi la riga " + i18n.FormatNumber("it", float64(line))
 		},
 	})
 	baselocales.Supply("ja", baselocales.Translation{
@@ -835,6 +930,16 @@ func init() {
 			"emojiCategoryObjects":      "사물",
 			"emojiCategorySymbols":      "기호",
 			"emojiCategoryFlags":        "깃발",
+			"sheetGrabber":              "시트 크기",
+			"editCut":                   "오려두기",
+			"editCopy":                  "복사하기",
+			"editPaste":                 "붙여넣기",
+			"editSelectAll":             "전체 선택",
+			"splitViewShowSidebar":      "사이드바 보기",
+			"splitViewHideSidebar":      "사이드바 가리기",
+			"richEditorDetails":         "세부사항",
+			"richEditorMoveBlock":       "드래그하여 블록 이동",
+			"resizeHandle":              "크기 조절",
 		},
 		SortBy: func(column string) string {
 			return column + " 기준으로 정렬"
@@ -904,6 +1009,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return column + " 너비 조절"
+		},
+		EditorFoldLine: func(line int) string {
+			return i18n.FormatNumber("ko", float64(line)) + "행 접기"
+		},
+		EditorUnfoldLine: func(line int) string {
+			return i18n.FormatNumber("ko", float64(line)) + "행 펼치기"
+		},
 	})
 	baselocales.Supply("pl", baselocales.Translation{
 		Texts: map[string]string{
@@ -960,6 +1074,16 @@ func init() {
 			"emojiCategoryObjects":      "Przedmioty",
 			"emojiCategorySymbols":      "Symbole",
 			"emojiCategoryFlags":        "Flagi",
+			"sheetGrabber":              "Rozmiar arkusza",
+			"editCut":                   "Wytnij",
+			"editCopy":                  "Kopiuj",
+			"editPaste":                 "Wklej",
+			"editSelectAll":             "Zaznacz wszystko",
+			"splitViewShowSidebar":      "Pokaż pasek boczny",
+			"splitViewHideSidebar":      "Ukryj pasek boczny",
+			"richEditorDetails":         "Szczegóły",
+			"richEditorMoveBlock":       "Przeciągnij, aby przenieść blok",
+			"resizeHandle":              "Zmień rozmiar",
 		},
 		SortBy: func(column string) string {
 			return "Sortuj według: " + column
@@ -1061,6 +1185,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Zmień szerokość: " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Zwiń wiersz " + i18n.FormatNumber("pl", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Rozwiń wiersz " + i18n.FormatNumber("pl", float64(line))
+		},
 	})
 	baselocales.Supply("pt-BR", baselocales.Translation{
 		Texts: map[string]string{
@@ -1117,6 +1250,16 @@ func init() {
 			"emojiCategoryObjects":      "Objetos",
 			"emojiCategorySymbols":      "Símbolos",
 			"emojiCategoryFlags":        "Bandeiras",
+			"sheetGrabber":              "Tamanho do painel",
+			"editCut":                   "Recortar",
+			"editCopy":                  "Copiar",
+			"editPaste":                 "Colar",
+			"editSelectAll":             "Selecionar Tudo",
+			"splitViewShowSidebar":      "Mostrar Barra Lateral",
+			"splitViewHideSidebar":      "Ocultar Barra Lateral",
+			"richEditorDetails":         "Detalhes",
+			"richEditorMoveBlock":       "Arraste para mover o bloco",
+			"resizeHandle":              "Redimensionar",
 		},
 		SortBy: func(column string) string {
 			return "Ordenar por " + column
@@ -1194,6 +1337,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Redimensionar " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Recolher a linha " + i18n.FormatNumber("pt-BR", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Expandir a linha " + i18n.FormatNumber("pt-BR", float64(line))
+		},
 	})
 	baselocales.Supply("ru", baselocales.Translation{
 		Texts: map[string]string{
@@ -1250,6 +1402,16 @@ func init() {
 			"emojiCategoryObjects":      "Предметы",
 			"emojiCategorySymbols":      "Символы",
 			"emojiCategoryFlags":        "Флаги",
+			"sheetGrabber":              "Размер панели",
+			"editCut":                   "Вырезать",
+			"editCopy":                  "Скопировать",
+			"editPaste":                 "Вставить",
+			"editSelectAll":             "Выбрать все",
+			"splitViewShowSidebar":      "Показать боковую панель",
+			"splitViewHideSidebar":      "Скрыть боковую панель",
+			"richEditorDetails":         "Подробности",
+			"richEditorMoveBlock":       "Перетащите, чтобы переместить блок",
+			"resizeHandle":              "Изменить размер",
 		},
 		SortBy: func(column string) string {
 			return "Сортировать по столбцу " + column
@@ -1351,6 +1513,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "Изменить ширину: " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Свернуть строку " + i18n.FormatNumber("ru", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Развернуть строку " + i18n.FormatNumber("ru", float64(line))
+		},
 	})
 	baselocales.Supply("th", baselocales.Translation{
 		Texts: map[string]string{
@@ -1407,6 +1578,16 @@ func init() {
 			"emojiCategoryObjects":      "วัตถุ",
 			"emojiCategorySymbols":      "สัญลักษณ์",
 			"emojiCategoryFlags":        "ธง",
+			"sheetGrabber":              "ขนาดแผ่น",
+			"editCut":                   "ตัด",
+			"editCopy":                  "คัดลอก",
+			"editPaste":                 "วาง",
+			"editSelectAll":             "เลือกทั้งหมด",
+			"splitViewShowSidebar":      "แสดงแถบด้านข้าง",
+			"splitViewHideSidebar":      "ซ่อนแถบด้านข้าง",
+			"richEditorDetails":         "รายละเอียด",
+			"richEditorMoveBlock":       "ลากเพื่อย้ายบล็อก",
+			"resizeHandle":              "ปรับขนาด",
 		},
 		SortBy: func(column string) string {
 			return "เรียงตาม " + column
@@ -1472,6 +1653,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return "ปรับความกว้างของ " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "พับบรรทัดที่ " + i18n.FormatNumber("th", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "ขยายบรรทัดที่ " + i18n.FormatNumber("th", float64(line))
+		},
 	})
 	baselocales.Supply("tr", baselocales.Translation{
 		Texts: map[string]string{
@@ -1528,6 +1718,16 @@ func init() {
 			"emojiCategoryObjects":      "Nesneler",
 			"emojiCategorySymbols":      "Semboller",
 			"emojiCategoryFlags":        "Bayraklar",
+			"sheetGrabber":              "Sayfa boyutu",
+			"editCut":                   "Kes",
+			"editCopy":                  "Kopyala",
+			"editPaste":                 "Yapıştır",
+			"editSelectAll":             "Tümünü Seç",
+			"splitViewShowSidebar":      "Kenar Çubuğunu Göster",
+			"splitViewHideSidebar":      "Kenar Çubuğunu Gizle",
+			"richEditorDetails":         "Ayrıntılar",
+			"richEditorMoveBlock":       "Bloğu taşımak için sürükleyin",
+			"resizeHandle":              "Yeniden boyutlandır",
 		},
 		SortBy: func(column string) string {
 			return column + " sütununa göre sırala"
@@ -1605,6 +1805,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return column + " sütununu yeniden boyutlandır"
+		},
+		EditorFoldLine: func(line int) string {
+			return i18n.FormatNumber("tr", float64(line)) + ". satırı daralt"
+		},
+		EditorUnfoldLine: func(line int) string {
+			return i18n.FormatNumber("tr", float64(line)) + ". satırı genişlet"
+		},
 	})
 	baselocales.Supply("vi", baselocales.Translation{
 		Texts: map[string]string{
@@ -1661,6 +1870,16 @@ func init() {
 			"emojiCategoryObjects":      "Đồ vật",
 			"emojiCategorySymbols":      "Biểu tượng",
 			"emojiCategoryFlags":        "Cờ",
+			"sheetGrabber":              "Kích thước trang tính",
+			"editCut":                   "Cắt",
+			"editCopy":                  "Sao chép",
+			"editPaste":                 "Dán",
+			"editSelectAll":             "Chọn tất cả",
+			"splitViewShowSidebar":      "Hiển thị thanh bên",
+			"splitViewHideSidebar":      "Ẩn thanh bên",
+			"richEditorDetails":         "Chi tiết",
+			"richEditorMoveBlock":       "Kéo để di chuyển khối",
+			"resizeHandle":              "Đổi kích cỡ",
 		},
 		SortBy: func(column string) string {
 			return "Sắp xếp theo " + column
@@ -1725,6 +1944,15 @@ func init() {
 				}
 			}
 			return b.String()
+		},
+		ResizeColumn: func(column string) string {
+			return "Đổi độ rộng của " + column
+		},
+		EditorFoldLine: func(line int) string {
+			return "Thu gọn dòng " + i18n.FormatNumber("vi", float64(line))
+		},
+		EditorUnfoldLine: func(line int) string {
+			return "Mở rộng dòng " + i18n.FormatNumber("vi", float64(line))
 		},
 	})
 	baselocales.Supply("zh-Hant", baselocales.Translation{
@@ -1830,6 +2058,8 @@ func init() {
 			"alertImportant": "Wichtig",
 			"alertWarning":   "Warnung",
 			"alertCaution":   "Vorsicht",
+			"openLink":       "Link öffnen",
+			"copyLink":       "Link kopieren",
 		},
 	})
 	textviewlocales.Supply("es", textviewlocales.Translation{
@@ -1839,6 +2069,8 @@ func init() {
 			"alertImportant": "Importante",
 			"alertWarning":   "Advertencia",
 			"alertCaution":   "Precaución",
+			"openLink":       "Abrir enlace",
+			"copyLink":       "Copiar enlace",
 		},
 	})
 	textviewlocales.Supply("fr", textviewlocales.Translation{
@@ -1848,6 +2080,8 @@ func init() {
 			"alertImportant": "Important",
 			"alertWarning":   "Avertissement",
 			"alertCaution":   "Attention",
+			"openLink":       "Ouvrir le lien",
+			"copyLink":       "Copier le lien",
 		},
 	})
 	textviewlocales.Supply("id", textviewlocales.Translation{
@@ -1857,6 +2091,8 @@ func init() {
 			"alertImportant": "Penting",
 			"alertWarning":   "Peringatan",
 			"alertCaution":   "Hati-hati",
+			"openLink":       "Buka Tautan",
+			"copyLink":       "Salin Tautan",
 		},
 	})
 	textviewlocales.Supply("it", textviewlocales.Translation{
@@ -1866,6 +2102,8 @@ func init() {
 			"alertImportant": "Importante",
 			"alertWarning":   "Avviso",
 			"alertCaution":   "Attenzione",
+			"openLink":       "Apri link",
+			"copyLink":       "Copia link",
 		},
 	})
 	textviewlocales.Supply("ja", textviewlocales.Translation{
@@ -1884,6 +2122,8 @@ func init() {
 			"alertImportant": "중요",
 			"alertWarning":   "경고",
 			"alertCaution":   "주의",
+			"openLink":       "링크 열기",
+			"copyLink":       "링크 복사",
 		},
 	})
 	textviewlocales.Supply("pl", textviewlocales.Translation{
@@ -1893,6 +2133,8 @@ func init() {
 			"alertImportant": "Ważne",
 			"alertWarning":   "Ostrzeżenie",
 			"alertCaution":   "Przestroga",
+			"openLink":       "Otwórz łącze",
+			"copyLink":       "Kopiuj łącze",
 		},
 	})
 	textviewlocales.Supply("pt-BR", textviewlocales.Translation{
@@ -1902,6 +2144,8 @@ func init() {
 			"alertImportant": "Importante",
 			"alertWarning":   "Aviso",
 			"alertCaution":   "Cuidado",
+			"openLink":       "Abrir Link",
+			"copyLink":       "Copiar Link",
 		},
 	})
 	textviewlocales.Supply("ru", textviewlocales.Translation{
@@ -1911,6 +2155,8 @@ func init() {
 			"alertImportant": "Важно",
 			"alertWarning":   "Предупреждение",
 			"alertCaution":   "Осторожно",
+			"openLink":       "Открыть ссылку",
+			"copyLink":       "Скопировать ссылку",
 		},
 	})
 	textviewlocales.Supply("th", textviewlocales.Translation{
@@ -1920,6 +2166,8 @@ func init() {
 			"alertImportant": "สำคัญ",
 			"alertWarning":   "คำเตือน",
 			"alertCaution":   "ข้อควรระวัง",
+			"openLink":       "เปิดลิงก์",
+			"copyLink":       "คัดลอกลิงก์",
 		},
 	})
 	textviewlocales.Supply("tr", textviewlocales.Translation{
@@ -1929,6 +2177,8 @@ func init() {
 			"alertImportant": "Önemli",
 			"alertWarning":   "Uyarı",
 			"alertCaution":   "Dikkat",
+			"openLink":       "Bağlantıyı Aç",
+			"copyLink":       "Bağlantıyı Kopyala",
 		},
 	})
 	textviewlocales.Supply("vi", textviewlocales.Translation{
@@ -1938,6 +2188,8 @@ func init() {
 			"alertImportant": "Quan trọng",
 			"alertWarning":   "Cảnh báo",
 			"alertCaution":   "Thận trọng",
+			"openLink":       "Mở liên kết",
+			"copyLink":       "Sao chép liên kết",
 		},
 	})
 	textviewlocales.Supply("zh-Hant", textviewlocales.Translation{
@@ -2035,6 +2287,21 @@ func init() {
 			"keyPageUp":                      "Bild auf",
 			"keyPageDown":                    "Bild ab",
 			"keySpace":                       "Leertaste",
+			"guidePickerCopy":                "App-Pfad kopieren",
+			"guidePickerCopied":              "Kopiert",
+			"guidePickerFailed":              "Kopieren fehlgeschlagen",
+			"guidePickerPaste":               "Drück im Auswahlfenster ⇧⌘G und setz den Pfad ein.",
+			"permissionSystemAndAppProtectionOverride": "Umgehen von Schutzfunktionen für System und Apps",
+			"file":                 "Ablage",
+			"view":                 "Darstellung",
+			"speech":               "Sprachausgabe",
+			"roleTabPanel":         "Tabbereich",
+			"stateCurrent":         "aktuell",
+			"stateCurrentPage":     "aktuelle Seite",
+			"stateCurrentStep":     "aktueller Schritt",
+			"stateCurrentLocation": "aktueller Ort",
+			"stateCurrentDate":     "aktuelles Datum",
+			"stateCurrentTime":     "aktuelle Uhrzeit",
 		},
 		AboutApp: func(app string) string {
 			return "Über " + app
@@ -2053,6 +2320,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "Ebene " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Klick in „Umgehen von Schutzfunktionen für System und Apps“ auf „+“. Wähle " + app + " unter „Zuletzt angefordert“ oder klick auf „App auswählen …“."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Aktiviere " + app + " unter „App-Verwaltung“. Fehlt die App, klick auf „+“, um sie hinzuzufügen."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Aktiviere " + app + " unter „Bluetooth“. Fehlt die App, klick auf „+“, um sie hinzuzufügen."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Aktiviere " + app + " unter „Entwicklertools“. Fehlt die App, klick auf „+“, um sie hinzuzufügen."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Öffne bei Bedarf „Festplattenvollzugriff“. Wähle " + app + " aus oder klick auf „+“, um die App hinzuzufügen."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Aktiviere " + app + " unter „Eingabeüberwachung“. Fehlt die App, klick auf „+“, um sie hinzuzufügen."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Aktiviere " + app + " unter „Medien & Apple Music“. Fehlt die App, klick auf „+“, um sie hinzuzufügen."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Aktiviere " + app + " für die Bildschirmaufnahme in der oberen Liste. Mit dem oberen „+“ fügst du die App hinzu."
 		},
 	})
 	desktoplocales.Supply("es", desktoplocales.Translation{
@@ -2141,6 +2432,21 @@ func init() {
 			"keyPageUp":                      "RePág",
 			"keyPageDown":                    "AvPág",
 			"keySpace":                       "Espacio",
+			"guidePickerCopy":                "Copiar ruta de la app",
+			"guidePickerCopied":              "Copiada",
+			"guidePickerFailed":              "Error al copiar",
+			"guidePickerPaste":               "En el selector, pulsa ⇧⌘G y pega la ruta.",
+			"permissionSystemAndAppProtectionOverride": "Anulación de las protecciones del sistema y las apps",
+			"file":                 "Archivo",
+			"view":                 "Visualización",
+			"speech":               "Habla",
+			"roleTabPanel":         "panel de pestaña",
+			"stateCurrent":         "actual",
+			"stateCurrentPage":     "página actual",
+			"stateCurrentStep":     "paso actual",
+			"stateCurrentLocation": "ubicación actual",
+			"stateCurrentDate":     "fecha actual",
+			"stateCurrentTime":     "hora actual",
 		},
 		AboutApp: func(app string) string {
 			return "Acerca de " + app
@@ -2159,6 +2465,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "nivel " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "En «Anulación de las protecciones del sistema y las apps», haz clic en «+». Selecciona " + app + " en «Solicitudes recientes» o haz clic en «Seleccionar app…»."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Activa " + app + " en «Gestión de apps». Si no aparece, haz clic en «+» para añadirla."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Activa " + app + " en «Bluetooth». Si no aparece, haz clic en «+» para añadirla."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Activa " + app + " en «Herramientas de desarrollo». Si no aparece, haz clic en «+» para añadirla."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Abre «Acceso total al disco» si hace falta. Selecciona " + app + " o haz clic en «+» para añadirla."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Activa " + app + " en «Monitorización de entrada». Si no aparece, haz clic en «+» para añadirla."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Activa " + app + " en «Contenido multimedia y Apple Music». Si no aparece, haz clic en «+» para añadirla."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Para grabar la pantalla, activa " + app + " en la lista superior. Usa el «+» superior para añadirla."
 		},
 	})
 	desktoplocales.Supply("fr", desktoplocales.Translation{
@@ -2247,6 +2577,21 @@ func init() {
 			"keyPageUp":                      "Pg préc",
 			"keyPageDown":                    "Pg suiv",
 			"keySpace":                       "Espace",
+			"guidePickerCopy":                "Copier le chemin de l’app",
+			"guidePickerCopied":              "Copié",
+			"guidePickerFailed":              "Échec de la copie",
+			"guidePickerPaste":               "Dans le sélecteur, appuyez sur ⇧⌘G et collez le chemin.",
+			"permissionSystemAndAppProtectionOverride": "Ignorer les protections du système et des apps",
+			"file":                 "Fichier",
+			"view":                 "Présentation",
+			"speech":               "Parole",
+			"roleTabPanel":         "panneau d’onglet",
+			"stateCurrent":         "actuel",
+			"stateCurrentPage":     "page actuelle",
+			"stateCurrentStep":     "étape actuelle",
+			"stateCurrentLocation": "emplacement actuel",
+			"stateCurrentDate":     "date actuelle",
+			"stateCurrentTime":     "heure actuelle",
 		},
 		AboutApp: func(app string) string {
 			return "À propos de " + app
@@ -2265,6 +2610,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "niveau " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Dans « Ignorer les protections du système et des apps », cliquez sur « + ». Sélectionnez " + app + " sous « Demande récente » ou cliquez sur « Choisir une app… »."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Activez " + app + " dans « Gestion des apps ». Si l’app n’y est pas, cliquez sur « + » pour l’ajouter."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Activez " + app + " dans « Bluetooth ». Si l’app n’y est pas, cliquez sur « + » pour l’ajouter."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Activez " + app + " dans « Outils de développement ». Si l’app n’y est pas, cliquez sur « + » pour l’ajouter."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Ouvrez « Accès complet au disque » si nécessaire. Sélectionnez " + app + " ou cliquez sur « + » pour l’ajouter."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Activez " + app + " dans « Surveillance de l’entrée ». Si l’app n’y est pas, cliquez sur « + » pour l’ajouter."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Activez " + app + " dans « Médias et Apple Music ». Si l’app n’y est pas, cliquez sur « + » pour l’ajouter."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Pour enregistrer l’écran, activez " + app + " dans la liste du haut. Utilisez le « + » du haut pour l’ajouter."
 		},
 	})
 	desktoplocales.Supply("id", desktoplocales.Translation{
@@ -2353,6 +2722,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "Spasi",
+			"guidePickerCopy":                "Salin Jalur App",
+			"guidePickerCopied":              "Disalin",
+			"guidePickerFailed":              "Gagal Menyalin",
+			"guidePickerPaste":               "Di jendela pemilih, tekan ⇧⌘G lalu tempel.",
+			"permissionSystemAndAppProtectionOverride": "Pengabaian Perlindungan Sistem & App",
+			"file":                 "File",
+			"view":                 "Lihat",
+			"speech":               "Ucapan",
+			"roleTabPanel":         "panel tab",
+			"stateCurrent":         "saat ini",
+			"stateCurrentPage":     "halaman saat ini",
+			"stateCurrentStep":     "langkah saat ini",
+			"stateCurrentLocation": "lokasi saat ini",
+			"stateCurrentDate":     "tanggal saat ini",
+			"stateCurrentTime":     "waktu saat ini",
 		},
 		AboutApp: func(app string) string {
 			return "Tentang " + app
@@ -2371,6 +2755,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "tingkat " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Di “Pengabaian Perlindungan Sistem & App”, klik +. Pilih " + app + " di bawah “Baru Diminta” atau klik “Pilih App…”."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Aktifkan " + app + " di “Manajemen App”. Jika tidak ada, klik + untuk menambahkannya."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Aktifkan " + app + " di “Bluetooth”. Jika tidak ada, klik + untuk menambahkannya."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Aktifkan " + app + " di “Alat Pengembang”. Jika tidak ada, klik + untuk menambahkannya."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Buka “Akses Disk Penuh” jika perlu. Pilih " + app + " atau klik + untuk menambahkannya."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Aktifkan " + app + " di “Pemantauan Input”. Jika tidak ada, klik + untuk menambahkannya."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Aktifkan " + app + " di “Media & Apple Music”. Jika tidak ada, klik + untuk menambahkannya."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Untuk merekam layar, aktifkan " + app + " di daftar atas. Gunakan + di bagian atas untuk menambahkannya."
 		},
 	})
 	desktoplocales.Supply("it", desktoplocales.Translation{
@@ -2459,6 +2867,21 @@ func init() {
 			"keyPageUp":                      "PagSu",
 			"keyPageDown":                    "PagGiù",
 			"keySpace":                       "Spazio",
+			"guidePickerCopy":                "Copia percorso app",
+			"guidePickerCopied":              "Copiato",
+			"guidePickerFailed":              "Copia non riuscita",
+			"guidePickerPaste":               "Nella finestra di selezione, premi ⇧⌘G e incolla.",
+			"permissionSystemAndAppProtectionOverride": "Ignora protezioni di sistema e app",
+			"file":                 "File",
+			"view":                 "Vista",
+			"speech":               "Voce",
+			"roleTabPanel":         "pannello",
+			"stateCurrent":         "attuale",
+			"stateCurrentPage":     "pagina attuale",
+			"stateCurrentStep":     "passaggio attuale",
+			"stateCurrentLocation": "posizione attuale",
+			"stateCurrentDate":     "data attuale",
+			"stateCurrentTime":     "ora attuale",
 		},
 		AboutApp: func(app string) string {
 			return "Informazioni su " + app
@@ -2477,6 +2900,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "livello " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "In “Ignora protezioni di sistema e app”, fai clic su +. Seleziona " + app + " in “Richieste recenti” o fai clic su “Scegli app…”."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Attiva " + app + " in “Gestione app”. Se non c’è, fai clic su + per aggiungerla."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Attiva " + app + " in “Bluetooth”. Se non c’è, fai clic su + per aggiungerla."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Attiva " + app + " in “Strumenti di sviluppo”. Se non c’è, fai clic su + per aggiungerla."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Apri “Accesso completo al disco” se necessario. Seleziona " + app + " o fai clic su + per aggiungerla."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Attiva " + app + " in “Monitoraggio input”. Se non c’è, fai clic su + per aggiungerla."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Attiva " + app + " in “Media e Apple Music”. Se non c’è, fai clic su + per aggiungerla."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Per registrare lo schermo, attiva " + app + " nell’elenco in alto. Usa il + in alto per aggiungerla."
 		},
 	})
 	desktoplocales.Supply("ja", desktoplocales.Translation{
@@ -2658,6 +3105,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "스페이스",
+			"guidePickerCopy":                "앱 경로 복사",
+			"guidePickerCopied":              "복사됨",
+			"guidePickerFailed":              "복사 실패",
+			"guidePickerPaste":               "선택 창에서 ⇧⌘G를 누르고 붙여넣으세요.",
+			"permissionSystemAndAppProtectionOverride": "시스템 및 앱 보호 기능 오버라이드",
+			"file":                 "파일",
+			"view":                 "보기",
+			"speech":               "말하기",
+			"roleTabPanel":         "탭 패널",
+			"stateCurrent":         "현재",
+			"stateCurrentPage":     "현재 페이지",
+			"stateCurrentStep":     "현재 단계",
+			"stateCurrentLocation": "현재 위치",
+			"stateCurrentDate":     "현재 날짜",
+			"stateCurrentTime":     "현재 시간",
 		},
 		AboutApp: func(app string) string {
 			return app + "에 관하여"
@@ -2676,6 +3138,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "수준 " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "‘시스템 및 앱 보호 기능 오버라이드’에서 +를 클릭하세요. ‘최근 요청’에서 " + app + " 앱을 선택하거나 ‘앱 선택…’을 클릭하세요."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "‘앱 관리’에서 " + app + " 앱을 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "‘Bluetooth’에서 " + app + " 앱을 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "‘개발자 도구’에서 " + app + " 앱을 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "필요하면 ‘전체 디스크 접근 권한’을 여세요. " + app + " 앱을 선택하거나 +를 클릭하여 추가하세요."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "‘입력 모니터링’에서 " + app + " 앱을 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "‘미디어 및 Apple Music’에서 " + app + " 앱을 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "화면을 기록하려면 위쪽 목록에서 " + app + " 앱을 켜세요. 목록에 없으면 위쪽 +로 추가하세요."
 		},
 	})
 	desktoplocales.Supply("pl", desktoplocales.Translation{
@@ -2764,6 +3250,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "Spacja",
+			"guidePickerCopy":                "Kopiuj ścieżkę aplikacji",
+			"guidePickerCopied":              "Skopiowano",
+			"guidePickerFailed":              "Nie udało się skopiować",
+			"guidePickerPaste":               "W oknie wyboru naciśnij ⇧⌘G i wklej ścieżkę.",
+			"permissionSystemAndAppProtectionOverride": "Obejście ochrony systemowej i aplikacji",
+			"file":                 "Plik",
+			"view":                 "Widok",
+			"speech":               "Mowa",
+			"roleTabPanel":         "panel karty",
+			"stateCurrent":         "bieżące",
+			"stateCurrentPage":     "bieżąca strona",
+			"stateCurrentStep":     "bieżący krok",
+			"stateCurrentLocation": "bieżące miejsce",
+			"stateCurrentDate":     "bieżąca data",
+			"stateCurrentTime":     "bieżąca godzina",
 		},
 		AboutApp: func(app string) string {
 			return app + " – informacje"
@@ -2782,6 +3283,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "poziom " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "W panelu „Obejście ochrony systemowej i aplikacji” kliknij +. Wybierz " + app + " w „Ostatnie prośby” lub kliknij „Wybierz aplikację…”."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Włącz " + app + " w panelu „Zarządzanie aplikacjami”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Włącz " + app + " w panelu „Bluetooth”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Włącz " + app + " w panelu „Narzędzia deweloperskie”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "W razie potrzeby otwórz „Pełny dostęp do dysku”. Wybierz " + app + " lub kliknij +, aby dodać aplikację."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Włącz " + app + " w panelu „Monitorowanie wprowadzania”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Włącz " + app + " w panelu „Multimedia i Apple Music”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Aby nagrywać ekran, włącz " + app + " na górnej liście. Użyj górnego +, aby dodać aplikację."
 		},
 	})
 	desktoplocales.Supply("pt-BR", desktoplocales.Translation{
@@ -2870,6 +3395,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "Espaço",
+			"guidePickerCopy":                "Copiar Caminho do App",
+			"guidePickerCopied":              "Copiado",
+			"guidePickerFailed":              "Falha ao Copiar",
+			"guidePickerPaste":               "No seletor, pressione ⇧⌘G e cole.",
+			"permissionSystemAndAppProtectionOverride": "Ignorar Proteção do Sistema e dos Apps",
+			"file":                 "Arquivo",
+			"view":                 "Visualizar",
+			"speech":               "Fala",
+			"roleTabPanel":         "painel da aba",
+			"stateCurrent":         "atual",
+			"stateCurrentPage":     "página atual",
+			"stateCurrentStep":     "etapa atual",
+			"stateCurrentLocation": "local atual",
+			"stateCurrentDate":     "data atual",
+			"stateCurrentTime":     "hora atual",
 		},
 		AboutApp: func(app string) string {
 			return "Sobre " + app
@@ -2888,6 +3428,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "nível " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Em “Ignorar Proteção do Sistema e dos Apps”, clique em +. Selecione " + app + " em “Solicitações recentes” ou clique em “Escolher App…”."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Ative " + app + " em “Gerenciamento de Apps”. Se não estiver na lista, clique em + para adicionar."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Ative " + app + " em “Bluetooth”. Se não estiver na lista, clique em + para adicionar."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Ative " + app + " em “Ferramentas de Desenvolvedor”. Se não estiver na lista, clique em + para adicionar."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Abra “Acesso Total ao Disco” se necessário. Selecione " + app + " ou clique em + para adicionar."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Ative " + app + " em “Monitoramento de Entrada”. Se não estiver na lista, clique em + para adicionar."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Ative " + app + " em “Mídia e Apple Music”. Se não estiver na lista, clique em + para adicionar."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Para gravar a tela, ative " + app + " na lista superior. Use o + superior para adicionar."
 		},
 	})
 	desktoplocales.Supply("ru", desktoplocales.Translation{
@@ -2976,6 +3540,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "Пробел",
+			"guidePickerCopy":                "Скопировать путь к приложению",
+			"guidePickerCopied":              "Скопировано",
+			"guidePickerFailed":              "Не удалось скопировать",
+			"guidePickerPaste":               "В окне выбора нажмите ⇧⌘G и вставьте путь.",
+			"permissionSystemAndAppProtectionOverride": "Обход защиты системы и приложений",
+			"file":                 "Файл",
+			"view":                 "Вид",
+			"speech":               "Речь",
+			"roleTabPanel":         "панель вкладки",
+			"stateCurrent":         "текущий элемент",
+			"stateCurrentPage":     "текущая страница",
+			"stateCurrentStep":     "текущий шаг",
+			"stateCurrentLocation": "текущее место",
+			"stateCurrentDate":     "текущая дата",
+			"stateCurrentTime":     "текущее время",
 		},
 		AboutApp: func(app string) string {
 			return "О программе " + app
@@ -2994,6 +3573,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "уровень " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "В разделе «Обход защиты системы и приложений» нажмите «+». Выберите " + app + " в списке «Недавно запрошено» или нажмите «Выбрать приложение…»."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Включите " + app + " в разделе «Управление приложениями». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Включите " + app + " в разделе «Bluetooth». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Включите " + app + " в разделе «Инструменты разработчика». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "При необходимости откройте «Доступ ко всему диску». Выберите " + app + " или нажмите «+», чтобы добавить приложение."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Включите " + app + " в разделе «Мониторинг ввода». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Включите " + app + " в разделе «Медиа и Apple Music». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Чтобы записывать экран, включите " + app + " в верхнем списке. Добавить приложение можно верхней кнопкой «+»."
 		},
 	})
 	desktoplocales.Supply("th", desktoplocales.Translation{
@@ -3082,6 +3685,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "เว้นวรรค",
+			"guidePickerCopy":                "คัดลอกเส้นทางแอป",
+			"guidePickerCopied":              "คัดลอกแล้ว",
+			"guidePickerFailed":              "คัดลอกไม่สำเร็จ",
+			"guidePickerPaste":               "ในหน้าต่างเลือก ให้กด ⇧⌘G แล้ววาง",
+			"permissionSystemAndAppProtectionOverride": "การแทนที่การปกป้องของระบบและแอป",
+			"file":                 "ไฟล์",
+			"view":                 "มุมมอง",
+			"speech":               "คำพูด",
+			"roleTabPanel":         "แผงแท็บ",
+			"stateCurrent":         "ปัจจุบัน",
+			"stateCurrentPage":     "หน้าปัจจุบัน",
+			"stateCurrentStep":     "ขั้นตอนปัจจุบัน",
+			"stateCurrentLocation": "ตำแหน่งปัจจุบัน",
+			"stateCurrentDate":     "วันที่ปัจจุบัน",
+			"stateCurrentTime":     "เวลาปัจจุบัน",
 		},
 		AboutApp: func(app string) string {
 			return "เกี่ยวกับ " + app
@@ -3100,6 +3718,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "ระดับ " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "ใน “การแทนที่การปกป้องของระบบและแอป” ให้คลิก + แล้วเลือก " + app + " ใต้ “คำขอล่าสุด” หรือคลิก “เลือกแอป…”"
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "เปิด " + app + " ใน “การจัดการแอป” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "เปิด " + app + " ใน “บลูทูธ” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "เปิด " + app + " ใน “เครื่องมือนักพัฒนา” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "เปิด “การเข้าถึงดิสก์เต็มรูปแบบ” หากจำเป็น แล้วเลือก " + app + " หรือคลิก + เพื่อเพิ่ม"
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "เปิด " + app + " ใน “การตรวจสอบการป้อนข้อมูล” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "เปิด " + app + " ใน “สื่อและ Apple Music” หากไม่มีในรายการ ให้คลิก + เพื่อเพิ่ม"
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "หากต้องการบันทึกหน้าจอ ให้เปิด " + app + " ในรายการด้านบน ใช้ + ด้านบนเพื่อเพิ่ม"
 		},
 	})
 	desktoplocales.Supply("tr", desktoplocales.Translation{
@@ -3188,6 +3830,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "Boşluk",
+			"guidePickerCopy":                "Uygulama Yolunu Kopyala",
+			"guidePickerCopied":              "Kopyalandı",
+			"guidePickerFailed":              "Kopyalanamadı",
+			"guidePickerPaste":               "Seçim penceresinde ⇧⌘G tuşlarına basıp yapıştırın.",
+			"permissionSystemAndAppProtectionOverride": "Sistem ve Uygulama Korumasını Geçersiz Kılma",
+			"file":                 "Dosya",
+			"view":                 "Görüntü",
+			"speech":               "Konuşma",
+			"roleTabPanel":         "sekme paneli",
+			"stateCurrent":         "geçerli",
+			"stateCurrentPage":     "geçerli sayfa",
+			"stateCurrentStep":     "geçerli adım",
+			"stateCurrentLocation": "geçerli konum",
+			"stateCurrentDate":     "geçerli tarih",
+			"stateCurrentTime":     "geçerli saat",
 		},
 		AboutApp: func(app string) string {
 			return app + " Hakkında"
@@ -3206,6 +3863,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "düzey " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "“Sistem ve Uygulama Korumasını Geçersiz Kılma” bölümünde + düğmesini tıklayın. “Son İsteyenler” altında " + app + " uygulamasını seçin veya “Uygulama Seç…” seçeneğini tıklayın."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "“Uygulama Yönetimi” bölümünde " + app + " uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "“Bluetooth” bölümünde " + app + " uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "“Geliştirici Araçları” bölümünde " + app + " uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Gerekirse “Tam Disk Erişimi” bölümünü açın. " + app + " uygulamasını seçin veya eklemek için + düğmesini tıklayın."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "“Girdi İzleme” bölümünde " + app + " uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "“Medya ve Apple Music” bölümünde " + app + " uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Ekran kaydı için üstteki listede " + app + " uygulamasını açın. Eklemek için üstteki + düğmesini kullanın."
 		},
 	})
 	desktoplocales.Supply("vi", desktoplocales.Translation{
@@ -3294,6 +3975,21 @@ func init() {
 			"keyPageUp":                      "PgUp",
 			"keyPageDown":                    "PgDn",
 			"keySpace":                       "Dấu cách",
+			"guidePickerCopy":                "Sao chép đường dẫn ứng dụng",
+			"guidePickerCopied":              "Đã sao chép",
+			"guidePickerFailed":              "Không sao chép được",
+			"guidePickerPaste":               "Trong cửa sổ chọn, nhấn ⇧⌘G rồi dán.",
+			"permissionSystemAndAppProtectionOverride": "Ghi đè biện pháp bảo vệ hệ thống & ứng dụng",
+			"file":                 "Tệp",
+			"view":                 "Xem",
+			"speech":               "Giọng nói",
+			"roleTabPanel":         "bảng thẻ",
+			"stateCurrent":         "hiện tại",
+			"stateCurrentPage":     "trang hiện tại",
+			"stateCurrentStep":     "bước hiện tại",
+			"stateCurrentLocation": "vị trí hiện tại",
+			"stateCurrentDate":     "ngày hiện tại",
+			"stateCurrentTime":     "giờ hiện tại",
 		},
 		AboutApp: func(app string) string {
 			return "Giới thiệu về " + app
@@ -3312,6 +4008,30 @@ func init() {
 		},
 		StateLevel: func(level string) string {
 			return "cấp " + level
+		},
+		GuidePickerAccessibility: func(app string) string {
+			return "Trong “Ghi đè biện pháp bảo vệ hệ thống & ứng dụng”, bấm +. Chọn " + app + " trong “Đã yêu cầu gần đây” hoặc bấm “Chọn ứng dụng…”."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "Bật " + app + " trong “Quản lý ứng dụng”. Nếu không có trong danh sách, bấm + để thêm."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Bật " + app + " trong “Bluetooth”. Nếu không có trong danh sách, bấm + để thêm."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "Bật " + app + " trong “Công cụ dành cho nhà phát triển”. Nếu không có trong danh sách, bấm + để thêm."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "Mở “Toàn quyền truy cập ổ đĩa” nếu cần. Chọn " + app + " hoặc bấm + để thêm."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "Bật " + app + " trong “Giám sát đầu vào”. Nếu không có trong danh sách, bấm + để thêm."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "Bật " + app + " trong “Phương tiện & Apple Music”. Nếu không có trong danh sách, bấm + để thêm."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "Để ghi màn hình, bật " + app + " trong danh sách phía trên. Dùng dấu + phía trên để thêm."
 		},
 	})
 	desktoplocales.Supply("zh-Hant", desktoplocales.Translation{
@@ -3409,10 +4129,11 @@ func init() {
 	})
 	mobilelocales.Supply("de", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Neu",
-			"shareTooLarge": "Das ist zu viel auf einmal. Teile weniger oder kleinere Objekte.",
-			"shareDone":     "Fertig",
-			"shareCancel":   "Abbrechen",
+			"tabBadgeNew":    "Neu",
+			"shareTooLarge":  "Das ist zu viel auf einmal. Teile weniger oder kleinere Objekte.",
+			"shareDone":      "Fertig",
+			"shareCancel":    "Abbrechen",
+			"headerBadgeNew": "Neue Einträge",
 		},
 		ShareSaved: func(app string) string {
 			return "Gespeichert. Öffne " + app + ", um fortzufahren."
@@ -3423,10 +4144,11 @@ func init() {
 	})
 	mobilelocales.Supply("es", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Nuevo",
-			"shareTooLarge": "Es demasiado para compartir de una vez. Comparte menos elementos o más pequeños.",
-			"shareDone":     "Listo",
-			"shareCancel":   "Cancelar",
+			"tabBadgeNew":    "Nuevo",
+			"shareTooLarge":  "Es demasiado para compartir de una vez. Comparte menos elementos o más pequeños.",
+			"shareDone":      "Listo",
+			"shareCancel":    "Cancelar",
+			"headerBadgeNew": "Elementos nuevos",
 		},
 		ShareSaved: func(app string) string {
 			return "Guardado. Abre " + app + " para continuar."
@@ -3437,10 +4159,11 @@ func init() {
 	})
 	mobilelocales.Supply("fr", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Nouveau",
-			"shareTooLarge": "C’est trop à partager en une fois. Partagez moins d’éléments ou des éléments plus petits.",
-			"shareDone":     "OK",
-			"shareCancel":   "Annuler",
+			"tabBadgeNew":    "Nouveau",
+			"shareTooLarge":  "C’est trop à partager en une fois. Partagez moins d’éléments ou des éléments plus petits.",
+			"shareDone":      "OK",
+			"shareCancel":    "Annuler",
+			"headerBadgeNew": "Nouveaux éléments",
 		},
 		ShareSaved: func(app string) string {
 			return "Sauvegardé. Ouvrez " + app + " pour continuer."
@@ -3451,10 +4174,11 @@ func init() {
 	})
 	mobilelocales.Supply("id", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Baru",
-			"shareTooLarge": "Terlalu banyak untuk dibagikan sekaligus. Bagikan lebih sedikit item atau item yang lebih kecil.",
-			"shareDone":     "Selesai",
-			"shareCancel":   "Batal",
+			"tabBadgeNew":    "Baru",
+			"shareTooLarge":  "Terlalu banyak untuk dibagikan sekaligus. Bagikan lebih sedikit item atau item yang lebih kecil.",
+			"shareDone":      "Selesai",
+			"shareCancel":    "Batal",
+			"headerBadgeNew": "Item baru",
 		},
 		ShareSaved: func(app string) string {
 			return "Tersimpan. Buka " + app + " untuk melanjutkan."
@@ -3465,10 +4189,11 @@ func init() {
 	})
 	mobilelocales.Supply("it", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Nuovo",
-			"shareTooLarge": "È troppo da condividere in una volta. Condividi meno elementi o elementi più piccoli.",
-			"shareDone":     "Fine",
-			"shareCancel":   "Annulla",
+			"tabBadgeNew":    "Nuovo",
+			"shareTooLarge":  "È troppo da condividere in una volta. Condividi meno elementi o elementi più piccoli.",
+			"shareDone":      "Fine",
+			"shareCancel":    "Annulla",
+			"headerBadgeNew": "Nuovi elementi",
 		},
 		ShareSaved: func(app string) string {
 			return "Salvato. Apri " + app + " per continuare."
@@ -3493,10 +4218,11 @@ func init() {
 	})
 	mobilelocales.Supply("ko", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "새 항목 있음",
-			"shareTooLarge": "한 번에 공유하기에는 너무 많습니다. 더 적거나 작은 항목을 공유하세요.",
-			"shareDone":     "완료",
-			"shareCancel":   "취소",
+			"tabBadgeNew":    "새 항목 있음",
+			"shareTooLarge":  "한 번에 공유하기에는 너무 많습니다. 더 적거나 작은 항목을 공유하세요.",
+			"shareDone":      "완료",
+			"shareCancel":    "취소",
+			"headerBadgeNew": "새 항목",
 		},
 		ShareSaved: func(app string) string {
 			return "저장했습니다. 계속하려면 " + app + " 앱을 여세요."
@@ -3507,10 +4233,11 @@ func init() {
 	})
 	mobilelocales.Supply("pl", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Nowe",
-			"shareTooLarge": "To za dużo naraz. Udostępnij mniej elementów albo mniejsze.",
-			"shareDone":     "Gotowe",
-			"shareCancel":   "Anuluj",
+			"tabBadgeNew":    "Nowe",
+			"shareTooLarge":  "To za dużo naraz. Udostępnij mniej elementów albo mniejsze.",
+			"shareDone":      "Gotowe",
+			"shareCancel":    "Anuluj",
+			"headerBadgeNew": "Nowe elementy",
 		},
 		ShareSaved: func(app string) string {
 			return "Zapisano. Otwórz " + app + ", by kontynuować."
@@ -3521,10 +4248,11 @@ func init() {
 	})
 	mobilelocales.Supply("pt-BR", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Novo",
-			"shareTooLarge": "É coisa demais para compartilhar de uma vez. Compartilhe menos itens ou itens menores.",
-			"shareDone":     "Concluído",
-			"shareCancel":   "Cancelar",
+			"tabBadgeNew":    "Novo",
+			"shareTooLarge":  "É coisa demais para compartilhar de uma vez. Compartilhe menos itens ou itens menores.",
+			"shareDone":      "Concluído",
+			"shareCancel":    "Cancelar",
+			"headerBadgeNew": "Novos itens",
 		},
 		ShareSaved: func(app string) string {
 			return "Salvo. Abra " + app + " para continuar."
@@ -3535,10 +4263,11 @@ func init() {
 	})
 	mobilelocales.Supply("ru", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Новое",
-			"shareTooLarge": "Слишком много для одного раза. Поделитесь меньшим числом объектов или объектами поменьше.",
-			"shareDone":     "Готово",
-			"shareCancel":   "Отменить",
+			"tabBadgeNew":    "Новое",
+			"shareTooLarge":  "Слишком много для одного раза. Поделитесь меньшим числом объектов или объектами поменьше.",
+			"shareDone":      "Готово",
+			"shareCancel":    "Отменить",
+			"headerBadgeNew": "Новые элементы",
 		},
 		ShareSaved: func(app string) string {
 			return "Сохранено. Откройте " + app + ", чтобы продолжить."
@@ -3549,10 +4278,11 @@ func init() {
 	})
 	mobilelocales.Supply("th", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "ใหม่",
-			"shareTooLarge": "แชร์พร้อมกันมากเกินไป ลองแชร์ให้น้อยลงหรือใช้รายการที่เล็กลง",
-			"shareDone":     "เสร็จสิ้น",
-			"shareCancel":   "ยกเลิก",
+			"tabBadgeNew":    "ใหม่",
+			"shareTooLarge":  "แชร์พร้อมกันมากเกินไป ลองแชร์ให้น้อยลงหรือใช้รายการที่เล็กลง",
+			"shareDone":      "เสร็จสิ้น",
+			"shareCancel":    "ยกเลิก",
+			"headerBadgeNew": "รายการใหม่",
 		},
 		ShareSaved: func(app string) string {
 			return "บันทึกแล้ว เปิด " + app + " เพื่อดำเนินการต่อ"
@@ -3563,10 +4293,11 @@ func init() {
 	})
 	mobilelocales.Supply("tr", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Yeni",
-			"shareTooLarge": "Bir kerede paylaşmak için çok fazla. Daha az veya daha küçük öğe paylaşın.",
-			"shareDone":     "Bitti",
-			"shareCancel":   "Vazgeç",
+			"tabBadgeNew":    "Yeni",
+			"shareTooLarge":  "Bir kerede paylaşmak için çok fazla. Daha az veya daha küçük öğe paylaşın.",
+			"shareDone":      "Bitti",
+			"shareCancel":    "Vazgeç",
+			"headerBadgeNew": "Yeni öğeler",
 		},
 		ShareSaved: func(app string) string {
 			return "Kaydedildi. Devam etmek için " + app + " uygulamasını açın."
@@ -3577,10 +4308,11 @@ func init() {
 	})
 	mobilelocales.Supply("vi", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "Mới",
-			"shareTooLarge": "Nội dung quá nhiều để chia sẻ một lần. Hãy chia sẻ ít mục hơn hoặc mục nhỏ hơn.",
-			"shareDone":     "Xong",
-			"shareCancel":   "Hủy",
+			"tabBadgeNew":    "Mới",
+			"shareTooLarge":  "Nội dung quá nhiều để chia sẻ một lần. Hãy chia sẻ ít mục hơn hoặc mục nhỏ hơn.",
+			"shareDone":      "Xong",
+			"shareCancel":    "Hủy",
+			"headerBadgeNew": "Mục mới",
 		},
 		ShareSaved: func(app string) string {
 			return "Đã lưu. Mở " + app + " để tiếp tục."
@@ -4529,245 +5261,2597 @@ var keyOfText = [numTexts]string{
 	"noticesNone",
 }
 
-// textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts("ReelCancelRecordEscSpaceAspect ratioFreeCopiedUndoHEVC isn't available on this computer, so Reel records in H.264The recording stopped unexpectedly. What was recorded is kept.The system didn't allow Reel to record the screen.There is no display to record.Reel can't record because it found no video encoder on this system.OKChoose what to recordDrag anywhere for a new selectionDrag inside to move · drag corners to resizeRatio locks the shapeMove the pointer to highlight a window, click to recordClick a screen to choose it, or press SpaceRecording · RegionRecording · ScreenStart nowRecording optionsCountdownCountdown: offShow PointerPointer: shownPointer: hiddenChoose a RegionDrag to choose a regionFrozen screen to choose a region onReel · StartingReel · StoppingReel · ExportingStop recordingExportingSettings…Quit ReelStopRestartDiscardRecord RegionRecord ScreenRecord WindowOpen Last RecordingReel quick panelStart RecordingWhat to recordScreenWindowRegionRecentNo recordings yetCopy fileSettingsQuitJust nowYesterdayReel SettingsGeneralLanguageSystemVideoFrame rateCountdownOffVideo codecWhile recordingShow pointerInclude the pointer in recordingsHighlight clicksA ring appears where you clickNot available on this systemShortcutStart / stop recordingMark a zoomWhile recording, zoom in on the pointerType a shortcutNoneNo shortcutRemove shortcutAnother app uses this shortcutZoomAuto-zoom on clicksZoom in where you click in new recordingsZoom levelSavingSave toDefaultChoose…Save Recordings ToChooseDefault formatGIF frame rateGIF sizeAboutAcknowledgementsOpen source software Reel usesShowRecording titlePreviewTimelineTrim startTrim endDrag the handles to trim · click the track to seekFormatDiscardSave As…CopySaveExportingRecording discardedCopied — paste anywhereThe preview needs GStreamer's H.264 decoder: install gst-libav (gstreamer1.0-libav on Debian and Ubuntu). Saving and exporting still work.Zoom trackZoom startZoom endRemove zoomZoom removedAdd zoom at playheadRecording controlsStop and saveCollapseShow recording controlsMove recording controlsStarting recordingStopping recordingRecordingZoom markedWelcome to ReelWelcomeScreen RecordingShortcutGrant one permission and you're ready to record.Get startedReel recording a region of a windowAllow screen recordingTurn on Reel in System Settings › Privacy & Security › Screen Recording, then reopen Reel.Open System SettingsI've turned it onTurned onRestart ReelWaiting for you to turn it on in System Settings…Reel can record the screenmacOS applies it once Reel reopens.Meeting appBrowserRemember this shortcutPress it in any app to start a region recording.No shortcut is set.Change shortcutBackNextFinish and recordReel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases.This build of Reel lists no third-party notices.",
-	[]uint16{
-		4, 6, 6, 3, 5, 12, 4, 6, 4, 63, 62, 50, 30, 67, 2, 21,
-		33, 45, 21, 55, 43, 19, 19, 9, 17, 9, 14, 12, 14, 15, 15, 23,
-		35, 16, 16, 17, 14, 9, 11, 9, 4, 7, 7, 13, 13, 13, 19, 16,
-		15, 14, 6, 6, 6, 6, 17, 9, 8, 4, 8, 9, 13, 7, 8, 6,
-		5, 10, 9, 3, 11, 15, 12, 33, 16, 30, 28, 8, 22, 11, 39, 15,
-		4, 11, 15, 30, 4, 19, 41, 10, 6, 7, 7, 9, 18, 6, 14, 14,
-		8, 5, 16, 30, 4, 15, 7, 8, 10, 8, 51, 6, 7, 10, 4, 4,
-		9, 19, 25, 138, 10, 10, 8, 11, 12, 20, 18, 13, 8, 23, 23, 18,
-		18, 9, 11, 15, 7, 16, 8, 48, 11, 35, 22, 94, 20, 17, 9, 12,
-		51, 26, 35, 11, 7, 22, 48, 19, 15, 4, 4, 17, 631, 48,
-	})
+// textsEn are the messages without arguments in en, one a line.
+var textsEn = i18n.NewTextLines(`
+Reel
+Cancel
+Record
+Esc
+Space
+Aspect ratio
+Free
+Copied
+Undo
+HEVC isn't available on this computer, so Reel records in H.264
+The recording stopped unexpectedly. What was recorded is kept.
+The system didn't allow Reel to record the screen.
+There is no display to record.
+Reel can't record because it found no video encoder on this system.
+OK
+Choose what to record
+Drag anywhere for a new selection
+Drag inside to move · drag corners to resize
+Ratio locks the shape
+Move the pointer to highlight a window, click to record
+Click a screen to choose it, or press Space
+Recording · Region
+Recording · Screen
+Start now
+Recording options
+Countdown
+Countdown: off
+Show Pointer
+Pointer: shown
+Pointer: hidden
+Choose a Region
+Drag to choose a region
+Frozen screen to choose a region on
+Reel · Starting
+Reel · Stopping
+Reel · Exporting
+Stop recording
+Exporting
+Settings…
+Quit Reel
+Stop
+Restart
+Discard
+Record Region
+Record Screen
+Record Window
+Open Last Recording
+Reel quick panel
+Start Recording
+What to record
+Screen
+Window
+Region
+Recent
+No recordings yet
+Copy file
+Settings
+Quit
+Just now
+Yesterday
+Reel Settings
+General
+Language
+System
+Video
+Frame rate
+Countdown
+Off
+Video codec
+While recording
+Show pointer
+Include the pointer in recordings
+Highlight clicks
+A ring appears where you click
+Not available on this system
+Shortcut
+Start / stop recording
+Mark a zoom
+While recording, zoom in on the pointer
+Type a shortcut
+None
+No shortcut
+Remove shortcut
+Another app uses this shortcut
+Zoom
+Auto-zoom on clicks
+Zoom in where you click in new recordings
+Zoom level
+Saving
+Save to
+Default
+Choose…
+Save Recordings To
+Choose
+Default format
+GIF frame rate
+GIF size
+About
+Acknowledgements
+Open source software Reel uses
+Show
+Recording title
+Preview
+Timeline
+Trim start
+Trim end
+Drag the handles to trim · click the track to seek
+Format
+Discard
+Save As…
+Copy
+Save
+Exporting
+Recording discarded
+Copied — paste anywhere
+The preview needs GStreamer's H.264 decoder: install gst-libav (gstreamer1.0-libav on Debian and Ubuntu). Saving and exporting still work.
+Zoom track
+Zoom start
+Zoom end
+Remove zoom
+Zoom removed
+Add zoom at playhead
+Recording controls
+Stop and save
+Collapse
+Show recording controls
+Move recording controls
+Starting recording
+Stopping recording
+Recording
+Zoom marked
+Welcome to Reel
+Welcome
+Screen Recording
+Shortcut
+Grant one permission and you're ready to record.
+Get started
+Reel recording a region of a window
+Allow screen recording
+Turn on Reel in System Settings › Privacy & Security › Screen Recording, then reopen Reel.
+Open System Settings
+I've turned it on
+Turned on
+Restart Reel
+Waiting for you to turn it on in System Settings…
+Reel can record the screen
+macOS applies it once Reel reopens.
+Meeting app
+Browser
+Remember this shortcut
+Press it in any app to start a region recording.
+No shortcut is set.
+Change shortcut
+Back
+Next
+Finish and record
+Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, dav1d, libaom, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases.
+This build of Reel lists no third-party notices.
+`)
 
-// textsDe are the messages without arguments in de.
-var textsDe = i18n.NewTexts("ReelAbbrechenAufnehmenEscLeertasteSeitenverhältnisFreiKopiertRückgängigHEVC ist auf diesem Computer nicht verfügbar, Reel nimmt in H.264 aufDie Aufnahme wurde unerwartet beendet. Das Aufgenommene bleibt erhalten.Das System hat Reel die Bildschirmaufnahme nicht erlaubt.Es ist kein Bildschirm zum Aufnehmen vorhanden.Reel kann nicht aufnehmen, weil auf diesem System kein Video-Encoder gefunden wurde.OKWähle, was du aufnehmen willstIrgendwo ziehen für neue AuswahlInnen ziehen zum Verschieben · Ecken zum SkalierenVerhältnis fixiert die FormZeiger auf ein Fenster bewegen, zum Aufnehmen klickenBildschirm anklicken oder Leertaste drückenAufnahme · BereichAufnahme · BildschirmJetzt startenAufnahmeoptionenCountdownCountdown: ausZeiger anzeigenZeiger: sichtbarZeiger: ausgeblendetBereich wählenZiehen, um einen Bereich zu wählenEingefrorener Bildschirm zur BereichsauswahlReel · StartetReel · StopptReel · ExportiertAufnahme stoppenExportiertEinstellungen …Reel beendenStoppNeustartVerwerfenBereich aufnehmenBildschirm aufnehmenFenster aufnehmenLetzte Aufnahme öffnenReel-SchnellpanelAufnahme startenWas aufnehmenBildschirmFensterBereichZuletztNoch keine AufnahmenDatei kopierenEinstellungenBeendenGerade ebenGesternReel-EinstellungenAllgemeinSpracheSystemVideoBildrateCountdownAusVideocodecWährend der AufnahmeZeiger anzeigenDen Zeiger mit aufnehmenKlicks hervorhebenEin Ring erscheint, wo du klickstAuf diesem System nicht verfügbarKurzbefehlAufnahme starten/stoppenZoom markierenWährend der Aufnahme auf den Zeiger zoomenTasten drückenKeinerKein KurzbefehlKurzbefehl entfernenEine andere App nutzt diesen KurzbefehlZoomAuto-Zoom bei KlicksIn neuen Aufnahmen dorthin zoomen, wo du klickstZoomstufeSpeichernSpeichern inStandardWählen …Aufnahmen speichern inWählenStandardformatGIF-BildrateGIF-GrößeÜberDanksagungenOpen-Source-Software, die Reel nutztAnzeigenTitel der AufnahmeVorschauZeitleisteAnfang trimmenEnde trimmenGriffe ziehen zum Trimmen · Spur anklicken zum SpringenFormatVerwerfenSpeichern unter …KopierenSpeichernExportiertAufnahme verworfenKopiert – überall einsetzenDie Vorschau braucht den H.264-Decoder von GStreamer: Installiere gst-libav (gstreamer1.0-libav unter Debian und Ubuntu). Speichern und Exportieren funktionieren weiterhin.ZoomspurZoomanfangZoomendeZoom entfernenZoom entferntZoom am Abspielkopf hinzufügenAufnahmesteuerungStoppen und speichernEinklappenAufnahmesteuerung anzeigenAufnahmesteuerung verschiebenAufnahme startetAufnahme wird gestopptAufnahme läuftZoom markiertWillkommen bei ReelWillkommenBildschirmaufnahmeKurzbefehlErteile eine Berechtigung, und schon kannst du aufnehmen.Los geht’sReel nimmt einen Bereich eines Fensters aufBildschirmaufnahme erlaubenAktiviere Reel unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirmaufnahme und öffne Reel dann erneut.Systemeinstellungen öffnenIch habe es aktiviertAktiviertReel neu startenWarte, bis du es in den Systemeinstellungen aktivierst …Reel kann den Bildschirm aufnehmenmacOS übernimmt die Berechtigung erst, wenn Reel neu geöffnet wird.Meeting-AppBrowserMerk dir diesen KurzbefehlDrück ihn in einer beliebigen App, um eine Bereichsaufnahme zu starten.Kein Kurzbefehl festgelegt.Kurzbefehl ändernZurückWeiterAbschließen und aufnehmenReel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/reel-app/releases bei.Dieser Build von Reel enthält keine Hinweise zu Drittanbieter-Software.",
-	[]uint16{
-		4, 9, 9, 3, 9, 17, 4, 7, 12, 70, 72, 57, 47, 84, 2, 31,
-		33, 51, 28, 53, 44, 19, 22, 13, 16, 9, 14, 15, 16, 20, 15, 35,
-		44, 15, 14, 18, 16, 10, 17, 12, 5, 8, 9, 17, 20, 17, 23, 17,
-		16, 13, 10, 7, 7, 7, 20, 14, 13, 7, 11, 7, 18, 9, 7, 6,
-		5, 8, 9, 3, 10, 21, 15, 24, 18, 33, 34, 10, 24, 14, 43, 15,
-		6, 15, 20, 39, 4, 20, 48, 9, 9, 12, 8, 11, 22, 7, 14, 12,
-		11, 5, 12, 36, 8, 18, 8, 10, 14, 12, 56, 6, 9, 19, 8, 9,
-		10, 18, 30, 172, 8, 10, 8, 14, 13, 31, 17, 21, 10, 26, 29, 16,
-		22, 15, 13, 19, 10, 18, 10, 57, 12, 43, 27, 121, 27, 21, 9, 16,
-		58, 34, 69, 11, 7, 26, 72, 27, 18, 7, 6, 26, 729, 72,
-	})
+// textsDe are the messages without arguments in de, one a line.
+var textsDe = i18n.NewTextLines(`
+Reel
+Abbrechen
+Aufnehmen
+Esc
+Leertaste
+Seitenverhältnis
+Frei
+Kopiert
+Rückgängig
+HEVC ist auf diesem Computer nicht verfügbar, Reel nimmt in H.264 auf
+Die Aufnahme wurde unerwartet beendet. Das Aufgenommene bleibt erhalten.
+Das System hat Reel die Bildschirmaufnahme nicht erlaubt.
+Es ist kein Bildschirm zum Aufnehmen vorhanden.
+Reel kann nicht aufnehmen, weil auf diesem System kein Video-Encoder gefunden wurde.
+OK
+Wähle, was du aufnehmen willst
+Irgendwo ziehen für neue Auswahl
+Innen ziehen zum Verschieben · Ecken zum Skalieren
+Verhältnis fixiert die Form
+Zeiger auf ein Fenster bewegen, zum Aufnehmen klicken
+Bildschirm anklicken oder Leertaste drücken
+Aufnahme · Bereich
+Aufnahme · Bildschirm
+Jetzt starten
+Aufnahmeoptionen
+Countdown
+Countdown: aus
+Zeiger anzeigen
+Zeiger: sichtbar
+Zeiger: ausgeblendet
+Bereich wählen
+Ziehen, um einen Bereich zu wählen
+Eingefrorener Bildschirm zur Bereichsauswahl
+Reel · Startet
+Reel · Stoppt
+Reel · Exportiert
+Aufnahme stoppen
+Exportiert
+Einstellungen …
+Reel beenden
+Stopp
+Neustart
+Verwerfen
+Bereich aufnehmen
+Bildschirm aufnehmen
+Fenster aufnehmen
+Letzte Aufnahme öffnen
+Reel-Schnellpanel
+Aufnahme starten
+Was aufnehmen
+Bildschirm
+Fenster
+Bereich
+Zuletzt
+Noch keine Aufnahmen
+Datei kopieren
+Einstellungen
+Beenden
+Gerade eben
+Gestern
+Reel-Einstellungen
+Allgemein
+Sprache
+System
+Video
+Bildrate
+Countdown
+Aus
+Videocodec
+Während der Aufnahme
+Zeiger anzeigen
+Den Zeiger mit aufnehmen
+Klicks hervorheben
+Ein Ring erscheint, wo du klickst
+Auf diesem System nicht verfügbar
+Kurzbefehl
+Aufnahme starten/stoppen
+Zoom markieren
+Während der Aufnahme auf den Zeiger zoomen
+Tasten drücken
+Keiner
+Kein Kurzbefehl
+Kurzbefehl entfernen
+Eine andere App nutzt diesen Kurzbefehl
+Zoom
+Auto-Zoom bei Klicks
+In neuen Aufnahmen dorthin zoomen, wo du klickst
+Zoomstufe
+Speichern
+Speichern in
+Standard
+Wählen …
+Aufnahmen speichern in
+Wählen
+Standardformat
+GIF-Bildrate
+GIF-Größe
+Über
+Danksagungen
+Open-Source-Software, die Reel nutzt
+Anzeigen
+Titel der Aufnahme
+Vorschau
+Zeitleiste
+Anfang trimmen
+Ende trimmen
+Griffe ziehen zum Trimmen · Spur anklicken zum Springen
+Format
+Verwerfen
+Speichern unter …
+Kopieren
+Speichern
+Exportiert
+Aufnahme verworfen
+Kopiert – überall einsetzen
+Die Vorschau braucht den H.264-Decoder von GStreamer: Installiere gst-libav (gstreamer1.0-libav unter Debian und Ubuntu). Speichern und Exportieren funktionieren weiterhin.
+Zoomspur
+Zoomanfang
+Zoomende
+Zoom entfernen
+Zoom entfernt
+Zoom am Abspielkopf hinzufügen
+Aufnahmesteuerung
+Stoppen und speichern
+Einklappen
+Aufnahmesteuerung anzeigen
+Aufnahmesteuerung verschieben
+Aufnahme startet
+Aufnahme wird gestoppt
+Aufnahme läuft
+Zoom markiert
+Willkommen bei Reel
+Willkommen
+Bildschirmaufnahme
+Kurzbefehl
+Erteile eine Berechtigung, und schon kannst du aufnehmen.
+Los geht’s
+Reel nimmt einen Bereich eines Fensters auf
+Bildschirmaufnahme erlauben
+Aktiviere Reel unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirmaufnahme und öffne Reel dann erneut.
+Systemeinstellungen öffnen
+Ich habe es aktiviert
+Aktiviert
+Reel neu starten
+Warte, bis du es in den Systemeinstellungen aktivierst …
+Reel kann den Bildschirm aufnehmen
+macOS übernimmt die Berechtigung erst, wenn Reel neu geöffnet wird.
+Meeting-App
+Browser
+Merk dir diesen Kurzbefehl
+Drück ihn in einer beliebigen App, um eine Bereichsaufnahme zu starten.
+Kein Kurzbefehl festgelegt.
+Kurzbefehl ändern
+Zurück
+Weiter
+Abschließen und aufnehmen
+Reel nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der GNU Lesser General Public License 2.1, mit darin eingebundenem LAME unter derselben Lizenz, sowie libvpx, Opus, dav1d, libaom, libxml2, Intels libvpl (Windows) und Ciscos OpenH264 (Linux) unter den unten aufgeführten BSD- und MIT-Lizenzen. Die Bibliotheken werden neben Reel als gemeinsam genutzte Bibliotheken ausgeliefert, die du durch eigene Versionen ersetzen darfst, und du darfst Reel per Reverse Engineering analysieren, um solche Änderungen zu debuggen. Ihr vollständiger Quellcode, die Release-Archive von FFmpeg und LAME mit dem auf FFmpeg angewendeten Patch, liegt jedem Reel-Release für Windows und Linux unter https://github.com/nsgo-dev/reel-app/releases bei.
+Dieser Build von Reel enthält keine Hinweise zu Drittanbieter-Software.
+`)
 
-// textsEs are the messages without arguments in es.
-var textsEs = i18n.NewTexts("ReelCancelarGrabarEscEspacioProporciónLibreCopiadoDeshacerHEVC no está disponible en este ordenador, así que Reel graba en H.264La grabación se detuvo de forma inesperada. Se conserva lo grabado.El sistema no ha permitido que Reel grabe la pantalla.No hay ninguna pantalla que grabar.Reel no puede grabar porque no ha encontrado ningún codificador de vídeo en este sistema.AceptarElige qué grabarArrastra donde quieras para seleccionarArrastra dentro para mover · las esquinas para redimensionarLa proporción fija la formaMueve el puntero para resaltar una ventana y haz clic para grabarHaz clic en una pantalla para elegirla o pulsa EspacioGrabando · RegiónGrabando · PantallaEmpezar yaOpciones de grabaciónCuenta atrásCuenta atrás: desactivadaMostrar punteroPuntero: visiblePuntero: ocultoElige una regiónArrastra para elegir una regiónPantalla congelada para elegir una regiónReel · IniciandoReel · DeteniendoReel · ExportandoDetener grabaciónExportandoAjustes…Salir de ReelDetenerReiniciarDescartarGrabar regiónGrabar pantallaGrabar ventanaAbrir la última grabaciónPanel rápido de ReelEmpezar a grabarQué grabarPantallaVentanaRegiónRecientesAún no hay grabacionesCopiar archivoAjustesSalirAhora mismoAyerAjustes de ReelGeneralIdiomaSistemaVídeoFotogramas por segundoCuenta atrásNoCódec de vídeoDurante la grabaciónMostrar punteroIncluir el puntero en las grabacionesResaltar clicsAparece un anillo donde haces clicNo disponible en este sistemaAtajo de tecladoEmpezar / detener grabaciónMarcar un zoomAl grabar, hace zoom en el punteroPulsa un atajoNingunoSin atajoQuitar atajoOtra app usa este atajoZoomZoom automático en los clicsHace zoom donde haces clic en las grabaciones nuevasNivel de zoomGuardadoGuardar enPredeterminadaElegir…Guardar grabaciones enElegirFormato predeterminadoFotogramas por segundo del GIFTamaño del GIFAcerca deReconocimientosSoftware de código abierto que usa ReelMostrarTítulo de la grabaciónVista previaLínea de tiempoInicio del recorteFinal del recorteArrastra los tiradores para recortar · haz clic en la pista para saltarFormatoDescartarGuardar como…CopiarGuardarExportandoGrabación descartadaCopiado: pégalo donde quierasLa vista previa necesita el decodificador H.264 de GStreamer: instala gst-libav (gstreamer1.0-libav en Debian y Ubuntu). Guardar y exportar siguen funcionando.Pista de zoomInicio del zoomFinal del zoomQuitar zoomZoom quitadoAñadir zoom en el cabezalControles de grabaciónDetener y guardarContraerMostrar controles de grabaciónMover controles de grabaciónIniciando grabaciónDeteniendo grabaciónGrabandoZoom marcadoTe damos la bienvenida a ReelBienvenidaGrabación de pantallaAtajoConcede un permiso y ya podrás grabar.EmpezarReel grabando una región de una ventanaPermite grabar la pantallaActiva Reel en Ajustes del Sistema › Privacidad y seguridad › Grabación de pantalla y vuelve a abrir Reel.Abrir Ajustes del SistemaYa lo he activadoActivadoReiniciar ReelEsperando a que lo actives en Ajustes del Sistema…Reel puede grabar la pantallamacOS lo aplica cuando Reel se vuelve a abrir.ReunionesNavegadorRecuerda este atajoPúlsalo en cualquier app para grabar una región.No hay ningún atajo definido.Cambiar atajoAtrásSiguienteTerminar y grabarReel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/reel-app/releases.Esta compilación de Reel no incluye avisos de terceros.",
-	[]uint16{
-		4, 8, 6, 3, 7, 11, 5, 7, 8, 72, 68, 54, 35, 91, 7, 17,
-		39, 61, 28, 65, 54, 19, 20, 10, 22, 13, 26, 15, 16, 15, 17, 32,
-		42, 17, 18, 18, 18, 10, 10, 13, 7, 9, 9, 14, 15, 14, 27, 21,
-		16, 11, 8, 7, 7, 9, 23, 14, 7, 5, 11, 4, 15, 7, 6, 7,
-		6, 22, 13, 2, 16, 21, 15, 37, 14, 34, 29, 16, 28, 14, 34, 14,
-		7, 9, 12, 23, 4, 29, 52, 13, 8, 10, 14, 9, 22, 6, 22, 30,
-		15, 9, 15, 40, 7, 24, 12, 16, 18, 17, 72, 7, 9, 15, 6, 7,
-		10, 21, 30, 159, 13, 15, 14, 11, 12, 26, 23, 17, 8, 31, 29, 20,
-		21, 8, 12, 29, 10, 22, 5, 39, 7, 40, 26, 111, 25, 17, 8, 14,
-		52, 29, 46, 9, 9, 19, 50, 30, 13, 6, 9, 17, 691, 56,
-	})
+// textsEs are the messages without arguments in es, one a line.
+var textsEs = i18n.NewTextLines(`
+Reel
+Cancelar
+Grabar
+Esc
+Espacio
+Proporción
+Libre
+Copiado
+Deshacer
+HEVC no está disponible en este ordenador, así que Reel graba en H.264
+La grabación se detuvo de forma inesperada. Se conserva lo grabado.
+El sistema no ha permitido que Reel grabe la pantalla.
+No hay ninguna pantalla que grabar.
+Reel no puede grabar porque no ha encontrado ningún codificador de vídeo en este sistema.
+Aceptar
+Elige qué grabar
+Arrastra donde quieras para seleccionar
+Arrastra dentro para mover · las esquinas para redimensionar
+La proporción fija la forma
+Mueve el puntero para resaltar una ventana y haz clic para grabar
+Haz clic en una pantalla para elegirla o pulsa Espacio
+Grabando · Región
+Grabando · Pantalla
+Empezar ya
+Opciones de grabación
+Cuenta atrás
+Cuenta atrás: desactivada
+Mostrar puntero
+Puntero: visible
+Puntero: oculto
+Elige una región
+Arrastra para elegir una región
+Pantalla congelada para elegir una región
+Reel · Iniciando
+Reel · Deteniendo
+Reel · Exportando
+Detener grabación
+Exportando
+Ajustes…
+Salir de Reel
+Detener
+Reiniciar
+Descartar
+Grabar región
+Grabar pantalla
+Grabar ventana
+Abrir la última grabación
+Panel rápido de Reel
+Empezar a grabar
+Qué grabar
+Pantalla
+Ventana
+Región
+Recientes
+Aún no hay grabaciones
+Copiar archivo
+Ajustes
+Salir
+Ahora mismo
+Ayer
+Ajustes de Reel
+General
+Idioma
+Sistema
+Vídeo
+Fotogramas por segundo
+Cuenta atrás
+No
+Códec de vídeo
+Durante la grabación
+Mostrar puntero
+Incluir el puntero en las grabaciones
+Resaltar clics
+Aparece un anillo donde haces clic
+No disponible en este sistema
+Atajo de teclado
+Empezar / detener grabación
+Marcar un zoom
+Al grabar, hace zoom en el puntero
+Pulsa un atajo
+Ninguno
+Sin atajo
+Quitar atajo
+Otra app usa este atajo
+Zoom
+Zoom automático en los clics
+Hace zoom donde haces clic en las grabaciones nuevas
+Nivel de zoom
+Guardado
+Guardar en
+Predeterminada
+Elegir…
+Guardar grabaciones en
+Elegir
+Formato predeterminado
+Fotogramas por segundo del GIF
+Tamaño del GIF
+Acerca de
+Reconocimientos
+Software de código abierto que usa Reel
+Mostrar
+Título de la grabación
+Vista previa
+Línea de tiempo
+Inicio del recorte
+Final del recorte
+Arrastra los tiradores para recortar · haz clic en la pista para saltar
+Formato
+Descartar
+Guardar como…
+Copiar
+Guardar
+Exportando
+Grabación descartada
+Copiado: pégalo donde quieras
+La vista previa necesita el decodificador H.264 de GStreamer: instala gst-libav (gstreamer1.0-libav en Debian y Ubuntu). Guardar y exportar siguen funcionando.
+Pista de zoom
+Inicio del zoom
+Final del zoom
+Quitar zoom
+Zoom quitado
+Añadir zoom en el cabezal
+Controles de grabación
+Detener y guardar
+Contraer
+Mostrar controles de grabación
+Mover controles de grabación
+Iniciando grabación
+Deteniendo grabación
+Grabando
+Zoom marcado
+Te damos la bienvenida a Reel
+Bienvenida
+Grabación de pantalla
+Atajo
+Concede un permiso y ya podrás grabar.
+Empezar
+Reel grabando una región de una ventana
+Permite grabar la pantalla
+Activa Reel en Ajustes del Sistema › Privacidad y seguridad › Grabación de pantalla y vuelve a abrir Reel.
+Abrir Ajustes del Sistema
+Ya lo he activado
+Activado
+Reiniciar Reel
+Esperando a que lo actives en Ajustes del Sistema…
+Reel puede grabar la pantalla
+macOS lo aplica cuando Reel se vuelve a abrir.
+Reuniones
+Navegador
+Recuerda este atajo
+Púlsalo en cualquier app para grabar una región.
+No hay ningún atajo definido.
+Cambiar atajo
+Atrás
+Siguiente
+Terminar y grabar
+Reel usa bibliotecas del proyecto FFmpeg (ffmpeg.org) bajo la GNU Lesser General Public License 2.1, con LAME enlazado en ellas bajo la misma licencia, y libvpx, Opus, dav1d, libaom, libxml2, libvpl de Intel (Windows) y OpenH264 de Cisco (Linux) bajo las licencias BSD y MIT que figuran a continuación. Las bibliotecas se distribuyen junto a Reel como bibliotecas compartidas, que puedes sustituir por versiones propias, y puedes aplicar ingeniería inversa a Reel para depurar esos cambios. Su código fuente completo, los archivos de las versiones de FFmpeg y LAME con el parche aplicado a FFmpeg, se adjunta a cada versión de Reel para Windows y Linux en https://github.com/nsgo-dev/reel-app/releases.
+Esta compilación de Reel no incluye avisos de terceros.
+`)
 
-// textsFr are the messages without arguments in fr.
-var textsFr = i18n.NewTexts("ReelAnnulerEnregistrerÉchapEspaceFormatLibreCopiéAnnulerHEVC n’est pas disponible sur cet ordinateur, Reel enregistre donc en H.264L'enregistrement s'est arrêté de façon inattendue. Ce qui a été enregistré est conservé.Le système n’a pas autorisé Reel à enregistrer l’écran.Aucun écran à enregistrer.Reel ne peut pas enregistrer, car aucun encodeur vidéo n’a été trouvé sur ce système.OKChoisissez quoi enregistrerGlissez n’importe où pour sélectionnerGlissez à l’intérieur pour déplacer · les coins pour redimensionnerLe format verrouille la formeSurvolez une fenêtre pour la mettre en évidence, cliquez pour l’enregistrerCliquez sur un écran pour le choisir, ou appuyez sur EspaceEnregistrement · ZoneEnregistrement · ÉcranCommencerOptions d’enregistrementCompte à reboursCompte à rebours\u00a0: désactivéAfficher le pointeurPointeur\u00a0: affichéPointeur\u00a0: masquéChoisir une zoneFaites glisser pour choisir une zoneÉcran figé sur lequel choisir une zoneReel · DémarrageReel · ArrêtReel · ExportationArrêter l’enregistrementExportationRéglages…Quitter ReelArrêterRecommencerSupprimerEnregistrer une zoneEnregistrer un écranEnregistrer une fenêtreOuvrir le dernier enregistrementPanneau rapide de ReelLancer l’enregistrementQuoi enregistrerÉcranFenêtreZoneRécentsAucun enregistrement pour l’instantCopier le fichierRéglagesQuitterÀ l’instantHierRéglages de ReelGénéralLangueSystèmeVidéoFréquence d’imagesCompte à reboursNonCodec vidéoPendant l’enregistrementAfficher le pointeurInclure le pointeur dans les enregistrementsMettre en évidence les clicsUn cercle apparaît là où vous cliquezNon disponible sur ce systèmeRaccourci clavierLancer / arrêter l’enregistrementMarquer un zoomPendant l’enregistrement, zoome sur le pointeurTapez un raccourciAucunAucun raccourciSupprimer le raccourciUne autre app utilise ce raccourciZoomZoom automatique sur les clicsZoome là où vous cliquez dans les nouveaux enregistrementsNiveau de zoomSauvegardeSauvegarder dansPar défautChoisir…Sauvegarder les enregistrements dansChoisirFormat par défautFréquence d’images du GIFTaille du GIFÀ proposRemerciementsLogiciels open source utilisés par ReelAfficherTitre de l’enregistrementAperçuBarre de montageDébut de la coupeFin de la coupeFaites glisser les poignées pour couper · cliquez sur la piste pour vous déplacerFormatSupprimerSauvegarder sous…CopierSauvegarderExportationEnregistrement suppriméCopié — collez-le où vous voulezL’aperçu nécessite le décodeur H.264 de GStreamer\u00a0: installez gst-libav (gstreamer1.0-libav sur Debian et Ubuntu). La sauvegarde et l’exportation fonctionnent toujours.Piste de zoomDébut du zoomFin du zoomSupprimer le zoomZoom suppriméAjouter un zoom à la tête de lectureCommandes d’enregistrementArrêter et sauvegarderRéduireAfficher les commandes d’enregistrementDéplacer les commandes d’enregistrementDémarrage de l’enregistrementArrêt de l’enregistrementEnregistrementZoom marquéBienvenue dans ReelBienvenueEnregistrement de l’écranRaccourciUne seule autorisation à accorder, et vous pouvez enregistrer.CommencerReel enregistrant une zone d’une fenêtreAutorisez l’enregistrement de l’écranActivez Reel dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran, puis rouvrez Reel.Ouvrir Réglages SystèmeC’est activéActivéRedémarrer ReelEn attente de l’activation dans Réglages Système…Reel peut enregistrer l’écranmacOS l’applique une fois Reel rouvert.App de réunionNavigateurRetenez ce raccourciUtilisez-le dans n’importe quelle app pour enregistrer une zone.Aucun raccourci n’est défini.Modifier le raccourciRetourSuivantTerminer et enregistrerReel utilise des bibliothèques du projet FFmpeg (ffmpeg.org) sous la GNU Lesser General Public License 2.1, avec LAME lié à celles-ci sous la même licence, ainsi que libvpx, Opus, libxml2, libvpl d’Intel (Windows) et OpenH264 de Cisco (Linux) sous les licences BSD et MIT ci-dessous. Les bibliothèques sont fournies avec Reel sous forme de bibliothèques partagées, que vous pouvez remplacer par vos propres versions, et vous pouvez procéder à l’ingénierie inverse de Reel pour déboguer de telles modifications. Leur code source complet, les archives des versions de FFmpeg et de LAME avec le correctif appliqué à FFmpeg, est joint à chaque version de Reel pour Windows et Linux sur https://github.com/nsgo-dev/reel-app/releases.Cette version de Reel ne comporte aucune mention de tiers.",
-	[]uint16{
-		4, 7, 11, 6, 6, 6, 5, 6, 7, 77, 95, 63, 28, 92, 2, 27,
-		42, 73, 29, 79, 60, 22, 24, 9, 26, 17, 32, 20, 20, 19, 16, 36,
-		40, 18, 14, 19, 27, 11, 12, 12, 8, 11, 9, 20, 21, 24, 32, 22,
-		25, 16, 6, 8, 4, 8, 37, 17, 9, 7, 14, 4, 17, 9, 6, 8,
-		6, 21, 17, 3, 12, 26, 20, 44, 29, 40, 30, 17, 36, 15, 49, 18,
-		5, 15, 22, 34, 4, 30, 60, 14, 10, 16, 11, 10, 36, 7, 18, 28,
-		13, 9, 13, 40, 8, 27, 7, 16, 18, 15, 84, 6, 9, 19, 6, 11,
-		11, 24, 36, 176, 13, 14, 11, 17, 14, 38, 28, 23, 8, 41, 42, 32,
-		28, 14, 12, 19, 9, 28, 9, 63, 9, 43, 42, 124, 25, 15, 7, 16,
-		55, 32, 41, 15, 10, 20, 66, 32, 21, 6, 7, 23, 746, 58,
-	})
+// textsFr are the messages without arguments in fr, one a line.
+var textsFr = i18n.NewTextLines(`
+Reel
+Annuler
+Enregistrer
+Échap
+Espace
+Format
+Libre
+Copié
+Annuler
+HEVC n’est pas disponible sur cet ordinateur, Reel enregistre donc en H.264
+L'enregistrement s'est arrêté de façon inattendue. Ce qui a été enregistré est conservé.
+Le système n’a pas autorisé Reel à enregistrer l’écran.
+Aucun écran à enregistrer.
+Reel ne peut pas enregistrer, car aucun encodeur vidéo n’a été trouvé sur ce système.
+OK
+Choisissez quoi enregistrer
+Glissez n’importe où pour sélectionner
+Glissez à l’intérieur pour déplacer · les coins pour redimensionner
+Le format verrouille la forme
+Survolez une fenêtre pour la mettre en évidence, cliquez pour l’enregistrer
+Cliquez sur un écran pour le choisir, ou appuyez sur Espace
+Enregistrement · Zone
+Enregistrement · Écran
+Commencer
+Options d’enregistrement
+Compte à rebours
+Compte à rebours : désactivé
+Afficher le pointeur
+Pointeur : affiché
+Pointeur : masqué
+Choisir une zone
+Faites glisser pour choisir une zone
+Écran figé sur lequel choisir une zone
+Reel · Démarrage
+Reel · Arrêt
+Reel · Exportation
+Arrêter l’enregistrement
+Exportation
+Réglages…
+Quitter Reel
+Arrêter
+Recommencer
+Supprimer
+Enregistrer une zone
+Enregistrer un écran
+Enregistrer une fenêtre
+Ouvrir le dernier enregistrement
+Panneau rapide de Reel
+Lancer l’enregistrement
+Quoi enregistrer
+Écran
+Fenêtre
+Zone
+Récents
+Aucun enregistrement pour l’instant
+Copier le fichier
+Réglages
+Quitter
+À l’instant
+Hier
+Réglages de Reel
+Général
+Langue
+Système
+Vidéo
+Fréquence d’images
+Compte à rebours
+Non
+Codec vidéo
+Pendant l’enregistrement
+Afficher le pointeur
+Inclure le pointeur dans les enregistrements
+Mettre en évidence les clics
+Un cercle apparaît là où vous cliquez
+Non disponible sur ce système
+Raccourci clavier
+Lancer / arrêter l’enregistrement
+Marquer un zoom
+Pendant l’enregistrement, zoome sur le pointeur
+Tapez un raccourci
+Aucun
+Aucun raccourci
+Supprimer le raccourci
+Une autre app utilise ce raccourci
+Zoom
+Zoom automatique sur les clics
+Zoome là où vous cliquez dans les nouveaux enregistrements
+Niveau de zoom
+Sauvegarde
+Sauvegarder dans
+Par défaut
+Choisir…
+Sauvegarder les enregistrements dans
+Choisir
+Format par défaut
+Fréquence d’images du GIF
+Taille du GIF
+À propos
+Remerciements
+Logiciels open source utilisés par Reel
+Afficher
+Titre de l’enregistrement
+Aperçu
+Barre de montage
+Début de la coupe
+Fin de la coupe
+Faites glisser les poignées pour couper · cliquez sur la piste pour vous déplacer
+Format
+Supprimer
+Sauvegarder sous…
+Copier
+Sauvegarder
+Exportation
+Enregistrement supprimé
+Copié — collez-le où vous voulez
+L’aperçu nécessite le décodeur H.264 de GStreamer : installez gst-libav (gstreamer1.0-libav sur Debian et Ubuntu). La sauvegarde et l’exportation fonctionnent toujours.
+Piste de zoom
+Début du zoom
+Fin du zoom
+Supprimer le zoom
+Zoom supprimé
+Ajouter un zoom à la tête de lecture
+Commandes d’enregistrement
+Arrêter et sauvegarder
+Réduire
+Afficher les commandes d’enregistrement
+Déplacer les commandes d’enregistrement
+Démarrage de l’enregistrement
+Arrêt de l’enregistrement
+Enregistrement
+Zoom marqué
+Bienvenue dans Reel
+Bienvenue
+Enregistrement de l’écran
+Raccourci
+Une seule autorisation à accorder, et vous pouvez enregistrer.
+Commencer
+Reel enregistrant une zone d’une fenêtre
+Autorisez l’enregistrement de l’écran
+Activez Reel dans Réglages Système › Confidentialité et sécurité › Enregistrement de l’écran, puis rouvrez Reel.
+Ouvrir Réglages Système
+C’est activé
+Activé
+Redémarrer Reel
+En attente de l’activation dans Réglages Système…
+Reel peut enregistrer l’écran
+macOS l’applique une fois Reel rouvert.
+App de réunion
+Navigateur
+Retenez ce raccourci
+Utilisez-le dans n’importe quelle app pour enregistrer une zone.
+Aucun raccourci n’est défini.
+Modifier le raccourci
+Retour
+Suivant
+Terminer et enregistrer
+Reel utilise des bibliothèques du projet FFmpeg (ffmpeg.org) sous la GNU Lesser General Public License 2.1, avec LAME lié à celles-ci sous la même licence, ainsi que libvpx, Opus, dav1d, libaom, libxml2, libvpl d’Intel (Windows) et OpenH264 de Cisco (Linux) sous les licences BSD et MIT ci-dessous. Les bibliothèques sont fournies avec Reel sous forme de bibliothèques partagées, que vous pouvez remplacer par vos propres versions, et vous pouvez procéder à l’ingénierie inverse de Reel pour déboguer de telles modifications. Leur code source complet, les archives des versions de FFmpeg et de LAME avec le correctif appliqué à FFmpeg, est joint à chaque version de Reel pour Windows et Linux sur https://github.com/nsgo-dev/reel-app/releases.
+Cette version de Reel ne comporte aucune mention de tiers.
+`)
 
-// textsId are the messages without arguments in id.
-var textsId = i18n.NewTexts("ReelBatalRekamEscSpasiRasio aspekBebasDisalinUrungkanHEVC tidak tersedia di komputer ini, jadi Reel merekam dalam H.264Rekaman berhenti tiba-tiba. Hasil yang sudah terekam tetap disimpan.Sistem tidak mengizinkan Reel merekam layar.Tidak ada layar untuk direkam.Reel tidak dapat merekam karena tidak menemukan encoder video di sistem ini.OKPilih yang akan direkamSeret di mana saja untuk pilihan baruSeret di dalam untuk memindahkan · seret sudut untuk mengubah ukuranRasio mengunci bentukArahkan penunjuk untuk menyorot jendela, klik untuk merekamKlik layar untuk memilihnya, atau tekan SpasiMerekam · AreaMerekam · LayarMulai sekarangOpsi rekamanHitung mundurHitung mundur: matiTampilkan PenunjukPenunjuk: ditampilkanPenunjuk: disembunyikanPilih AreaSeret untuk memilih areaLayar yang dibekukan untuk memilih areaReel · MemulaiReel · MenghentikanReel · MengeksporHentikan rekamanMengeksporPengaturan…Keluar dari ReelHentikanMulai UlangBuangRekam AreaRekam LayarRekam JendelaBuka Rekaman TerakhirPanel cepat ReelMulai MerekamYang akan direkamLayarJendelaAreaTerbaruBelum ada rekamanSalin filePengaturanKeluarBaru sajaKemarinPengaturan ReelUmumBahasaSistemVideoLaju bingkaiHitung mundurMatiCodec videoSaat merekamTampilkan penunjukSertakan penunjuk dalam rekamanSorot klikLingkaran muncul di tempat Anda mengeklikTidak tersedia di sistem iniPintasanMulai / hentikan rekamanTandai zoomSaat merekam, zoom ke arah penunjukKetik pintasanTidak adaTanpa pintasanHapus pintasanApp lain memakai pintasan iniZoomZoom otomatis saat klikZoom ke tempat Anda mengeklik di rekaman baruTingkat zoomPenyimpananSimpan keBawaanPilih…Simpan Rekaman KePilihFormat bawaanLaju bingkai GIFUkuran GIFTentangPengakuanPerangkat lunak sumber terbuka yang digunakan ReelTampilkanJudul rekamanPratinjauLinimasaAwal pangkasanAkhir pangkasanSeret gagang untuk memangkas · klik trek untuk melompatFormatBuangSimpan Sebagai…SalinSimpanMengeksporRekaman dibuangDisalin — tempel di mana sajaPratinjau memerlukan dekoder H.264 dari GStreamer: pasang gst-libav (gstreamer1.0-libav di Debian dan Ubuntu). Menyimpan dan mengekspor tetap berfungsi.Trek zoomAwal zoomAkhir zoomHapus zoomZoom dihapusTambah zoom di posisi putarKontrol rekamanHentikan dan simpanCiutkanTampilkan kontrol rekamanPindahkan kontrol rekamanMemulai rekamanMenghentikan rekamanMerekamZoom ditandaiSelamat datang di ReelSelamat DatangPerekaman LayarPintasanBerikan satu izin, lalu Anda siap merekam.MulaiReel merekam area sebuah jendelaIzinkan perekaman layarNyalakan Reel di Pengaturan Sistem › Privasi & Keamanan › Perekaman Layar, lalu buka kembali Reel.Buka Pengaturan SistemSudah saya nyalakanSudah menyalaMulai Ulang ReelMenunggu Anda menyalakannya di Pengaturan Sistem…Reel dapat merekam layarmacOS menerapkannya setelah Reel dibuka kembali.App rapatPerambanIngat pintasan iniTekan di app mana pun untuk mulai merekam area.Belum ada pintasan.Ubah pintasanKembaliLanjutSelesai dan rekamReel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases.Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga.",
-	[]uint16{
-		4, 5, 5, 3, 5, 11, 5, 7, 8, 66, 68, 44, 30, 76, 2, 23,
-		37, 69, 21, 59, 45, 15, 16, 14, 12, 13, 19, 18, 21, 23, 10, 24,
-		39, 15, 20, 18, 16, 10, 13, 16, 8, 11, 5, 10, 11, 13, 21, 16,
-		13, 17, 5, 7, 4, 7, 17, 10, 10, 6, 9, 7, 15, 4, 6, 6,
-		5, 12, 13, 4, 11, 12, 18, 31, 10, 41, 28, 8, 24, 11, 35, 14,
-		9, 14, 14, 29, 4, 23, 45, 12, 11, 9, 6, 8, 17, 5, 13, 16,
-		10, 7, 9, 50, 9, 13, 9, 8, 14, 15, 56, 6, 5, 17, 5, 6,
-		10, 15, 31, 152, 9, 9, 10, 10, 12, 27, 15, 19, 7, 25, 25, 15,
-		20, 7, 13, 22, 14, 15, 8, 42, 5, 32, 23, 102, 22, 19, 13, 16,
-		51, 24, 48, 9, 8, 18, 47, 19, 13, 7, 6, 17, 716, 61,
-	})
+// textsId are the messages without arguments in id, one a line.
+var textsId = i18n.NewTextLines(`
+Reel
+Batal
+Rekam
+Esc
+Spasi
+Rasio aspek
+Bebas
+Disalin
+Urungkan
+HEVC tidak tersedia di komputer ini, jadi Reel merekam dalam H.264
+Rekaman berhenti tiba-tiba. Hasil yang sudah terekam tetap disimpan.
+Sistem tidak mengizinkan Reel merekam layar.
+Tidak ada layar untuk direkam.
+Reel tidak dapat merekam karena tidak menemukan encoder video di sistem ini.
+OK
+Pilih yang akan direkam
+Seret di mana saja untuk pilihan baru
+Seret di dalam untuk memindahkan · seret sudut untuk mengubah ukuran
+Rasio mengunci bentuk
+Arahkan penunjuk untuk menyorot jendela, klik untuk merekam
+Klik layar untuk memilihnya, atau tekan Spasi
+Merekam · Area
+Merekam · Layar
+Mulai sekarang
+Opsi rekaman
+Hitung mundur
+Hitung mundur: mati
+Tampilkan Penunjuk
+Penunjuk: ditampilkan
+Penunjuk: disembunyikan
+Pilih Area
+Seret untuk memilih area
+Layar yang dibekukan untuk memilih area
+Reel · Memulai
+Reel · Menghentikan
+Reel · Mengekspor
+Hentikan rekaman
+Mengekspor
+Pengaturan…
+Keluar dari Reel
+Hentikan
+Mulai Ulang
+Buang
+Rekam Area
+Rekam Layar
+Rekam Jendela
+Buka Rekaman Terakhir
+Panel cepat Reel
+Mulai Merekam
+Yang akan direkam
+Layar
+Jendela
+Area
+Terbaru
+Belum ada rekaman
+Salin file
+Pengaturan
+Keluar
+Baru saja
+Kemarin
+Pengaturan Reel
+Umum
+Bahasa
+Sistem
+Video
+Laju bingkai
+Hitung mundur
+Mati
+Codec video
+Saat merekam
+Tampilkan penunjuk
+Sertakan penunjuk dalam rekaman
+Sorot klik
+Lingkaran muncul di tempat Anda mengeklik
+Tidak tersedia di sistem ini
+Pintasan
+Mulai / hentikan rekaman
+Tandai zoom
+Saat merekam, zoom ke arah penunjuk
+Ketik pintasan
+Tidak ada
+Tanpa pintasan
+Hapus pintasan
+App lain memakai pintasan ini
+Zoom
+Zoom otomatis saat klik
+Zoom ke tempat Anda mengeklik di rekaman baru
+Tingkat zoom
+Penyimpanan
+Simpan ke
+Bawaan
+Pilih…
+Simpan Rekaman Ke
+Pilih
+Format bawaan
+Laju bingkai GIF
+Ukuran GIF
+Tentang
+Pengakuan
+Perangkat lunak sumber terbuka yang digunakan Reel
+Tampilkan
+Judul rekaman
+Pratinjau
+Linimasa
+Awal pangkasan
+Akhir pangkasan
+Seret gagang untuk memangkas · klik trek untuk melompat
+Format
+Buang
+Simpan Sebagai…
+Salin
+Simpan
+Mengekspor
+Rekaman dibuang
+Disalin — tempel di mana saja
+Pratinjau memerlukan dekoder H.264 dari GStreamer: pasang gst-libav (gstreamer1.0-libav di Debian dan Ubuntu). Menyimpan dan mengekspor tetap berfungsi.
+Trek zoom
+Awal zoom
+Akhir zoom
+Hapus zoom
+Zoom dihapus
+Tambah zoom di posisi putar
+Kontrol rekaman
+Hentikan dan simpan
+Ciutkan
+Tampilkan kontrol rekaman
+Pindahkan kontrol rekaman
+Memulai rekaman
+Menghentikan rekaman
+Merekam
+Zoom ditandai
+Selamat datang di Reel
+Selamat Datang
+Perekaman Layar
+Pintasan
+Berikan satu izin, lalu Anda siap merekam.
+Mulai
+Reel merekam area sebuah jendela
+Izinkan perekaman layar
+Nyalakan Reel di Pengaturan Sistem › Privasi & Keamanan › Perekaman Layar, lalu buka kembali Reel.
+Buka Pengaturan Sistem
+Sudah saya nyalakan
+Sudah menyala
+Mulai Ulang Reel
+Menunggu Anda menyalakannya di Pengaturan Sistem…
+Reel dapat merekam layar
+macOS menerapkannya setelah Reel dibuka kembali.
+App rapat
+Peramban
+Ingat pintasan ini
+Tekan di app mana pun untuk mulai merekam area.
+Belum ada pintasan.
+Ubah pintasan
+Kembali
+Lanjut
+Selesai dan rekam
+Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, dav1d, libaom, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases.
+Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga.
+`)
 
-// textsIt are the messages without arguments in it.
-var textsIt = i18n.NewTexts("ReelAnnullaRegistraEscSpazioProporzioniLiberoCopiatoAnnullaHEVC non è disponibile su questo computer, quindi Reel registra in H.264La registrazione si è interrotta inaspettatamente. Quanto registrato è stato conservato.Il sistema non ha consentito a Reel di registrare lo schermo.Nessuno schermo da registrare.Reel non può registrare perché non ha trovato alcun encoder video su questo sistema.OKScegli cosa registrareTrascina ovunque per una nuova selezioneTrascina all’interno per spostare · gli angoli per ridimensionareLe proporzioni bloccano la formaSposta il puntatore per evidenziare una finestra, fai clic per registrareFai clic su uno schermo per sceglierlo o premi SpazioRegistrazione · AreaRegistrazione · SchermoInizia oraOpzioni di registrazioneConto alla rovesciaConto alla rovescia: disattivatoMostra puntatorePuntatore: visibilePuntatore: nascostoScegli un’areaTrascina per scegliere un’areaSchermata fissa su cui scegliere un’areaReel · AvvioReel · InterruzioneReel · EsportazioneInterrompi registrazioneEsportazione in corsoImpostazioni…Esci da ReelInterrompiRicominciaScartaRegistra areaRegistra schermoRegistra finestraApri ultima registrazionePannello rapido di ReelAvvia registrazioneCosa registrareSchermoFinestraAreaRecentiAncora nessuna registrazioneCopia fileImpostazioniEsciAdessoIeriImpostazioni di ReelGeneraliLinguaSistemaVideoFrequenza fotogrammiConto alla rovesciaNoCodec videoDurante la registrazioneMostra puntatoreIncludi il puntatore nelle registrazioniEvidenzia clicCompare un cerchio dove fai clicNon disponibile su questo sistemaScorciatoia da tastieraAvvia / interrompi registrazioneSegna uno zoomDurante la registrazione, ingrandisce sul puntatorePremi una scorciatoiaNessunaNessuna scorciatoiaRimuovi scorciatoiaUn’altra app usa questa scorciatoiaZoomZoom automatico sui clicIngrandisce dove fai clic nelle nuove registrazioniLivello di zoomSalvataggioSalva inPredefinitaScegli…Salva le registrazioni inScegliFormato predefinitoFrequenza fotogrammi GIFDimensioni GIFInfoRiconoscimentiSoftware open source usato da ReelMostraTitolo della registrazioneAnteprimaTimelineInizio taglioFine taglioTrascina le maniglie per tagliare · fai clic sulla traccia per spostartiFormatoScartaSalva con nome…CopiaSalvaEsportazione in corsoRegistrazione scartataCopiato: incolla dove vuoiL’anteprima richiede il decodificatore H.264 di GStreamer: installa gst-libav (gstreamer1.0-libav su Debian e Ubuntu). Salvataggio ed esportazione funzionano comunque.Traccia zoomInizio zoomFine zoomRimuovi zoomZoom rimossoAggiungi zoom alla testinaControlli di registrazioneInterrompi e salvaRiduciMostra controlli di registrazioneSposta controlli di registrazioneAvvio della registrazioneInterruzione della registrazioneRegistrazione in corsoZoom segnatoTi diamo il benvenuto in ReelBenvenutoRegistrazione schermoScorciatoiaConcedi un’autorizzazione e puoi iniziare a registrare.IniziaReel che registra un’area di una finestraConsenti la registrazione dello schermoAttiva Reel in Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo, poi riapri Reel.Apri Impostazioni di SistemaL’ho attivatoAttivatoRiavvia ReelIn attesa che tu lo attivi in Impostazioni di Sistema…Reel può registrare lo schermomacOS lo applica quando Reel viene riaperto.App riunioniBrowserRicorda questa scorciatoiaPremila in qualsiasi app per registrare un’area.Nessuna scorciatoia impostata.Cambia scorciatoiaIndietroAvantiTermina e registraReel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases.Questa build di Reel non elenca avvisi di terze parti.",
-	[]uint16{
-		4, 7, 8, 3, 6, 11, 6, 7, 7, 73, 90, 61, 30, 86, 2, 22,
-		40, 68, 32, 73, 53, 21, 24, 10, 24, 19, 32, 16, 19, 19, 16, 32,
-		42, 13, 20, 20, 24, 21, 15, 12, 10, 10, 6, 13, 16, 17, 25, 23,
-		19, 15, 7, 8, 4, 7, 28, 10, 12, 4, 6, 4, 20, 8, 6, 7,
-		5, 20, 19, 2, 11, 24, 16, 40, 14, 32, 33, 23, 32, 14, 51, 21,
-		7, 19, 19, 37, 4, 24, 51, 15, 11, 8, 11, 9, 25, 6, 19, 24,
-		14, 4, 14, 34, 6, 26, 9, 8, 13, 11, 73, 7, 6, 17, 5, 5,
-		21, 22, 26, 169, 12, 11, 9, 12, 12, 26, 26, 18, 6, 33, 33, 25,
-		32, 22, 12, 29, 9, 21, 11, 57, 6, 43, 39, 106, 28, 15, 8, 12,
-		56, 31, 44, 12, 7, 26, 50, 30, 18, 8, 6, 18, 688, 54,
-	})
+// textsIt are the messages without arguments in it, one a line.
+var textsIt = i18n.NewTextLines(`
+Reel
+Annulla
+Registra
+Esc
+Spazio
+Proporzioni
+Libero
+Copiato
+Annulla
+HEVC non è disponibile su questo computer, quindi Reel registra in H.264
+La registrazione si è interrotta inaspettatamente. Quanto registrato è stato conservato.
+Il sistema non ha consentito a Reel di registrare lo schermo.
+Nessuno schermo da registrare.
+Reel non può registrare perché non ha trovato alcun encoder video su questo sistema.
+OK
+Scegli cosa registrare
+Trascina ovunque per una nuova selezione
+Trascina all’interno per spostare · gli angoli per ridimensionare
+Le proporzioni bloccano la forma
+Sposta il puntatore per evidenziare una finestra, fai clic per registrare
+Fai clic su uno schermo per sceglierlo o premi Spazio
+Registrazione · Area
+Registrazione · Schermo
+Inizia ora
+Opzioni di registrazione
+Conto alla rovescia
+Conto alla rovescia: disattivato
+Mostra puntatore
+Puntatore: visibile
+Puntatore: nascosto
+Scegli un’area
+Trascina per scegliere un’area
+Schermata fissa su cui scegliere un’area
+Reel · Avvio
+Reel · Interruzione
+Reel · Esportazione
+Interrompi registrazione
+Esportazione in corso
+Impostazioni…
+Esci da Reel
+Interrompi
+Ricomincia
+Scarta
+Registra area
+Registra schermo
+Registra finestra
+Apri ultima registrazione
+Pannello rapido di Reel
+Avvia registrazione
+Cosa registrare
+Schermo
+Finestra
+Area
+Recenti
+Ancora nessuna registrazione
+Copia file
+Impostazioni
+Esci
+Adesso
+Ieri
+Impostazioni di Reel
+Generali
+Lingua
+Sistema
+Video
+Frequenza fotogrammi
+Conto alla rovescia
+No
+Codec video
+Durante la registrazione
+Mostra puntatore
+Includi il puntatore nelle registrazioni
+Evidenzia clic
+Compare un cerchio dove fai clic
+Non disponibile su questo sistema
+Scorciatoia da tastiera
+Avvia / interrompi registrazione
+Segna uno zoom
+Durante la registrazione, ingrandisce sul puntatore
+Premi una scorciatoia
+Nessuna
+Nessuna scorciatoia
+Rimuovi scorciatoia
+Un’altra app usa questa scorciatoia
+Zoom
+Zoom automatico sui clic
+Ingrandisce dove fai clic nelle nuove registrazioni
+Livello di zoom
+Salvataggio
+Salva in
+Predefinita
+Scegli…
+Salva le registrazioni in
+Scegli
+Formato predefinito
+Frequenza fotogrammi GIF
+Dimensioni GIF
+Info
+Riconoscimenti
+Software open source usato da Reel
+Mostra
+Titolo della registrazione
+Anteprima
+Timeline
+Inizio taglio
+Fine taglio
+Trascina le maniglie per tagliare · fai clic sulla traccia per spostarti
+Formato
+Scarta
+Salva con nome…
+Copia
+Salva
+Esportazione in corso
+Registrazione scartata
+Copiato: incolla dove vuoi
+L’anteprima richiede il decodificatore H.264 di GStreamer: installa gst-libav (gstreamer1.0-libav su Debian e Ubuntu). Salvataggio ed esportazione funzionano comunque.
+Traccia zoom
+Inizio zoom
+Fine zoom
+Rimuovi zoom
+Zoom rimosso
+Aggiungi zoom alla testina
+Controlli di registrazione
+Interrompi e salva
+Riduci
+Mostra controlli di registrazione
+Sposta controlli di registrazione
+Avvio della registrazione
+Interruzione della registrazione
+Registrazione in corso
+Zoom segnato
+Ti diamo il benvenuto in Reel
+Benvenuto
+Registrazione schermo
+Scorciatoia
+Concedi un’autorizzazione e puoi iniziare a registrare.
+Inizia
+Reel che registra un’area di una finestra
+Consenti la registrazione dello schermo
+Attiva Reel in Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo, poi riapri Reel.
+Apri Impostazioni di Sistema
+L’ho attivato
+Attivato
+Riavvia Reel
+In attesa che tu lo attivi in Impostazioni di Sistema…
+Reel può registrare lo schermo
+macOS lo applica quando Reel viene riaperto.
+App riunioni
+Browser
+Ricorda questa scorciatoia
+Premila in qualsiasi app per registrare un’area.
+Nessuna scorciatoia impostata.
+Cambia scorciatoia
+Indietro
+Avanti
+Termina e registra
+Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, dav1d, libaom, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases.
+Questa build di Reel non elenca avvisi di terze parti.
+`)
 
-// textsJa are the messages without arguments in ja.
-var textsJa = i18n.NewTexts("Reelキャンセル録画Escスペース縦横比自由コピーしました取り消すこのコンピュータでは HEVC を使えないため、Reel は H.264 で録画します録画が予期せず停止しました。録画済みの部分は残してあります。システムが Reel による画面の録画を許可しませんでした。録画できるディスプレイがありません。このシステムにビデオエンコーダが見つからないため、Reel は録画できません。OK録画する対象を選択どこでもドラッグして新しく選択内側をドラッグで移動 · 角をドラッグでサイズ変更比率を選ぶと形が固定されますポインタを動かしてウインドウを選び、クリックで録画画面をクリックして選択、またはスペースキー録画 · 範囲録画 · 画面今すぐ開始録画オプションカウントダウンカウントダウン：オフポインタを表示ポインタ：表示ポインタ：非表示範囲を選択ドラッグして範囲を選択範囲を選ぶための画面の静止画Reel · 開始中Reel · 停止中Reel · 書き出し中録画を停止書き出し中設定…Reel を終了停止やり直す破棄範囲を録画画面を録画ウインドウを録画前回の録画を開くReel クイックパネル録画を開始録画する対象画面ウインドウ範囲最近の録画まだ録画はありませんファイルをコピー設定終了たった今昨日Reel 設定一般言語システムビデオフレームレートカウントダウンオフビデオコーデック録画中ポインタを表示録画にポインタを含めますクリックを強調表示クリックした場所にリングが表示されますこのシステムでは使用できませんショートカット録画の開始／停止ズームをマーク録画中にポインタの位置をズームキーを入力なしショートカットなしショートカットを削除ほかのアプリがこのショートカットを使用していますズームクリック時に自動ズーム新しい録画でクリックした場所をズームズーム倍率保存保存先デフォルト選択…録画の保存先選択デフォルトの形式GIF のフレームレートGIF のサイズ情報謝辞Reel が使用しているオープンソースソフトウェア表示録画のタイトルプレビュータイムライントリムの開始点トリムの終了点ハンドルをドラッグしてトリム · トラックをクリックして移動形式破棄別名で保存…コピー保存書き出し中録画を破棄しましたコピーしました。どこにでもペーストできますプレビューには GStreamer の H.264 デコーダが必要です。gst-libav（Debian と Ubuntu では gstreamer1.0-libav）をインストールしてください。保存と書き出しはこのままでも使えます。ズームトラックズームの開始点ズームの終了点ズームを削除ズームを削除しました再生位置にズームを追加録画コントロール停止して保存折りたたむ録画コントロールを表示録画コントロールを移動録画を開始しています録画を停止しています録画中ズームをマークしましたReel へようこそようこそ画面収録ショートカットひとつ許可するだけで、すぐに録画できます。はじめるウインドウの一部の範囲を録画している Reel画面収録を許可「システム設定」›「プライバシーとセキュリティ」›「画面収録」で Reel をオンにして、Reel を開き直してください。システム設定を開くオンにしましたオンになっていますReel を再起動システム設定でオンにするのを待っています…Reel で画面を録画できますReel を開き直すと macOS で有効になります。会議アプリブラウザこのショートカットを覚えておきましょうどのアプリでもこれを押せば、範囲の録画を開始できます。ショートカットが設定されていません。ショートカットを変更戻る次へ完了して録画Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/reel-app/releasesこのビルドの Reel には、サードパーティの通知はありません。",
-	[]uint16{
-		4, 15, 6, 3, 12, 9, 6, 21, 12, 93, 90, 78, 54, 107, 2, 27,
-		45, 70, 42, 75, 63, 16, 16, 15, 21, 21, 30, 21, 21, 24, 15, 33,
-		42, 17, 17, 23, 15, 15, 9, 14, 6, 12, 6, 15, 15, 24, 24, 26,
-		15, 18, 6, 15, 6, 15, 30, 24, 6, 6, 12, 6, 11, 6, 6, 12,
-		9, 21, 21, 6, 24, 9, 21, 36, 27, 57, 45, 21, 24, 21, 45, 15,
-		6, 27, 30, 72, 9, 33, 54, 15, 6, 9, 15, 9, 18, 6, 24, 28,
-		16, 6, 6, 65, 6, 21, 15, 18, 21, 21, 85, 6, 6, 18, 9, 6,
-		15, 27, 63, 229, 21, 21, 21, 18, 30, 33, 24, 18, 15, 33, 33, 30,
-		30, 9, 33, 20, 12, 12, 21, 63, 12, 59, 21, 161, 27, 21, 27, 17,
-		63, 35, 57, 15, 12, 57, 81, 54, 30, 6, 6, 18, 966, 84,
-	})
+// textsJa are the messages without arguments in ja, one a line.
+var textsJa = i18n.NewTextLines(`
+Reel
+キャンセル
+録画
+Esc
+スペース
+縦横比
+自由
+コピーしました
+取り消す
+このコンピュータでは HEVC を使えないため、Reel は H.264 で録画します
+録画が予期せず停止しました。録画済みの部分は残してあります。
+システムが Reel による画面の録画を許可しませんでした。
+録画できるディスプレイがありません。
+このシステムにビデオエンコーダが見つからないため、Reel は録画できません。
+OK
+録画する対象を選択
+どこでもドラッグして新しく選択
+内側をドラッグで移動 · 角をドラッグでサイズ変更
+比率を選ぶと形が固定されます
+ポインタを動かしてウインドウを選び、クリックで録画
+画面をクリックして選択、またはスペースキー
+録画 · 範囲
+録画 · 画面
+今すぐ開始
+録画オプション
+カウントダウン
+カウントダウン：オフ
+ポインタを表示
+ポインタ：表示
+ポインタ：非表示
+範囲を選択
+ドラッグして範囲を選択
+範囲を選ぶための画面の静止画
+Reel · 開始中
+Reel · 停止中
+Reel · 書き出し中
+録画を停止
+書き出し中
+設定…
+Reel を終了
+停止
+やり直す
+破棄
+範囲を録画
+画面を録画
+ウインドウを録画
+前回の録画を開く
+Reel クイックパネル
+録画を開始
+録画する対象
+画面
+ウインドウ
+範囲
+最近の録画
+まだ録画はありません
+ファイルをコピー
+設定
+終了
+たった今
+昨日
+Reel 設定
+一般
+言語
+システム
+ビデオ
+フレームレート
+カウントダウン
+オフ
+ビデオコーデック
+録画中
+ポインタを表示
+録画にポインタを含めます
+クリックを強調表示
+クリックした場所にリングが表示されます
+このシステムでは使用できません
+ショートカット
+録画の開始／停止
+ズームをマーク
+録画中にポインタの位置をズーム
+キーを入力
+なし
+ショートカットなし
+ショートカットを削除
+ほかのアプリがこのショートカットを使用しています
+ズーム
+クリック時に自動ズーム
+新しい録画でクリックした場所をズーム
+ズーム倍率
+保存
+保存先
+デフォルト
+選択…
+録画の保存先
+選択
+デフォルトの形式
+GIF のフレームレート
+GIF のサイズ
+情報
+謝辞
+Reel が使用しているオープンソースソフトウェア
+表示
+録画のタイトル
+プレビュー
+タイムライン
+トリムの開始点
+トリムの終了点
+ハンドルをドラッグしてトリム · トラックをクリックして移動
+形式
+破棄
+別名で保存…
+コピー
+保存
+書き出し中
+録画を破棄しました
+コピーしました。どこにでもペーストできます
+プレビューには GStreamer の H.264 デコーダが必要です。gst-libav（Debian と Ubuntu では gstreamer1.0-libav）をインストールしてください。保存と書き出しはこのままでも使えます。
+ズームトラック
+ズームの開始点
+ズームの終了点
+ズームを削除
+ズームを削除しました
+再生位置にズームを追加
+録画コントロール
+停止して保存
+折りたたむ
+録画コントロールを表示
+録画コントロールを移動
+録画を開始しています
+録画を停止しています
+録画中
+ズームをマークしました
+Reel へようこそ
+ようこそ
+画面収録
+ショートカット
+ひとつ許可するだけで、すぐに録画できます。
+はじめる
+ウインドウの一部の範囲を録画している Reel
+画面収録を許可
+「システム設定」›「プライバシーとセキュリティ」›「画面収録」で Reel をオンにして、Reel を開き直してください。
+システム設定を開く
+オンにしました
+オンになっています
+Reel を再起動
+システム設定でオンにするのを待っています…
+Reel で画面を録画できます
+Reel を開き直すと macOS で有効になります。
+会議アプリ
+ブラウザ
+このショートカットを覚えておきましょう
+どのアプリでもこれを押せば、範囲の録画を開始できます。
+ショートカットが設定されていません。
+ショートカットを変更
+戻る
+次へ
+完了して録画
+Reel は FFmpeg プロジェクト（ffmpeg.org）のライブラリを GNU Lesser General Public License 2.1 のもとで使用しており、それらには同じライセンスのもとで LAME がリンクされています。また、libvpx、Opus、dav1d、libaom、libxml2、Intel の libvpl（Windows）、Cisco の OpenH264（Linux）を以下の BSD および MIT ライセンスのもとで使用しています。これらのライブラリは共有ライブラリとして Reel に同梱されており、ご自身で用意したバージョンに置き換えることができます。また、そうした変更をデバッグするために Reel をリバースエンジニアリングすることもできます。完全なソースコード（FFmpeg と LAME のリリースアーカイブ、および FFmpeg に適用したパッチ）は、Windows 版と Linux 版の Reel の各リリースに添付しています：https://github.com/nsgo-dev/reel-app/releases
+このビルドの Reel には、サードパーティの通知はありません。
+`)
 
-// textsKo are the messages without arguments in ko.
-var textsKo = i18n.NewTexts("Reel취소녹화Esc스페이스화면 비율자유복사됨실행 취소이 컴퓨터에서는 HEVC를 사용할 수 없어 Reel이 H.264로 녹화합니다녹화가 예기치 않게 중지되었습니다. 녹화된 부분은 보관되었습니다.시스템이 Reel의 화면 녹화를 허용하지 않았습니다.녹화할 디스플레이가 없습니다.이 시스템에서 비디오 인코더를 찾을 수 없어 Reel이 녹화할 수 없습니다.확인녹화할 대상 선택아무 곳이나 드래그하여 새로 선택안쪽을 드래그하여 이동 · 모서리를 드래그하여 크기 조절비율을 고르면 모양이 고정됨포인터를 움직여 윈도우를 강조하고, 클릭하여 녹화화면을 클릭하여 선택하거나 스페이스 바를 누르세요녹화 · 영역녹화 · 화면지금 시작녹화 옵션카운트다운카운트다운: 끔포인터 보기포인터: 표시포인터: 숨김영역 선택드래그하여 영역 선택영역을 선택할 화면 정지 이미지Reel · 시작하는 중Reel · 정지하는 중Reel · 내보내는 중녹화 정지내보내는 중설정…Reel 종료정지다시 녹화버리기영역 녹화화면 녹화윈도우 녹화마지막 녹화 열기Reel 빠른 패널녹화 시작녹화할 대상화면윈도우영역최근 녹화아직 녹화가 없습니다파일 복사설정종료방금어제Reel 설정일반언어시스템비디오프레임률카운트다운끔비디오 코덱녹화 중포인터 보기녹화에 포인터 포함클릭 강조클릭한 곳에 원이 나타납니다이 시스템에서는 사용할 수 없음단축키녹화 시작/정지확대 마커 추가녹화 중 포인터 위치 확대단축키 입력없음단축키 없음단축키 제거다른 앱에서 이 단축키를 사용 중입니다확대클릭 시 자동 확대새 녹화에서 클릭한 곳을 확대확대 배율저장저장 위치기본값선택…녹화 저장 위치선택기본 포맷GIF 프레임률GIF 크기정보감사의 말Reel이 사용하는 오픈 소스 소프트웨어보기녹화 제목미리보기타임라인다듬기 시작점다듬기 끝점핸들을 드래그하여 다듬기 · 트랙을 클릭하여 이동포맷버리기다른 이름으로 저장…복사저장내보내는 중녹화를 버렸습니다복사됨 — 어디에든 붙여넣을 수 있습니다미리보기에는 GStreamer의 H.264 디코더가 필요합니다. gst-libav(Debian과 Ubuntu에서는 gstreamer1.0-libav)를 설치하세요. 저장과 내보내기는 그대로 사용할 수 있습니다.확대 트랙확대 시작점확대 끝점확대 제거확대 제거됨재생 위치에 확대 추가녹화 컨트롤정지 및 저장접기녹화 컨트롤 보기녹화 컨트롤 이동녹화를 시작하는 중녹화를 정지하는 중녹화 중확대 마커 추가됨Reel에 오신 것을 환영합니다환영합니다화면 기록단축키권한 하나만 허용하면 바로 녹화할 수 있습니다.시작하기윈도우의 한 영역을 녹화하는 Reel화면 기록 허용시스템 설정 › 개인정보 보호 및 보안 › 화면 기록에서 Reel을 켠 다음, Reel을 다시 여세요.시스템 설정 열기켰습니다켜짐Reel 다시 시작시스템 설정에서 켜기를 기다리는 중…Reel에서 화면을 녹화할 수 있습니다Reel을 다시 열어야 macOS에서 권한이 적용됩니다.회의 앱브라우저이 단축키를 기억하세요어떤 앱에서든 누르면 영역 녹화가 시작됩니다.설정된 단축키가 없습니다.단축키 변경이전다음완료하고 녹화Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/reel-app/releases이 Reel 빌드에는 제3자 고지 사항이 없습니다.",
-	[]uint16{
-		4, 6, 6, 3, 12, 13, 6, 9, 13, 84, 92, 67, 42, 96, 6, 23,
-		46, 78, 39, 69, 71, 16, 16, 13, 13, 15, 20, 16, 17, 17, 13, 29,
-		43, 24, 24, 24, 13, 16, 9, 11, 6, 13, 9, 13, 13, 16, 23, 18,
-		13, 16, 6, 9, 6, 13, 29, 13, 6, 6, 6, 6, 11, 6, 6, 9,
-		9, 12, 15, 3, 16, 10, 16, 26, 13, 39, 43, 9, 20, 20, 34, 16,
-		6, 16, 16, 53, 6, 24, 40, 13, 6, 13, 9, 9, 20, 6, 13, 16,
-		10, 6, 13, 50, 6, 13, 12, 12, 19, 16, 68, 6, 9, 29, 6, 6,
-		16, 25, 56, 207, 13, 16, 13, 13, 16, 30, 16, 17, 6, 23, 23, 26,
-		26, 10, 23, 37, 15, 13, 9, 64, 12, 44, 20, 121, 23, 12, 6, 18,
-		52, 47, 63, 10, 12, 32, 63, 36, 16, 6, 6, 19, 817, 60,
-	})
+// textsKo are the messages without arguments in ko, one a line.
+var textsKo = i18n.NewTextLines(`
+Reel
+취소
+녹화
+Esc
+스페이스
+화면 비율
+자유
+복사됨
+실행 취소
+이 컴퓨터에서는 HEVC를 사용할 수 없어 Reel이 H.264로 녹화합니다
+녹화가 예기치 않게 중지되었습니다. 녹화된 부분은 보관되었습니다.
+시스템이 Reel의 화면 녹화를 허용하지 않았습니다.
+녹화할 디스플레이가 없습니다.
+이 시스템에서 비디오 인코더를 찾을 수 없어 Reel이 녹화할 수 없습니다.
+확인
+녹화할 대상 선택
+아무 곳이나 드래그하여 새로 선택
+안쪽을 드래그하여 이동 · 모서리를 드래그하여 크기 조절
+비율을 고르면 모양이 고정됨
+포인터를 움직여 윈도우를 강조하고, 클릭하여 녹화
+화면을 클릭하여 선택하거나 스페이스 바를 누르세요
+녹화 · 영역
+녹화 · 화면
+지금 시작
+녹화 옵션
+카운트다운
+카운트다운: 끔
+포인터 보기
+포인터: 표시
+포인터: 숨김
+영역 선택
+드래그하여 영역 선택
+영역을 선택할 화면 정지 이미지
+Reel · 시작하는 중
+Reel · 정지하는 중
+Reel · 내보내는 중
+녹화 정지
+내보내는 중
+설정…
+Reel 종료
+정지
+다시 녹화
+버리기
+영역 녹화
+화면 녹화
+윈도우 녹화
+마지막 녹화 열기
+Reel 빠른 패널
+녹화 시작
+녹화할 대상
+화면
+윈도우
+영역
+최근 녹화
+아직 녹화가 없습니다
+파일 복사
+설정
+종료
+방금
+어제
+Reel 설정
+일반
+언어
+시스템
+비디오
+프레임률
+카운트다운
+끔
+비디오 코덱
+녹화 중
+포인터 보기
+녹화에 포인터 포함
+클릭 강조
+클릭한 곳에 원이 나타납니다
+이 시스템에서는 사용할 수 없음
+단축키
+녹화 시작/정지
+확대 마커 추가
+녹화 중 포인터 위치 확대
+단축키 입력
+없음
+단축키 없음
+단축키 제거
+다른 앱에서 이 단축키를 사용 중입니다
+확대
+클릭 시 자동 확대
+새 녹화에서 클릭한 곳을 확대
+확대 배율
+저장
+저장 위치
+기본값
+선택…
+녹화 저장 위치
+선택
+기본 포맷
+GIF 프레임률
+GIF 크기
+정보
+감사의 말
+Reel이 사용하는 오픈 소스 소프트웨어
+보기
+녹화 제목
+미리보기
+타임라인
+다듬기 시작점
+다듬기 끝점
+핸들을 드래그하여 다듬기 · 트랙을 클릭하여 이동
+포맷
+버리기
+다른 이름으로 저장…
+복사
+저장
+내보내는 중
+녹화를 버렸습니다
+복사됨 — 어디에든 붙여넣을 수 있습니다
+미리보기에는 GStreamer의 H.264 디코더가 필요합니다. gst-libav(Debian과 Ubuntu에서는 gstreamer1.0-libav)를 설치하세요. 저장과 내보내기는 그대로 사용할 수 있습니다.
+확대 트랙
+확대 시작점
+확대 끝점
+확대 제거
+확대 제거됨
+재생 위치에 확대 추가
+녹화 컨트롤
+정지 및 저장
+접기
+녹화 컨트롤 보기
+녹화 컨트롤 이동
+녹화를 시작하는 중
+녹화를 정지하는 중
+녹화 중
+확대 마커 추가됨
+Reel에 오신 것을 환영합니다
+환영합니다
+화면 기록
+단축키
+권한 하나만 허용하면 바로 녹화할 수 있습니다.
+시작하기
+윈도우의 한 영역을 녹화하는 Reel
+화면 기록 허용
+시스템 설정 › 개인정보 보호 및 보안 › 화면 기록에서 Reel을 켠 다음, Reel을 다시 여세요.
+시스템 설정 열기
+켰습니다
+켜짐
+Reel 다시 시작
+시스템 설정에서 켜기를 기다리는 중…
+Reel에서 화면을 녹화할 수 있습니다
+Reel을 다시 열어야 macOS에서 권한이 적용됩니다.
+회의 앱
+브라우저
+이 단축키를 기억하세요
+어떤 앱에서든 누르면 영역 녹화가 시작됩니다.
+설정된 단축키가 없습니다.
+단축키 변경
+이전
+다음
+완료하고 녹화
+Reel은 FFmpeg 프로젝트(ffmpeg.org)의 라이브러리를 GNU Lesser General Public License 2.1에 따라 사용하며, 이 라이브러리에는 같은 라이선스에 따라 LAME이 링크되어 있습니다. 또한 libvpx, Opus, dav1d, libaom, libxml2, Intel의 libvpl(Windows), Cisco의 OpenH264(Linux)를 아래의 BSD 및 MIT 라이선스에 따라 사용합니다. 이 라이브러리들은 공유 라이브러리로 Reel과 함께 배포되며, 직접 만든 버전으로 교체할 수 있고, 그러한 변경 사항을 디버그하기 위해 Reel을 리버스 엔지니어링할 수 있습니다. 전체 소스 코드, 즉 FFmpeg과 LAME의 릴리스 아카이브와 FFmpeg에 적용한 패치는 Windows 및 Linux용 Reel의 모든 릴리스에 첨부되어 있습니다: https://github.com/nsgo-dev/reel-app/releases
+이 Reel 빌드에는 제3자 고지 사항이 없습니다.
+`)
 
-// textsPl are the messages without arguments in pl.
-var textsPl = i18n.NewTexts("ReelAnulujNagrywajEscSpacjaProporcjeDowolneSkopiowanoCofnijHEVC nie jest dostępny na tym komputerze, więc Reel nagrywa w H.264Nagrywanie nieoczekiwanie się zatrzymało. To, co zostało nagrane, zachowano.System nie pozwolił aplikacji Reel nagrywać ekranu.Brak ekranu do nagrania.Reel nie może nagrywać, ponieważ w tym systemie nie znaleziono kodera wideo.OKWybierz, co nagraćPrzeciągnij gdziekolwiek, by zaznaczyć od nowaPrzeciągnij środek, by przesunąć · rogi, by zmienić rozmiarProporcje blokują kształtWskaż okno, by je podświetlić, i kliknij, by nagraćKliknij ekran, by go wybrać, lub naciśnij SpacjęNagrywanie · ObszarNagrywanie · EkranZacznij terazOpcje nagrywaniaOdliczanieOdliczanie: wył.Pokaż wskaźnikWskaźnik: widocznyWskaźnik: ukrytyWybierz obszarPrzeciągnij, by wybrać obszarZatrzymany obraz ekranu do wyboru obszaruReel · UruchamianieReel · ZatrzymywanieReel · EksportowanieZatrzymaj nagrywanieEksportowanieUstawienia…Zakończ ReelZatrzymajOd nowaOdrzućNagraj obszarNagraj ekranNagraj oknoOtwórz ostatnie nagranieSzybki panel ReelZacznij nagrywanieCo nagraćEkranOknoObszarOstatnieNie ma jeszcze nagrańKopiuj plikUstawieniaZakończPrzed chwiląWczorajUstawienia ReelOgólneJęzykSystemowyWideoLiczba klatekOdliczanieWył.Kodek wideoPodczas nagrywaniaPokazuj wskaźnikUwzględniaj wskaźnik w nagraniachWyróżniaj kliknięciaW miejscu kliknięcia pojawia się pierścieńNiedostępne w tym systemieSkrótRozpocznij / zatrzymaj nagrywanieOznacz powiększeniePodczas nagrywania powiększ miejsce przy wskaźnikuNaciśnij skrótBrakBrak skrótuUsuń skrótTego skrótu używa inna aplikacjaPowiększeniePowiększanie przy kliknięciachW nowych nagraniach powiększaj miejsce kliknięciaStopień powiększeniaZapisywanieZapisuj wDomyślnyWybierz…Zapisuj nagrania wWybierzDomyślny formatLiczba klatek GIFRozmiar GIFInformacjePodziękowaniaOprogramowanie z otwartym kodem używane przez ReelPokażTytuł nagraniaPodglądOś czasuPoczątek przycięciaKoniec przycięciaPrzeciągnij uchwyty, by przyciąć · kliknij oś, by przewinąćFormatOdrzućZapisz jako…KopiujZapiszEksportowanieNagranie odrzuconeSkopiowano — wklej, gdzie chceszPodgląd wymaga dekodera H.264 z GStreamera: zainstaluj gst-libav (gstreamer1.0-libav w Debianie i Ubuntu). Zapisywanie i eksport nadal działają.Ścieżka powiększeńPoczątek powiększeniaKoniec powiększeniaUsuń powiększenieUsunięto powiększenieDodaj powiększenie w miejscu odtwarzaniaSterowanie nagrywaniemZatrzymaj i zapiszZwińPokaż sterowanie nagrywaniemPrzenieś pasek nagrywaniaRozpoczynanie nagrywaniaZatrzymywanie nagrywaniaNagrywanieOznaczono powiększenieWitaj w ReelPowitanieNagrywanie ekranuSkrótUdziel jednego pozwolenia i możesz nagrywać.ZaczynamyReel nagrywa obszar oknaZezwól na nagrywanie ekranuWłącz Reel w Ustawieniach systemowych › Prywatność i ochrona › Nagrywanie ekranu, a potem otwórz Reel ponownie.Otwórz Ustawienia systemoweGotowe, włączoneWłączoneUruchom Reel ponownieCzekam, aż włączysz to w Ustawieniach systemowych…Reel może nagrywać ekranmacOS zastosuje to po ponownym otwarciu Reel.SpotkaniaPrzeglądarkaZapamiętaj ten skrótNaciśnij go w dowolnej aplikacji, by zacząć nagrywanie obszaru.Nie ustawiono skrótu.Zmień skrótWsteczDalejZakończ i nagrajReel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/reel-app/releases.Ta kompilacja Reel nie zawiera informacji o oprogramowaniu innych firm.",
-	[]uint16{
-		4, 6, 8, 3, 6, 9, 7, 10, 6, 69, 79, 53, 24, 79, 2, 19,
-		48, 65, 27, 55, 51, 20, 19, 13, 16, 10, 17, 16, 19, 17, 14, 31,
-		41, 20, 21, 21, 20, 13, 13, 13, 9, 7, 7, 13, 12, 11, 25, 17,
-		18, 10, 5, 4, 6, 8, 22, 11, 10, 8, 13, 7, 15, 7, 6, 9,
-		5, 13, 10, 5, 11, 18, 17, 35, 23, 46, 27, 6, 33, 20, 52, 16,
-		4, 12, 12, 34, 13, 32, 51, 22, 11, 9, 9, 10, 18, 7, 16, 17,
-		11, 10, 14, 51, 6, 15, 8, 9, 21, 18, 66, 6, 7, 14, 6, 6,
-		13, 18, 34, 147, 22, 23, 20, 19, 23, 41, 22, 18, 5, 29, 26, 24,
-		24, 10, 23, 12, 9, 17, 6, 46, 9, 24, 28, 120, 28, 18, 10, 21,
-		55, 26, 45, 9, 13, 22, 66, 22, 13, 6, 5, 17, 710, 71,
-	})
+// textsPl are the messages without arguments in pl, one a line.
+var textsPl = i18n.NewTextLines(`
+Reel
+Anuluj
+Nagrywaj
+Esc
+Spacja
+Proporcje
+Dowolne
+Skopiowano
+Cofnij
+HEVC nie jest dostępny na tym komputerze, więc Reel nagrywa w H.264
+Nagrywanie nieoczekiwanie się zatrzymało. To, co zostało nagrane, zachowano.
+System nie pozwolił aplikacji Reel nagrywać ekranu.
+Brak ekranu do nagrania.
+Reel nie może nagrywać, ponieważ w tym systemie nie znaleziono kodera wideo.
+OK
+Wybierz, co nagrać
+Przeciągnij gdziekolwiek, by zaznaczyć od nowa
+Przeciągnij środek, by przesunąć · rogi, by zmienić rozmiar
+Proporcje blokują kształt
+Wskaż okno, by je podświetlić, i kliknij, by nagrać
+Kliknij ekran, by go wybrać, lub naciśnij Spację
+Nagrywanie · Obszar
+Nagrywanie · Ekran
+Zacznij teraz
+Opcje nagrywania
+Odliczanie
+Odliczanie: wył.
+Pokaż wskaźnik
+Wskaźnik: widoczny
+Wskaźnik: ukryty
+Wybierz obszar
+Przeciągnij, by wybrać obszar
+Zatrzymany obraz ekranu do wyboru obszaru
+Reel · Uruchamianie
+Reel · Zatrzymywanie
+Reel · Eksportowanie
+Zatrzymaj nagrywanie
+Eksportowanie
+Ustawienia…
+Zakończ Reel
+Zatrzymaj
+Od nowa
+Odrzuć
+Nagraj obszar
+Nagraj ekran
+Nagraj okno
+Otwórz ostatnie nagranie
+Szybki panel Reel
+Zacznij nagrywanie
+Co nagrać
+Ekran
+Okno
+Obszar
+Ostatnie
+Nie ma jeszcze nagrań
+Kopiuj plik
+Ustawienia
+Zakończ
+Przed chwilą
+Wczoraj
+Ustawienia Reel
+Ogólne
+Język
+Systemowy
+Wideo
+Liczba klatek
+Odliczanie
+Wył.
+Kodek wideo
+Podczas nagrywania
+Pokazuj wskaźnik
+Uwzględniaj wskaźnik w nagraniach
+Wyróżniaj kliknięcia
+W miejscu kliknięcia pojawia się pierścień
+Niedostępne w tym systemie
+Skrót
+Rozpocznij / zatrzymaj nagrywanie
+Oznacz powiększenie
+Podczas nagrywania powiększ miejsce przy wskaźniku
+Naciśnij skrót
+Brak
+Brak skrótu
+Usuń skrót
+Tego skrótu używa inna aplikacja
+Powiększenie
+Powiększanie przy kliknięciach
+W nowych nagraniach powiększaj miejsce kliknięcia
+Stopień powiększenia
+Zapisywanie
+Zapisuj w
+Domyślny
+Wybierz…
+Zapisuj nagrania w
+Wybierz
+Domyślny format
+Liczba klatek GIF
+Rozmiar GIF
+Informacje
+Podziękowania
+Oprogramowanie z otwartym kodem używane przez Reel
+Pokaż
+Tytuł nagrania
+Podgląd
+Oś czasu
+Początek przycięcia
+Koniec przycięcia
+Przeciągnij uchwyty, by przyciąć · kliknij oś, by przewinąć
+Format
+Odrzuć
+Zapisz jako…
+Kopiuj
+Zapisz
+Eksportowanie
+Nagranie odrzucone
+Skopiowano — wklej, gdzie chcesz
+Podgląd wymaga dekodera H.264 z GStreamera: zainstaluj gst-libav (gstreamer1.0-libav w Debianie i Ubuntu). Zapisywanie i eksport nadal działają.
+Ścieżka powiększeń
+Początek powiększenia
+Koniec powiększenia
+Usuń powiększenie
+Usunięto powiększenie
+Dodaj powiększenie w miejscu odtwarzania
+Sterowanie nagrywaniem
+Zatrzymaj i zapisz
+Zwiń
+Pokaż sterowanie nagrywaniem
+Przenieś pasek nagrywania
+Rozpoczynanie nagrywania
+Zatrzymywanie nagrywania
+Nagrywanie
+Oznaczono powiększenie
+Witaj w Reel
+Powitanie
+Nagrywanie ekranu
+Skrót
+Udziel jednego pozwolenia i możesz nagrywać.
+Zaczynamy
+Reel nagrywa obszar okna
+Zezwól na nagrywanie ekranu
+Włącz Reel w Ustawieniach systemowych › Prywatność i ochrona › Nagrywanie ekranu, a potem otwórz Reel ponownie.
+Otwórz Ustawienia systemowe
+Gotowe, włączone
+Włączone
+Uruchom Reel ponownie
+Czekam, aż włączysz to w Ustawieniach systemowych…
+Reel może nagrywać ekran
+macOS zastosuje to po ponownym otwarciu Reel.
+Spotkania
+Przeglądarka
+Zapamiętaj ten skrót
+Naciśnij go w dowolnej aplikacji, by zacząć nagrywanie obszaru.
+Nie ustawiono skrótu.
+Zmień skrót
+Wstecz
+Dalej
+Zakończ i nagraj
+Reel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, dav1d, libaom, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/reel-app/releases.
+Ta kompilacja Reel nie zawiera informacji o oprogramowaniu innych firm.
+`)
 
-// textsPtBR are the messages without arguments in pt-BR.
-var textsPtBR = i18n.NewTexts("ReelCancelarGravarEscEspaçoProporçãoLivreCopiadoDesfazerHEVC não está disponível neste computador, então o Reel grava em H.264A gravação parou inesperadamente. O que foi gravado foi mantido.O sistema não permitiu que o Reel gravasse a tela.Não há nenhuma tela para gravar.O Reel não pode gravar porque não encontrou nenhum codificador de vídeo neste sistema.OKEscolha o que gravarArraste em qualquer lugar para selecionarArraste por dentro para mover · os cantos para redimensionarA proporção trava o formatoMova o ponteiro para destacar uma janela e clique para gravarClique em uma tela para escolhê-la ou pressione EspaçoGravando · RegiãoGravando · TelaComeçar jáOpções de gravaçãoContagem regressivaContagem regressiva: desativadaMostrar ponteiroPonteiro: visívelPonteiro: ocultoEscolha uma regiãoArraste para escolher uma regiãoTela congelada para escolher uma regiãoReel · IniciandoReel · ParandoReel · ExportandoParar gravaçãoExportandoAjustes…Encerrar ReelPararReiniciarDescartarGravar regiãoGravar telaGravar janelaAbrir última gravaçãoPainel rápido do ReelIniciar gravaçãoO que gravarTelaJanelaRegiãoRecentesNenhuma gravação aindaCopiar arquivoAjustesEncerrarAgora mesmoOntemAjustes do ReelGeralIdiomaSistemaVídeoTaxa de quadrosContagem regressivaNãoCodec de vídeoDurante a gravaçãoMostrar ponteiroIncluir o ponteiro nas gravaçõesDestacar cliquesUm anel aparece onde você clicaIndisponível neste sistemaAtalho de tecladoIniciar / parar gravaçãoMarcar um zoomDurante a gravação, dá zoom no ponteiroPressione um atalhoNenhumSem atalhoRemover atalhoOutro app usa este atalhoZoomZoom automático nos cliquesDá zoom onde você clica nas novas gravaçõesNível de zoomSalvamentoSalvar emPadrãoEscolher…Salvar gravações emEscolherFormato padrãoTaxa de quadros do GIFTamanho do GIFSobreReconhecimentosSoftware de código aberto usado pelo ReelMostrarTítulo da gravaçãoPréviaLinha do tempoInício do corteFim do corteArraste as alças para aparar · clique na trilha para navegarFormatoDescartarSalvar como…CopiarSalvarExportandoGravação descartadaCopiado — cole onde quiserA prévia precisa do decodificador H.264 do GStreamer: instale o gst-libav (gstreamer1.0-libav no Debian e no Ubuntu). Salvar e exportar continuam funcionando.Trilha de zoomInício do zoomFim do zoomRemover zoomZoom removidoAdicionar zoom no cursor de reproduçãoControles de gravaçãoParar e salvarRecolherMostrar controles de gravaçãoMover controles de gravaçãoIniciando gravaçãoParando gravaçãoGravandoZoom marcadoBoas-vindas ao ReelBoas-vindasGravação de TelaAtalhoConceda uma permissão e já pode gravar.ComeçarO Reel gravando uma região de uma janelaPermita a gravação de telaAtive o Reel em Ajustes do Sistema › Privacidade e Segurança › Gravação de Tela e reabra o Reel.Abrir Ajustes do SistemaJá ativeiAtivadoReiniciar o ReelAguardando você ativar nos Ajustes do Sistema…O Reel pode gravar a telaO macOS aplica a mudança quando o Reel é reaberto.App de reuniõesNavegadorLembre-se deste atalhoPressione-o em qualquer app para gravar uma região.Nenhum atalho definido.Alterar atalhoVoltarPróximoConcluir e gravarO Reel usa bibliotecas do projeto FFmpeg (ffmpeg.org) sob a GNU Lesser General Public License 2.1, com o LAME vinculado a elas sob a mesma licença, e libvpx, Opus, libxml2, libvpl da Intel (Windows) e OpenH264 da Cisco (Linux) sob as licenças BSD e MIT abaixo. As bibliotecas acompanham o Reel como bibliotecas compartilhadas, que você pode substituir por versões próprias, e você pode fazer engenharia reversa do Reel para depurar essas alterações. O código-fonte completo delas, os arquivos das versões do FFmpeg e do LAME com o patch aplicado ao FFmpeg, acompanha cada versão do Reel para Windows e Linux em https://github.com/nsgo-dev/reel-app/releases.Esta compilação do Reel não lista avisos de terceiros.",
-	[]uint16{
-		4, 8, 6, 3, 7, 11, 5, 7, 8, 74, 66, 51, 34, 89, 2, 20,
-		41, 61, 29, 61, 56, 19, 16, 12, 22, 19, 31, 16, 18, 16, 19, 33,
-		40, 17, 15, 18, 16, 10, 10, 13, 5, 9, 9, 14, 11, 13, 24, 22,
-		18, 12, 4, 6, 7, 8, 24, 14, 7, 8, 11, 5, 15, 5, 6, 7,
-		6, 15, 19, 4, 15, 20, 16, 34, 16, 32, 27, 17, 26, 14, 42, 19,
-		6, 10, 14, 25, 4, 28, 47, 14, 10, 9, 7, 11, 21, 8, 15, 22,
-		14, 5, 15, 42, 7, 21, 7, 14, 16, 12, 62, 7, 9, 14, 6, 6,
-		10, 21, 28, 159, 14, 15, 11, 12, 13, 40, 23, 14, 8, 31, 29, 20,
-		18, 8, 12, 19, 11, 18, 6, 41, 8, 41, 28, 103, 24, 10, 7, 16,
-		49, 25, 52, 16, 9, 22, 52, 23, 14, 6, 8, 17, 668, 57,
-	})
+// textsPtBR are the messages without arguments in pt-BR, one a line.
+var textsPtBR = i18n.NewTextLines(`
+Reel
+Cancelar
+Gravar
+Esc
+Espaço
+Proporção
+Livre
+Copiado
+Desfazer
+HEVC não está disponível neste computador, então o Reel grava em H.264
+A gravação parou inesperadamente. O que foi gravado foi mantido.
+O sistema não permitiu que o Reel gravasse a tela.
+Não há nenhuma tela para gravar.
+O Reel não pode gravar porque não encontrou nenhum codificador de vídeo neste sistema.
+OK
+Escolha o que gravar
+Arraste em qualquer lugar para selecionar
+Arraste por dentro para mover · os cantos para redimensionar
+A proporção trava o formato
+Mova o ponteiro para destacar uma janela e clique para gravar
+Clique em uma tela para escolhê-la ou pressione Espaço
+Gravando · Região
+Gravando · Tela
+Começar já
+Opções de gravação
+Contagem regressiva
+Contagem regressiva: desativada
+Mostrar ponteiro
+Ponteiro: visível
+Ponteiro: oculto
+Escolha uma região
+Arraste para escolher uma região
+Tela congelada para escolher uma região
+Reel · Iniciando
+Reel · Parando
+Reel · Exportando
+Parar gravação
+Exportando
+Ajustes…
+Encerrar Reel
+Parar
+Reiniciar
+Descartar
+Gravar região
+Gravar tela
+Gravar janela
+Abrir última gravação
+Painel rápido do Reel
+Iniciar gravação
+O que gravar
+Tela
+Janela
+Região
+Recentes
+Nenhuma gravação ainda
+Copiar arquivo
+Ajustes
+Encerrar
+Agora mesmo
+Ontem
+Ajustes do Reel
+Geral
+Idioma
+Sistema
+Vídeo
+Taxa de quadros
+Contagem regressiva
+Não
+Codec de vídeo
+Durante a gravação
+Mostrar ponteiro
+Incluir o ponteiro nas gravações
+Destacar cliques
+Um anel aparece onde você clica
+Indisponível neste sistema
+Atalho de teclado
+Iniciar / parar gravação
+Marcar um zoom
+Durante a gravação, dá zoom no ponteiro
+Pressione um atalho
+Nenhum
+Sem atalho
+Remover atalho
+Outro app usa este atalho
+Zoom
+Zoom automático nos cliques
+Dá zoom onde você clica nas novas gravações
+Nível de zoom
+Salvamento
+Salvar em
+Padrão
+Escolher…
+Salvar gravações em
+Escolher
+Formato padrão
+Taxa de quadros do GIF
+Tamanho do GIF
+Sobre
+Reconhecimentos
+Software de código aberto usado pelo Reel
+Mostrar
+Título da gravação
+Prévia
+Linha do tempo
+Início do corte
+Fim do corte
+Arraste as alças para aparar · clique na trilha para navegar
+Formato
+Descartar
+Salvar como…
+Copiar
+Salvar
+Exportando
+Gravação descartada
+Copiado — cole onde quiser
+A prévia precisa do decodificador H.264 do GStreamer: instale o gst-libav (gstreamer1.0-libav no Debian e no Ubuntu). Salvar e exportar continuam funcionando.
+Trilha de zoom
+Início do zoom
+Fim do zoom
+Remover zoom
+Zoom removido
+Adicionar zoom no cursor de reprodução
+Controles de gravação
+Parar e salvar
+Recolher
+Mostrar controles de gravação
+Mover controles de gravação
+Iniciando gravação
+Parando gravação
+Gravando
+Zoom marcado
+Boas-vindas ao Reel
+Boas-vindas
+Gravação de Tela
+Atalho
+Conceda uma permissão e já pode gravar.
+Começar
+O Reel gravando uma região de uma janela
+Permita a gravação de tela
+Ative o Reel em Ajustes do Sistema › Privacidade e Segurança › Gravação de Tela e reabra o Reel.
+Abrir Ajustes do Sistema
+Já ativei
+Ativado
+Reiniciar o Reel
+Aguardando você ativar nos Ajustes do Sistema…
+O Reel pode gravar a tela
+O macOS aplica a mudança quando o Reel é reaberto.
+App de reuniões
+Navegador
+Lembre-se deste atalho
+Pressione-o em qualquer app para gravar uma região.
+Nenhum atalho definido.
+Alterar atalho
+Voltar
+Próximo
+Concluir e gravar
+O Reel usa bibliotecas do projeto FFmpeg (ffmpeg.org) sob a GNU Lesser General Public License 2.1, com o LAME vinculado a elas sob a mesma licença, e libvpx, Opus, dav1d, libaom, libxml2, libvpl da Intel (Windows) e OpenH264 da Cisco (Linux) sob as licenças BSD e MIT abaixo. As bibliotecas acompanham o Reel como bibliotecas compartilhadas, que você pode substituir por versões próprias, e você pode fazer engenharia reversa do Reel para depurar essas alterações. O código-fonte completo delas, os arquivos das versões do FFmpeg e do LAME com o patch aplicado ao FFmpeg, acompanha cada versão do Reel para Windows e Linux em https://github.com/nsgo-dev/reel-app/releases.
+Esta compilação do Reel não lista avisos de terceiros.
+`)
 
-// textsRu are the messages without arguments in ru.
-var textsRu = i18n.NewTexts("ReelОтменитьЗаписьEscПробелПропорцииСвободноСкопированоВернутьHEVC недоступен на этом компьютере, поэтому Reel записывает в H.264Запись неожиданно остановилась. Записанное сохранено.Система не разрешила Reel записывать экран.Нет экрана для записи.Reel не может записывать: в системе не найден видеокодировщик.ОКВыберите, что записыватьТяните где угодно, чтобы выделить зановоТяните внутри — перемещение · за углы — размерПропорции фиксируют формуНаведите указатель на окно и нажмите, чтобы записатьЩёлкните экран, чтобы выбрать его, или нажмите ПробелЗапись · ОбластьЗапись · ЭкранНачать сейчасПараметры записиОбратный отсчётОбратный отсчёт: выкл.Показывать указательУказатель: виденУказатель: скрытВыбор областиПотяните, чтобы выбрать областьСнимок экрана для выбора областиReel · ЗапускReel · ОстановкаReel · ЭкспортОстановить записьЭкспортНастройки…Завершить ReelСтопЗановоУдалитьЗаписать областьЗаписать экранЗаписать окноОткрыть последнюю записьБыстрая панель ReelНачать записьЧто записыватьЭкранОкноОбластьНедавниеЗаписей пока нетСкопировать файлНастройкиВыйтиТолько чтоВчераНастройки ReelОсновныеЯзыкСистемныйВидеоЧастота кадровОбратный отсчётВыкл.ВидеокодекВо время записиПоказывать указательВключать указатель в записьПодсвечивать кликиВ месте клика появляется кольцоНедоступно в этой системеСочетание клавишНачать / остановить записьОтметить увеличениеУвеличивать область у указателя во время записиНажмите клавишиНетНет сочетания клавишУдалить сочетание клавишЭто сочетание занято другим приложениемУвеличениеАвтоувеличение по кликамУвеличивать место клика в новых записяхСтепень увеличенияСохранениеСохранять вПо умолчаниюВыбрать…Сохранять записи вВыбратьФормат по умолчаниюЧастота кадров GIFРазмер GIFО программеБлагодарностиПО с открытым кодом, которое использует ReelПоказатьНазвание записиПредпросмотрШкала времениНачало обрезкиКонец обрезкиТяните маркеры, чтобы обрезать · нажмите на дорожку для переходаФорматУдалитьСохранить как…КопироватьСохранитьЭкспортЗапись удаленаСкопировано — вставьте куда угодноДля предпросмотра нужен декодер H.264 из GStreamer: установите gst-libav (gstreamer1.0-libav в Debian и Ubuntu). Сохранение и экспорт по-прежнему работают.Дорожка увеличенияНачало увеличенияКонец увеличенияУдалить увеличениеУвеличение удаленоДобавить увеличение у точки воспроизведенияУправление записьюОстановить и сохранитьСвернутьПоказать управление записьюПереместить панель записиЗапись начинаетсяЗапись останавливаетсяИдёт записьУвеличение отмеченоДобро пожаловать в ReelПриветствиеЗапись экранаСочетание клавишДайте одно разрешение — и можно записывать.НачатьReel записывает область окнаРазрешите запись экранаВключите Reel в разделе Системные настройки › Конфиденциальность и безопасность › Запись экрана, затем снова откройте Reel.Открыть Системные настройкиГотово, включеноВключеноПерезапустить ReelЖдём, пока вы включите его в Системных настройках…Reel может записывать экранmacOS применит разрешение после перезапуска Reel.ВидеовстречиБраузерЗапомните это сочетаниеНажмите его в любом приложении, чтобы начать запись области.Сочетание клавиш не задано.Изменить сочетаниеНазадДалееГотово, начать записьReel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/reel-app/releases.В этой сборке Reel нет уведомлений о стороннем ПО.",
-	[]uint16{
-		4, 16, 12, 3, 12, 18, 16, 22, 14, 111, 100, 76, 40, 110, 4, 45,
-		74, 86, 48, 96, 97, 30, 26, 25, 31, 29, 40, 39, 30, 30, 25, 58,
-		60, 20, 26, 22, 33, 14, 21, 23, 8, 12, 14, 31, 27, 25, 46, 32,
-		25, 27, 10, 8, 14, 16, 30, 31, 18, 10, 19, 10, 23, 16, 8, 18,
-		10, 27, 29, 9, 20, 28, 39, 51, 35, 58, 47, 31, 48, 37, 88, 29,
-		6, 38, 46, 74, 20, 46, 73, 35, 20, 21, 23, 17, 34, 14, 36, 31,
-		16, 21, 26, 77, 16, 29, 24, 25, 27, 25, 118, 12, 14, 28, 20, 18,
-		14, 27, 65, 233, 35, 33, 31, 35, 35, 82, 35, 42, 16, 52, 48, 33,
-		43, 21, 37, 39, 22, 25, 31, 80, 12, 49, 44, 222, 52, 30, 16, 31,
-		93, 47, 83, 24, 14, 44, 110, 50, 35, 10, 10, 39, 994, 87,
-	})
+// textsRu are the messages without arguments in ru, one a line.
+var textsRu = i18n.NewTextLines(`
+Reel
+Отменить
+Запись
+Esc
+Пробел
+Пропорции
+Свободно
+Скопировано
+Вернуть
+HEVC недоступен на этом компьютере, поэтому Reel записывает в H.264
+Запись неожиданно остановилась. Записанное сохранено.
+Система не разрешила Reel записывать экран.
+Нет экрана для записи.
+Reel не может записывать: в системе не найден видеокодировщик.
+ОК
+Выберите, что записывать
+Тяните где угодно, чтобы выделить заново
+Тяните внутри — перемещение · за углы — размер
+Пропорции фиксируют форму
+Наведите указатель на окно и нажмите, чтобы записать
+Щёлкните экран, чтобы выбрать его, или нажмите Пробел
+Запись · Область
+Запись · Экран
+Начать сейчас
+Параметры записи
+Обратный отсчёт
+Обратный отсчёт: выкл.
+Показывать указатель
+Указатель: виден
+Указатель: скрыт
+Выбор области
+Потяните, чтобы выбрать область
+Снимок экрана для выбора области
+Reel · Запуск
+Reel · Остановка
+Reel · Экспорт
+Остановить запись
+Экспорт
+Настройки…
+Завершить Reel
+Стоп
+Заново
+Удалить
+Записать область
+Записать экран
+Записать окно
+Открыть последнюю запись
+Быстрая панель Reel
+Начать запись
+Что записывать
+Экран
+Окно
+Область
+Недавние
+Записей пока нет
+Скопировать файл
+Настройки
+Выйти
+Только что
+Вчера
+Настройки Reel
+Основные
+Язык
+Системный
+Видео
+Частота кадров
+Обратный отсчёт
+Выкл.
+Видеокодек
+Во время записи
+Показывать указатель
+Включать указатель в запись
+Подсвечивать клики
+В месте клика появляется кольцо
+Недоступно в этой системе
+Сочетание клавиш
+Начать / остановить запись
+Отметить увеличение
+Увеличивать область у указателя во время записи
+Нажмите клавиши
+Нет
+Нет сочетания клавиш
+Удалить сочетание клавиш
+Это сочетание занято другим приложением
+Увеличение
+Автоувеличение по кликам
+Увеличивать место клика в новых записях
+Степень увеличения
+Сохранение
+Сохранять в
+По умолчанию
+Выбрать…
+Сохранять записи в
+Выбрать
+Формат по умолчанию
+Частота кадров GIF
+Размер GIF
+О программе
+Благодарности
+ПО с открытым кодом, которое использует Reel
+Показать
+Название записи
+Предпросмотр
+Шкала времени
+Начало обрезки
+Конец обрезки
+Тяните маркеры, чтобы обрезать · нажмите на дорожку для перехода
+Формат
+Удалить
+Сохранить как…
+Копировать
+Сохранить
+Экспорт
+Запись удалена
+Скопировано — вставьте куда угодно
+Для предпросмотра нужен декодер H.264 из GStreamer: установите gst-libav (gstreamer1.0-libav в Debian и Ubuntu). Сохранение и экспорт по-прежнему работают.
+Дорожка увеличения
+Начало увеличения
+Конец увеличения
+Удалить увеличение
+Увеличение удалено
+Добавить увеличение у точки воспроизведения
+Управление записью
+Остановить и сохранить
+Свернуть
+Показать управление записью
+Переместить панель записи
+Запись начинается
+Запись останавливается
+Идёт запись
+Увеличение отмечено
+Добро пожаловать в Reel
+Приветствие
+Запись экрана
+Сочетание клавиш
+Дайте одно разрешение — и можно записывать.
+Начать
+Reel записывает область окна
+Разрешите запись экрана
+Включите Reel в разделе Системные настройки › Конфиденциальность и безопасность › Запись экрана, затем снова откройте Reel.
+Открыть Системные настройки
+Готово, включено
+Включено
+Перезапустить Reel
+Ждём, пока вы включите его в Системных настройках…
+Reel может записывать экран
+macOS применит разрешение после перезапуска Reel.
+Видеовстречи
+Браузер
+Запомните это сочетание
+Нажмите его в любом приложении, чтобы начать запись области.
+Сочетание клавиш не задано.
+Изменить сочетание
+Назад
+Далее
+Готово, начать запись
+Reel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, dav1d, libaom, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/reel-app/releases.
+В этой сборке Reel нет уведомлений о стороннем ПО.
+`)
 
-// textsTh are the messages without arguments in th.
-var textsTh = i18n.NewTexts("ReelยกเลิกอัดEscเว้นวรรคอัตราส่วนภาพอิสระคัดลอกแล้วเลิกทำคอมพิวเตอร์เครื่องนี้ใช้ HEVC ไม่ได้ Reel จึงบันทึกเป็น H.264การบันทึกหยุดโดยไม่คาดคิด ส่วนที่บันทึกไว้แล้วยังเก็บไว้ระบบไม่อนุญาตให้ Reel อัดหน้าจอไม่มีจอแสดงผลให้อัดReel อัดไม่ได้ เพราะไม่พบตัวเข้ารหัสวิดีโอในระบบนี้ตกลงเลือกสิ่งที่จะอัดลากที่ใดก็ได้เพื่อเลือกใหม่ลากด้านในเพื่อย้าย · ลากมุมเพื่อปรับขนาดสัดส่วนจะล็อกรูปทรงไว้เลื่อนตัวชี้เพื่อไฮไลต์หน้าต่าง แล้วคลิกเพื่ออัดคลิกหน้าจอเพื่อเลือก หรือกดเว้นวรรคกำลังอัด · พื้นที่กำลังอัด · หน้าจอเริ่มเลยตัวเลือกการอัดนับถอยหลังนับถอยหลัง: ปิดแสดงตัวชี้ตัวชี้: แสดงตัวชี้: ซ่อนเลือกพื้นที่ลากเพื่อเลือกพื้นที่ภาพนิ่งของหน้าจอสำหรับเลือกพื้นที่Reel · กำลังเริ่มReel · กำลังหยุดReel · กำลังส่งออกหยุดอัดกำลังส่งออกการตั้งค่า…ออกจาก Reelหยุดเริ่มใหม่ทิ้งอัดพื้นที่อัดหน้าจออัดหน้าต่างเปิดคลิปล่าสุดแผงด่วนของ Reelเริ่มอัดสิ่งที่จะอัดหน้าจอหน้าต่างพื้นที่ล่าสุดยังไม่มีคลิปคัดลอกไฟล์การตั้งค่าออกเมื่อสักครู่เมื่อวานการตั้งค่า Reelทั่วไปภาษาระบบวิดีโออัตราเฟรมนับถอยหลังปิดโคเดกวิดีโอขณะอัดแสดงตัวชี้ให้ตัวชี้ปรากฏในคลิปไฮไลต์การคลิกมีวงแหวนขึ้นตรงที่คุณคลิกใช้ไม่ได้บนระบบนี้คีย์ลัดเริ่ม / หยุดอัดกำหนดจุดซูมขณะอัด ให้ซูมเข้าที่ตัวชี้กดคีย์ลัดไม่มีไม่มีคีย์ลัดลบคีย์ลัดแอปอื่นใช้คีย์ลัดนี้อยู่ซูมซูมอัตโนมัติเมื่อคลิกซูมเข้าตรงที่คุณคลิกในคลิปใหม่ระดับการซูมการบันทึกบันทึกลงค่าเริ่มต้นเลือก…บันทึกคลิปลงเลือกรูปแบบเริ่มต้นอัตราเฟรม GIFขนาด GIFเกี่ยวกับกิตติกรรมประกาศซอฟต์แวร์โอเพนซอร์สที่ Reel ใช้แสดงชื่อคลิปภาพตัวอย่างไทม์ไลน์จุดเริ่มต้นที่ตัดจุดสิ้นสุดที่ตัดลากที่จับเพื่อตัด · คลิกแทร็กเพื่อข้ามไปรูปแบบทิ้งบันทึกเป็น…คัดลอกบันทึกกำลังส่งออกทิ้งคลิปแล้วคัดลอกแล้ว — วางได้ทุกที่ภาพตัวอย่างต้องใช้ตัวถอดรหัส H.264 ของ GStreamer: ติดตั้ง gst-libav (gstreamer1.0-libav บน Debian และ Ubuntu) ส่วนการบันทึกและการส่งออกยังใช้ได้ตามปกติแทร็กซูมจุดเริ่มซูมจุดสิ้นสุดซูมลบการซูมลบการซูมแล้วเพิ่มการซูมที่หัวเล่นตัวควบคุมการอัดหยุดและบันทึกย่อแสดงตัวควบคุมการอัดย้ายตัวควบคุมการอัดกำลังเริ่มอัดกำลังหยุดอัดกำลังอัดกำหนดจุดซูมแล้วยินดีต้อนรับสู่ Reelยินดีต้อนรับการบันทึกหน้าจอคีย์ลัดให้สิทธิ์เพียงอย่างเดียว ก็พร้อมอัดแล้วเริ่มต้นใช้งานReel กำลังอัดพื้นที่ส่วนหนึ่งของหน้าต่างอนุญาตการบันทึกหน้าจอเปิด Reel ในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอ แล้วเปิด Reel ใหม่เปิดการตั้งค่าระบบเปิดแล้วเปิดอยู่เปิด Reel ใหม่กำลังรอให้คุณเปิดในการตั้งค่าระบบ…Reel อัดหน้าจอได้แล้วmacOS จะใช้สิทธิ์นี้เมื่อเปิด Reel ใหม่แอปประชุมเบราว์เซอร์จำคีย์ลัดนี้ไว้กดในแอปใดก็ได้เพื่อเริ่มอัดพื้นที่ยังไม่ได้ตั้งคีย์ลัดเปลี่ยนคีย์ลัดย้อนกลับถัดไปเสร็จแล้วเริ่มอัดReel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releasesReel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม",
-	[]uint16{
-		4, 18, 9, 3, 24, 36, 15, 30, 18, 147, 166, 81, 57, 141, 12, 51,
-		81, 115, 66, 142, 103, 49, 46, 24, 42, 30, 41, 30, 32, 32, 36, 60,
-		102, 38, 35, 41, 21, 33, 33, 23, 12, 27, 12, 30, 27, 33, 42, 35,
-		24, 36, 18, 24, 21, 18, 36, 30, 30, 9, 36, 24, 35, 18, 12, 12,
-		18, 27, 30, 9, 33, 18, 30, 60, 39, 75, 54, 21, 39, 33, 76, 27,
-		15, 36, 27, 72, 9, 63, 90, 33, 27, 24, 33, 18, 36, 15, 42, 31,
-		16, 27, 45, 81, 12, 24, 33, 24, 51, 48, 115, 18, 12, 33, 18, 18,
-		33, 36, 71, 319, 24, 33, 39, 24, 36, 63, 45, 39, 9, 57, 57, 39,
-		36, 24, 45, 50, 36, 45, 21, 115, 42, 110, 63, 251, 54, 24, 24, 30,
-		102, 53, 93, 27, 33, 45, 102, 60, 42, 24, 15, 51, 1355, 116,
-	})
+// textsTh are the messages without arguments in th, one a line.
+var textsTh = i18n.NewTextLines(`
+Reel
+ยกเลิก
+อัด
+Esc
+เว้นวรรค
+อัตราส่วนภาพ
+อิสระ
+คัดลอกแล้ว
+เลิกทำ
+คอมพิวเตอร์เครื่องนี้ใช้ HEVC ไม่ได้ Reel จึงบันทึกเป็น H.264
+การบันทึกหยุดโดยไม่คาดคิด ส่วนที่บันทึกไว้แล้วยังเก็บไว้
+ระบบไม่อนุญาตให้ Reel อัดหน้าจอ
+ไม่มีจอแสดงผลให้อัด
+Reel อัดไม่ได้ เพราะไม่พบตัวเข้ารหัสวิดีโอในระบบนี้
+ตกลง
+เลือกสิ่งที่จะอัด
+ลากที่ใดก็ได้เพื่อเลือกใหม่
+ลากด้านในเพื่อย้าย · ลากมุมเพื่อปรับขนาด
+สัดส่วนจะล็อกรูปทรงไว้
+เลื่อนตัวชี้เพื่อไฮไลต์หน้าต่าง แล้วคลิกเพื่ออัด
+คลิกหน้าจอเพื่อเลือก หรือกดเว้นวรรค
+กำลังอัด · พื้นที่
+กำลังอัด · หน้าจอ
+เริ่มเลย
+ตัวเลือกการอัด
+นับถอยหลัง
+นับถอยหลัง: ปิด
+แสดงตัวชี้
+ตัวชี้: แสดง
+ตัวชี้: ซ่อน
+เลือกพื้นที่
+ลากเพื่อเลือกพื้นที่
+ภาพนิ่งของหน้าจอสำหรับเลือกพื้นที่
+Reel · กำลังเริ่ม
+Reel · กำลังหยุด
+Reel · กำลังส่งออก
+หยุดอัด
+กำลังส่งออก
+การตั้งค่า…
+ออกจาก Reel
+หยุด
+เริ่มใหม่
+ทิ้ง
+อัดพื้นที่
+อัดหน้าจอ
+อัดหน้าต่าง
+เปิดคลิปล่าสุด
+แผงด่วนของ Reel
+เริ่มอัด
+สิ่งที่จะอัด
+หน้าจอ
+หน้าต่าง
+พื้นที่
+ล่าสุด
+ยังไม่มีคลิป
+คัดลอกไฟล์
+การตั้งค่า
+ออก
+เมื่อสักครู่
+เมื่อวาน
+การตั้งค่า Reel
+ทั่วไป
+ภาษา
+ระบบ
+วิดีโอ
+อัตราเฟรม
+นับถอยหลัง
+ปิด
+โคเดกวิดีโอ
+ขณะอัด
+แสดงตัวชี้
+ให้ตัวชี้ปรากฏในคลิป
+ไฮไลต์การคลิก
+มีวงแหวนขึ้นตรงที่คุณคลิก
+ใช้ไม่ได้บนระบบนี้
+คีย์ลัด
+เริ่ม / หยุดอัด
+กำหนดจุดซูม
+ขณะอัด ให้ซูมเข้าที่ตัวชี้
+กดคีย์ลัด
+ไม่มี
+ไม่มีคีย์ลัด
+ลบคีย์ลัด
+แอปอื่นใช้คีย์ลัดนี้อยู่
+ซูม
+ซูมอัตโนมัติเมื่อคลิก
+ซูมเข้าตรงที่คุณคลิกในคลิปใหม่
+ระดับการซูม
+การบันทึก
+บันทึกลง
+ค่าเริ่มต้น
+เลือก…
+บันทึกคลิปลง
+เลือก
+รูปแบบเริ่มต้น
+อัตราเฟรม GIF
+ขนาด GIF
+เกี่ยวกับ
+กิตติกรรมประกาศ
+ซอฟต์แวร์โอเพนซอร์สที่ Reel ใช้
+แสดง
+ชื่อคลิป
+ภาพตัวอย่าง
+ไทม์ไลน์
+จุดเริ่มต้นที่ตัด
+จุดสิ้นสุดที่ตัด
+ลากที่จับเพื่อตัด · คลิกแทร็กเพื่อข้ามไป
+รูปแบบ
+ทิ้ง
+บันทึกเป็น…
+คัดลอก
+บันทึก
+กำลังส่งออก
+ทิ้งคลิปแล้ว
+คัดลอกแล้ว — วางได้ทุกที่
+ภาพตัวอย่างต้องใช้ตัวถอดรหัส H.264 ของ GStreamer: ติดตั้ง gst-libav (gstreamer1.0-libav บน Debian และ Ubuntu) ส่วนการบันทึกและการส่งออกยังใช้ได้ตามปกติ
+แทร็กซูม
+จุดเริ่มซูม
+จุดสิ้นสุดซูม
+ลบการซูม
+ลบการซูมแล้ว
+เพิ่มการซูมที่หัวเล่น
+ตัวควบคุมการอัด
+หยุดและบันทึก
+ย่อ
+แสดงตัวควบคุมการอัด
+ย้ายตัวควบคุมการอัด
+กำลังเริ่มอัด
+กำลังหยุดอัด
+กำลังอัด
+กำหนดจุดซูมแล้ว
+ยินดีต้อนรับสู่ Reel
+ยินดีต้อนรับ
+การบันทึกหน้าจอ
+คีย์ลัด
+ให้สิทธิ์เพียงอย่างเดียว ก็พร้อมอัดแล้ว
+เริ่มต้นใช้งาน
+Reel กำลังอัดพื้นที่ส่วนหนึ่งของหน้าต่าง
+อนุญาตการบันทึกหน้าจอ
+เปิด Reel ในการตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การบันทึกหน้าจอ แล้วเปิด Reel ใหม่
+เปิดการตั้งค่าระบบ
+เปิดแล้ว
+เปิดอยู่
+เปิด Reel ใหม่
+กำลังรอให้คุณเปิดในการตั้งค่าระบบ…
+Reel อัดหน้าจอได้แล้ว
+macOS จะใช้สิทธิ์นี้เมื่อเปิด Reel ใหม่
+แอปประชุม
+เบราว์เซอร์
+จำคีย์ลัดนี้ไว้
+กดในแอปใดก็ได้เพื่อเริ่มอัดพื้นที่
+ยังไม่ได้ตั้งคีย์ลัด
+เปลี่ยนคีย์ลัด
+ย้อนกลับ
+ถัดไป
+เสร็จแล้วเริ่มอัด
+Reel ใช้ไลบรารีของโครงการ FFmpeg (ffmpeg.org) ภายใต้ GNU Lesser General Public License 2.1 โดยมี LAME ลิงก์อยู่ภายในภายใต้สัญญาอนุญาตเดียวกัน รวมถึง libvpx, Opus, dav1d, libaom, libxml2, libvpl ของ Intel (Windows) และ OpenH264 ของ Cisco (Linux) ภายใต้สัญญาอนุญาต BSD และ MIT ด้านล่าง ไลบรารีเหล่านี้มาพร้อมกับ Reel ในรูปแบบไลบรารีที่ใช้ร่วมกัน ซึ่งคุณแทนที่ด้วยเวอร์ชันของคุณเองได้ และคุณทำวิศวกรรมย้อนกลับ Reel เพื่อดีบักการเปลี่ยนแปลงดังกล่าวได้ ซอร์สโค้ดฉบับสมบูรณ์ ได้แก่ ไฟล์เก็บถาวรรุ่นเผยแพร่ของ FFmpeg และ LAME พร้อมแพตช์ที่ใช้กับ FFmpeg แนบไว้กับ Reel ทุกรุ่นสำหรับ Windows และ Linux ที่ https://github.com/nsgo-dev/reel-app/releases
+Reel รุ่นบิลด์นี้ไม่มีประกาศของบุคคลที่สาม
+`)
 
-// textsTr are the messages without arguments in tr.
-var textsTr = i18n.NewTexts("ReelVazgeçKayıtEscBoşlukEn boy oranıSerbestKopyalandıGeri AlHEVC bu bilgisayarda kullanılamıyor, bu yüzden Reel H.264 ile kaydediyorKayıt beklenmedik şekilde durdu. Kaydedilen kısım saklandı.Sistem, Reel'in ekranı kaydetmesine izin vermedi.Kaydedilecek ekran yok.Reel kayıt yapamıyor çünkü bu sistemde bir video kodlayıcı bulamadı.TamamNeyi kaydedeceğinizi seçinYeni seçim için herhangi bir yere sürükleyinTaşımak için içini, boyutlandırmak için köşeleri sürükleyinOran, şekli sabitlerVurgulamak için imleci bir pencereye getirin, kaydetmek için tıklayınSeçmek için bir ekrana tıklayın ya da Boşluk tuşuna basınKayıt · AlanKayıt · EkranHemen başlaKayıt seçenekleriGeri sayımGeri sayım: kapalıİmleci Gösterİmleç: görünürİmleç: gizliAlan SeçinBir alan seçmek için sürükleyinAlan seçmek için dondurulmuş ekranReel · BaşlatılıyorReel · DurduruluyorReel · Dışa aktarılıyorKaydı durdurDışa aktarılıyorAyarlar…Reel'den ÇıkDurdurBaştan AlSilAlanı KaydetEkranı KaydetPencereyi KaydetSon Kaydı AçReel hızlı paneliKaydı BaşlatNe kaydedilecekEkranPencereAlanSon kayıtlarHenüz kayıt yokDosyayı kopyalaAyarlarÇıkAz önceDünReel AyarlarıGenelDilSistemVideoKare hızıGeri sayımKapalıVideo kodekiKayıt sırasındaİmleci gösterİmleci kayıtlara dahil etTıklamaları vurgulaTıkladığınız yerde bir halka belirirBu sistemde kullanılamıyorKısayolKaydı başlat / durdurYakınlaştırma işaretleKayıt sırasında imlecin olduğu yeri yakınlaştırırKısayola basınYokKısayol yokKısayolu kaldırBu kısayolu başka bir uygulama kullanıyorYakınlaştırmaTıklamalarda otomatik yakınlaştırYeni kayıtlarda tıkladığınız yeri yakınlaştırırYakınlaştırma düzeyiKaydetmeKayıt yeriVarsayılanSeç…Kayıtların Kaydedileceği YerSeçVarsayılan biçimGIF kare hızıGIF boyutuHakkındaTeşekkürlerReel'in kullandığı açık kaynak yazılımlarGösterKayıt başlığıÖnizlemeZaman çizelgesiKırpma başlangıcıKırpma sonuKırpmak için tutamaçları sürükleyin · atlamak için çizelgeye tıklayınBiçimSilFarklı Kaydet…KopyalaKaydetDışa aktarılıyorKayıt silindiKopyalandı — istediğiniz yere yapıştırınÖnizleme için GStreamer'ın H.264 kod çözücüsü gerekir: gst-libav paketini yükleyin (Debian ve Ubuntu'da gstreamer1.0-libav). Kaydetme ve dışa aktarma çalışmaya devam eder.Yakınlaştırma iziYakınlaştırma başlangıcıYakınlaştırma sonuYakınlaştırmayı kaldırYakınlaştırma kaldırıldıOynatma konumuna yakınlaştırma ekleKayıt kontrolleriDurdur ve kaydetDaraltKayıt kontrollerini gösterKayıt kontrollerini taşıKayıt başlatılıyorKayıt durduruluyorKaydediliyorYakınlaştırma işaretlendiReel'e hoş geldinizHoş geldinizEkran KaydıKısayolTek bir izin verin, kayda hazırsınız.BaşlayınReel bir pencerenin bir alanını kaydediyorEkran kaydına izin verinSistem Ayarları › Gizlilik ve Güvenlik › Ekran Kaydı bölümünde Reel'i etkinleştirin, ardından Reel'i yeniden açın.Sistem Ayarları'nı AçEtkinleştirdimEtkinReel'i Yeniden BaşlatSistem Ayarları'nda etkinleştirmeniz bekleniyor…Reel ekranı kaydedebilirmacOS bunu Reel yeniden açıldığında uygular.Toplantı uygulamasıTarayıcıBu kısayolu unutmayınAlan kaydı başlatmak için herhangi bir uygulamada bu kısayola basın.Kısayol ayarlanmadı.Kısayolu değiştirGeriİleriBitir ve kayda başlaReel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir.Reel'in bu derlemesinde üçüncü taraf bildirimi yok.",
-	[]uint16{
-		4, 7, 6, 3, 7, 13, 7, 11, 7, 75, 64, 50, 23, 76, 5, 28,
-		48, 69, 21, 73, 64, 14, 15, 12, 19, 11, 20, 15, 19, 14, 11, 35,
-		37, 23, 20, 28, 13, 20, 10, 14, 6, 10, 3, 13, 14, 16, 14, 19,
-		14, 15, 5, 7, 4, 13, 17, 16, 7, 5, 8, 4, 14, 5, 3, 6,
-		5, 11, 11, 7, 12, 18, 15, 27, 21, 41, 28, 8, 23, 26, 57, 16,
-		3, 12, 17, 44, 16, 37, 57, 24, 8, 11, 11, 7, 31, 4, 18, 15,
-		10, 9, 13, 48, 7, 18, 9, 16, 21, 12, 80, 6, 3, 17, 7, 6,
-		20, 14, 48, 185, 20, 30, 21, 27, 30, 38, 18, 16, 6, 28, 27, 22,
-		19, 12, 29, 20, 13, 12, 8, 40, 10, 44, 25, 128, 24, 15, 5, 22,
-		52, 25, 49, 21, 10, 23, 73, 22, 20, 4, 6, 21, 736, 55,
-	})
+// textsTr are the messages without arguments in tr, one a line.
+var textsTr = i18n.NewTextLines(`
+Reel
+Vazgeç
+Kayıt
+Esc
+Boşluk
+En boy oranı
+Serbest
+Kopyalandı
+Geri Al
+HEVC bu bilgisayarda kullanılamıyor, bu yüzden Reel H.264 ile kaydediyor
+Kayıt beklenmedik şekilde durdu. Kaydedilen kısım saklandı.
+Sistem, Reel'in ekranı kaydetmesine izin vermedi.
+Kaydedilecek ekran yok.
+Reel kayıt yapamıyor çünkü bu sistemde bir video kodlayıcı bulamadı.
+Tamam
+Neyi kaydedeceğinizi seçin
+Yeni seçim için herhangi bir yere sürükleyin
+Taşımak için içini, boyutlandırmak için köşeleri sürükleyin
+Oran, şekli sabitler
+Vurgulamak için imleci bir pencereye getirin, kaydetmek için tıklayın
+Seçmek için bir ekrana tıklayın ya da Boşluk tuşuna basın
+Kayıt · Alan
+Kayıt · Ekran
+Hemen başla
+Kayıt seçenekleri
+Geri sayım
+Geri sayım: kapalı
+İmleci Göster
+İmleç: görünür
+İmleç: gizli
+Alan Seçin
+Bir alan seçmek için sürükleyin
+Alan seçmek için dondurulmuş ekran
+Reel · Başlatılıyor
+Reel · Durduruluyor
+Reel · Dışa aktarılıyor
+Kaydı durdur
+Dışa aktarılıyor
+Ayarlar…
+Reel'den Çık
+Durdur
+Baştan Al
+Sil
+Alanı Kaydet
+Ekranı Kaydet
+Pencereyi Kaydet
+Son Kaydı Aç
+Reel hızlı paneli
+Kaydı Başlat
+Ne kaydedilecek
+Ekran
+Pencere
+Alan
+Son kayıtlar
+Henüz kayıt yok
+Dosyayı kopyala
+Ayarlar
+Çık
+Az önce
+Dün
+Reel Ayarları
+Genel
+Dil
+Sistem
+Video
+Kare hızı
+Geri sayım
+Kapalı
+Video kodeki
+Kayıt sırasında
+İmleci göster
+İmleci kayıtlara dahil et
+Tıklamaları vurgula
+Tıkladığınız yerde bir halka belirir
+Bu sistemde kullanılamıyor
+Kısayol
+Kaydı başlat / durdur
+Yakınlaştırma işaretle
+Kayıt sırasında imlecin olduğu yeri yakınlaştırır
+Kısayola basın
+Yok
+Kısayol yok
+Kısayolu kaldır
+Bu kısayolu başka bir uygulama kullanıyor
+Yakınlaştırma
+Tıklamalarda otomatik yakınlaştır
+Yeni kayıtlarda tıkladığınız yeri yakınlaştırır
+Yakınlaştırma düzeyi
+Kaydetme
+Kayıt yeri
+Varsayılan
+Seç…
+Kayıtların Kaydedileceği Yer
+Seç
+Varsayılan biçim
+GIF kare hızı
+GIF boyutu
+Hakkında
+Teşekkürler
+Reel'in kullandığı açık kaynak yazılımlar
+Göster
+Kayıt başlığı
+Önizleme
+Zaman çizelgesi
+Kırpma başlangıcı
+Kırpma sonu
+Kırpmak için tutamaçları sürükleyin · atlamak için çizelgeye tıklayın
+Biçim
+Sil
+Farklı Kaydet…
+Kopyala
+Kaydet
+Dışa aktarılıyor
+Kayıt silindi
+Kopyalandı — istediğiniz yere yapıştırın
+Önizleme için GStreamer'ın H.264 kod çözücüsü gerekir: gst-libav paketini yükleyin (Debian ve Ubuntu'da gstreamer1.0-libav). Kaydetme ve dışa aktarma çalışmaya devam eder.
+Yakınlaştırma izi
+Yakınlaştırma başlangıcı
+Yakınlaştırma sonu
+Yakınlaştırmayı kaldır
+Yakınlaştırma kaldırıldı
+Oynatma konumuna yakınlaştırma ekle
+Kayıt kontrolleri
+Durdur ve kaydet
+Daralt
+Kayıt kontrollerini göster
+Kayıt kontrollerini taşı
+Kayıt başlatılıyor
+Kayıt durduruluyor
+Kaydediliyor
+Yakınlaştırma işaretlendi
+Reel'e hoş geldiniz
+Hoş geldiniz
+Ekran Kaydı
+Kısayol
+Tek bir izin verin, kayda hazırsınız.
+Başlayın
+Reel bir pencerenin bir alanını kaydediyor
+Ekran kaydına izin verin
+Sistem Ayarları › Gizlilik ve Güvenlik › Ekran Kaydı bölümünde Reel'i etkinleştirin, ardından Reel'i yeniden açın.
+Sistem Ayarları'nı Aç
+Etkinleştirdim
+Etkin
+Reel'i Yeniden Başlat
+Sistem Ayarları'nda etkinleştirmeniz bekleniyor…
+Reel ekranı kaydedebilir
+macOS bunu Reel yeniden açıldığında uygular.
+Toplantı uygulaması
+Tarayıcı
+Bu kısayolu unutmayın
+Alan kaydı başlatmak için herhangi bir uygulamada bu kısayola basın.
+Kısayol ayarlanmadı.
+Kısayolu değiştir
+Geri
+İleri
+Bitir ve kayda başla
+Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, dav1d, libaom, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir.
+Reel'in bu derlemesinde üçüncü taraf bildirimi yok.
+`)
 
-// textsVi are the messages without arguments in vi.
-var textsVi = i18n.NewTexts("ReelHủyGhiEscPhím cáchTỷ lệ khung hìnhTự doĐã sao chépHoàn tácHEVC không khả dụng trên máy tính này nên Reel ghi bằng H.264Quá trình ghi đã dừng đột ngột. Phần đã ghi được giữ lại.Hệ thống không cho phép Reel ghi màn hình.Không có màn hình nào để ghi.Reel không thể ghi vì không tìm thấy bộ mã hóa video nào trên hệ thống này.OKChọn nội dung cần ghiKéo ở bất kỳ đâu để chọn vùng mớiKéo bên trong để di chuyển · kéo góc để đổi kích thướcTỷ lệ giữ nguyên hình dạngDi con trỏ để làm nổi bật cửa sổ, nhấp để ghiNhấp vào một màn hình để chọn, hoặc nhấn Phím cáchĐang ghi · VùngĐang ghi · Màn hìnhBắt đầu ngayTùy chọn ghiĐếm ngượcĐếm ngược: tắtHiện con trỏCon trỏ: hiệnCon trỏ: ẩnChọn vùngKéo để chọn vùngẢnh tĩnh của màn hình để chọn vùngReel · Đang bắt đầuReel · Đang dừngReel · Đang xuấtDừng ghiĐang xuấtCài đặt…Thoát ReelDừngBắt đầu lạiHủyGhi vùngGhi màn hìnhGhi cửa sổMở bản ghi gần nhấtBảng nhanh ReelBắt đầu ghiNội dung cần ghiMàn hìnhCửa sổVùngGần đâyChưa có bản ghi nàoSao chép tệpCài đặtThoátVừa xongHôm quaCài đặt ReelChungNgôn ngữHệ thốngVideoTốc độ khung hìnhĐếm ngượcTắtCodec videoKhi đang ghiHiện con trỏHiển thị con trỏ trong bản ghiLàm nổi bật cú nhấpMột vòng tròn hiện ra nơi bạn nhấpKhông khả dụng trên hệ thống nàyPhím tắtBắt đầu / dừng ghiĐánh dấu phóng toKhi đang ghi, phóng to vào con trỏNhấn phím tắtKhông cóKhông có phím tắtXóa phím tắtỨng dụng khác đang dùng phím tắt nàyPhóng toTự động phóng to khi nhấpPhóng to nơi bạn nhấp trong các bản ghi mớiMức phóng toLưu trữLưu vàoMặc địnhChọn…Lưu bản ghi vàoChọnĐịnh dạng mặc địnhTốc độ khung hình GIFKích thước GIFGiới thiệuGhi côngPhần mềm mã nguồn mở mà Reel sử dụngXemTiêu đề bản ghiBản xem trướcDòng thời gianĐiểm cắt đầuĐiểm cắt cuốiKéo tay cầm để cắt · nhấp vào dòng thời gian để tuaĐịnh dạngHủyLưu thành…Sao chépLưuĐang xuấtĐã hủy bản ghiĐã sao chép — dán vào bất cứ đâuBản xem trước cần bộ giải mã H.264 của GStreamer: hãy cài gst-libav (gstreamer1.0-libav trên Debian và Ubuntu). Việc lưu và xuất vẫn hoạt động bình thường.Làn phóng toĐầu đoạn phóng toCuối đoạn phóng toXóa phóng toĐã xóa phóng toThêm phóng to tại đầu phátĐiều khiển ghiDừng và lưuThu gọnHiện điều khiển ghiDi chuyển thanh điều khiển ghiĐang bắt đầu ghiĐang dừng ghiĐang ghiĐã đánh dấu phóng toChào mừng đến với ReelChào mừngGhi màn hìnhPhím tắtCấp một quyền là bạn có thể bắt đầu ghi.Bắt đầuReel đang ghi một vùng của cửa sổCho phép ghi màn hìnhBật Reel trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Ghi màn hình, rồi mở lại Reel.Mở Cài đặt hệ thốngTôi đã bậtĐã bậtKhởi động lại ReelĐang chờ bạn bật trong Cài đặt hệ thống…Reel có thể ghi màn hìnhmacOS sẽ áp dụng sau khi Reel mở lại.Ứng dụng họpTrình duyệtHãy nhớ phím tắt nàyNhấn trong bất kỳ ứng dụng nào để bắt đầu ghi một vùng.Chưa đặt phím tắt.Đổi phím tắtQuay lạiTiếpHoàn tất và ghiReel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases.Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba.",
-	[]uint16{
-		4, 5, 3, 3, 11, 21, 7, 14, 10, 73, 80, 50, 37, 94, 2, 27,
-		50, 74, 36, 64, 68, 18, 23, 17, 15, 15, 22, 16, 17, 15, 12, 23,
-		47, 26, 20, 20, 10, 12, 14, 11, 6, 18, 5, 9, 14, 14, 27, 17,
-		16, 20, 10, 10, 5, 11, 24, 15, 11, 6, 10, 8, 16, 5, 11, 12,
-		5, 23, 15, 5, 11, 13, 16, 38, 27, 45, 43, 11, 25, 22, 39, 18,
-		10, 22, 16, 47, 9, 33, 54, 15, 10, 9, 13, 9, 19, 6, 28, 27,
-		18, 14, 9, 50, 3, 21, 18, 17, 20, 20, 69, 14, 5, 14, 9, 4,
-		12, 20, 45, 190, 14, 24, 24, 14, 19, 34, 19, 15, 9, 26, 37, 22,
-		16, 9, 27, 30, 12, 14, 11, 57, 12, 43, 24, 121, 29, 15, 10, 25,
-		57, 29, 46, 18, 14, 27, 77, 25, 18, 10, 6, 19, 820, 78,
-	})
+// textsVi are the messages without arguments in vi, one a line.
+var textsVi = i18n.NewTextLines(`
+Reel
+Hủy
+Ghi
+Esc
+Phím cách
+Tỷ lệ khung hình
+Tự do
+Đã sao chép
+Hoàn tác
+HEVC không khả dụng trên máy tính này nên Reel ghi bằng H.264
+Quá trình ghi đã dừng đột ngột. Phần đã ghi được giữ lại.
+Hệ thống không cho phép Reel ghi màn hình.
+Không có màn hình nào để ghi.
+Reel không thể ghi vì không tìm thấy bộ mã hóa video nào trên hệ thống này.
+OK
+Chọn nội dung cần ghi
+Kéo ở bất kỳ đâu để chọn vùng mới
+Kéo bên trong để di chuyển · kéo góc để đổi kích thước
+Tỷ lệ giữ nguyên hình dạng
+Di con trỏ để làm nổi bật cửa sổ, nhấp để ghi
+Nhấp vào một màn hình để chọn, hoặc nhấn Phím cách
+Đang ghi · Vùng
+Đang ghi · Màn hình
+Bắt đầu ngay
+Tùy chọn ghi
+Đếm ngược
+Đếm ngược: tắt
+Hiện con trỏ
+Con trỏ: hiện
+Con trỏ: ẩn
+Chọn vùng
+Kéo để chọn vùng
+Ảnh tĩnh của màn hình để chọn vùng
+Reel · Đang bắt đầu
+Reel · Đang dừng
+Reel · Đang xuất
+Dừng ghi
+Đang xuất
+Cài đặt…
+Thoát Reel
+Dừng
+Bắt đầu lại
+Hủy
+Ghi vùng
+Ghi màn hình
+Ghi cửa sổ
+Mở bản ghi gần nhất
+Bảng nhanh Reel
+Bắt đầu ghi
+Nội dung cần ghi
+Màn hình
+Cửa sổ
+Vùng
+Gần đây
+Chưa có bản ghi nào
+Sao chép tệp
+Cài đặt
+Thoát
+Vừa xong
+Hôm qua
+Cài đặt Reel
+Chung
+Ngôn ngữ
+Hệ thống
+Video
+Tốc độ khung hình
+Đếm ngược
+Tắt
+Codec video
+Khi đang ghi
+Hiện con trỏ
+Hiển thị con trỏ trong bản ghi
+Làm nổi bật cú nhấp
+Một vòng tròn hiện ra nơi bạn nhấp
+Không khả dụng trên hệ thống này
+Phím tắt
+Bắt đầu / dừng ghi
+Đánh dấu phóng to
+Khi đang ghi, phóng to vào con trỏ
+Nhấn phím tắt
+Không có
+Không có phím tắt
+Xóa phím tắt
+Ứng dụng khác đang dùng phím tắt này
+Phóng to
+Tự động phóng to khi nhấp
+Phóng to nơi bạn nhấp trong các bản ghi mới
+Mức phóng to
+Lưu trữ
+Lưu vào
+Mặc định
+Chọn…
+Lưu bản ghi vào
+Chọn
+Định dạng mặc định
+Tốc độ khung hình GIF
+Kích thước GIF
+Giới thiệu
+Ghi công
+Phần mềm mã nguồn mở mà Reel sử dụng
+Xem
+Tiêu đề bản ghi
+Bản xem trước
+Dòng thời gian
+Điểm cắt đầu
+Điểm cắt cuối
+Kéo tay cầm để cắt · nhấp vào dòng thời gian để tua
+Định dạng
+Hủy
+Lưu thành…
+Sao chép
+Lưu
+Đang xuất
+Đã hủy bản ghi
+Đã sao chép — dán vào bất cứ đâu
+Bản xem trước cần bộ giải mã H.264 của GStreamer: hãy cài gst-libav (gstreamer1.0-libav trên Debian và Ubuntu). Việc lưu và xuất vẫn hoạt động bình thường.
+Làn phóng to
+Đầu đoạn phóng to
+Cuối đoạn phóng to
+Xóa phóng to
+Đã xóa phóng to
+Thêm phóng to tại đầu phát
+Điều khiển ghi
+Dừng và lưu
+Thu gọn
+Hiện điều khiển ghi
+Di chuyển thanh điều khiển ghi
+Đang bắt đầu ghi
+Đang dừng ghi
+Đang ghi
+Đã đánh dấu phóng to
+Chào mừng đến với Reel
+Chào mừng
+Ghi màn hình
+Phím tắt
+Cấp một quyền là bạn có thể bắt đầu ghi.
+Bắt đầu
+Reel đang ghi một vùng của cửa sổ
+Cho phép ghi màn hình
+Bật Reel trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Ghi màn hình, rồi mở lại Reel.
+Mở Cài đặt hệ thống
+Tôi đã bật
+Đã bật
+Khởi động lại Reel
+Đang chờ bạn bật trong Cài đặt hệ thống…
+Reel có thể ghi màn hình
+macOS sẽ áp dụng sau khi Reel mở lại.
+Ứng dụng họp
+Trình duyệt
+Hãy nhớ phím tắt này
+Nhấn trong bất kỳ ứng dụng nào để bắt đầu ghi một vùng.
+Chưa đặt phím tắt.
+Đổi phím tắt
+Quay lại
+Tiếp
+Hoàn tất và ghi
+Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, dav1d, libaom, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases.
+Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba.
+`)
 
-// textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts("Reel取消录制Esc空格宽高比自由已复制撤销此电脑无法使用 HEVC，Reel 改用 H.264 录制录制意外停止，已录下的内容已保留。系统不允许 Reel 录制屏幕。没有可录制的显示器。Reel 无法录制，因为在此系统上找不到视频编码器。好选择要录制的内容在任意处拖动以重新框选在框内拖动以移动 · 拖动边角以调整大小选定比例后形状固定移动指针以高亮窗口，点击即可录制点击屏幕进行选择，或按空格键录制 · 区域录制 · 屏幕立即开始录制选项倒计时倒计时：关显示指针指针：显示指针：隐藏选择区域拖动以选择区域用于框选区域的屏幕定格画面Reel · 正在开始Reel · 正在停止Reel · 正在导出停止录制正在导出设置…退出 Reel停止重录丢弃录制区域录制屏幕录制窗口打开上次的录制Reel 快捷面板开始录制录制内容屏幕窗口区域最近录制还没有录制复制文件设置退出刚刚昨天Reel 设置通用语言跟随系统视频帧率倒计时关视频编码录制时显示指针将指针录入画面突出显示点击点击处会出现一个圆环此系统不支持快捷键开始 / 停止录制标记放大录制时放大指针所在位置按下快捷键无无快捷键移除快捷键其他应用正在使用此快捷键放大点击时自动放大新录制中在点击处自动放大放大倍数保存保存到默认选择…将录制保存到选择默认格式GIF 帧率GIF 尺寸关于致谢Reel 使用的开源软件查看录制标题预览时间轴裁剪起点裁剪终点拖动手柄裁剪 · 点击轨道跳转格式丢弃另存为…复制保存正在导出录制已丢弃已复制，可粘贴到任何地方预览需要 GStreamer 的 H.264 解码器：请安装 gst-libav（Debian 和 Ubuntu 上为 gstreamer1.0-libav）。保存和导出不受影响。放大轨道放大起点放大终点移除放大已移除放大在播放头处添加放大录制控制停止并保存收起显示录制控制条移动录制控制条正在开始录制正在停止录制正在录制已标记放大欢迎使用 Reel欢迎录屏快捷键只需授予一项权限，就能开始录制。开始使用Reel 正在录制窗口中的一块区域允许录屏在“系统设置 › 隐私与安全性 › 录屏”中打开 Reel，然后重新打开 Reel。打开系统设置我已打开已打开重新启动 Reel正在等待你在系统设置中打开…Reel 可以录制屏幕了Reel 重新打开后，macOS 才会应用此权限。会议应用浏览器记住这个快捷键在任意应用中按下它，即可开始区域录制。未设置快捷键。更改快捷键上一步下一步完成并开始录制Reel 使用 FFmpeg 项目（ffmpeg.org）的库，依据 GNU Lesser General Public License 2.1 授权，其中链接的 LAME 也依据同一许可证授权；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依据下方的 BSD 和 MIT 许可证授权。这些库以共享库的形式随 Reel 一同提供，你可以将其替换为自己的版本，也可以对 Reel 进行逆向工程以调试此类修改。它们的完整源代码，即 FFmpeg 和 LAME 的发布归档以及应用于 FFmpeg 的补丁，附在 Reel 每个 Windows 和 Linux 发布版本中：https://github.com/nsgo-dev/reel-app/releases此 Reel 版本未列出任何第三方声明。",
-	[]uint16{
-		4, 6, 6, 3, 6, 9, 6, 9, 6, 53, 51, 36, 30, 68, 3, 24,
-		33, 55, 27, 48, 42, 16, 16, 12, 12, 9, 15, 12, 15, 15, 12, 21,
-		39, 20, 20, 20, 12, 12, 9, 11, 6, 6, 6, 12, 12, 12, 21, 17,
-		12, 12, 6, 6, 6, 12, 15, 12, 6, 6, 6, 6, 11, 6, 6, 12,
-		6, 6, 9, 3, 12, 9, 12, 21, 18, 30, 18, 9, 21, 12, 33, 15,
-		3, 12, 15, 36, 6, 21, 36, 12, 6, 9, 6, 9, 18, 6, 12, 10,
-		10, 6, 6, 26, 6, 12, 6, 9, 12, 12, 40, 6, 6, 12, 6, 6,
-		12, 15, 36, 146, 12, 12, 12, 12, 15, 27, 12, 15, 6, 21, 21, 18,
-		18, 12, 15, 17, 6, 6, 9, 48, 12, 41, 12, 98, 18, 12, 9, 17,
-		42, 26, 53, 12, 9, 21, 57, 21, 15, 9, 9, 21, 658, 48,
-	})
+// textsZhHans are the messages without arguments in zh-Hans, one a line.
+var textsZhHans = i18n.NewTextLines(`
+Reel
+取消
+录制
+Esc
+空格
+宽高比
+自由
+已复制
+撤销
+此电脑无法使用 HEVC，Reel 改用 H.264 录制
+录制意外停止，已录下的内容已保留。
+系统不允许 Reel 录制屏幕。
+没有可录制的显示器。
+Reel 无法录制，因为在此系统上找不到视频编码器。
+好
+选择要录制的内容
+在任意处拖动以重新框选
+在框内拖动以移动 · 拖动边角以调整大小
+选定比例后形状固定
+移动指针以高亮窗口，点击即可录制
+点击屏幕进行选择，或按空格键
+录制 · 区域
+录制 · 屏幕
+立即开始
+录制选项
+倒计时
+倒计时：关
+显示指针
+指针：显示
+指针：隐藏
+选择区域
+拖动以选择区域
+用于框选区域的屏幕定格画面
+Reel · 正在开始
+Reel · 正在停止
+Reel · 正在导出
+停止录制
+正在导出
+设置…
+退出 Reel
+停止
+重录
+丢弃
+录制区域
+录制屏幕
+录制窗口
+打开上次的录制
+Reel 快捷面板
+开始录制
+录制内容
+屏幕
+窗口
+区域
+最近录制
+还没有录制
+复制文件
+设置
+退出
+刚刚
+昨天
+Reel 设置
+通用
+语言
+跟随系统
+视频
+帧率
+倒计时
+关
+视频编码
+录制时
+显示指针
+将指针录入画面
+突出显示点击
+点击处会出现一个圆环
+此系统不支持
+快捷键
+开始 / 停止录制
+标记放大
+录制时放大指针所在位置
+按下快捷键
+无
+无快捷键
+移除快捷键
+其他应用正在使用此快捷键
+放大
+点击时自动放大
+新录制中在点击处自动放大
+放大倍数
+保存
+保存到
+默认
+选择…
+将录制保存到
+选择
+默认格式
+GIF 帧率
+GIF 尺寸
+关于
+致谢
+Reel 使用的开源软件
+查看
+录制标题
+预览
+时间轴
+裁剪起点
+裁剪终点
+拖动手柄裁剪 · 点击轨道跳转
+格式
+丢弃
+另存为…
+复制
+保存
+正在导出
+录制已丢弃
+已复制，可粘贴到任何地方
+预览需要 GStreamer 的 H.264 解码器：请安装 gst-libav（Debian 和 Ubuntu 上为 gstreamer1.0-libav）。保存和导出不受影响。
+放大轨道
+放大起点
+放大终点
+移除放大
+已移除放大
+在播放头处添加放大
+录制控制
+停止并保存
+收起
+显示录制控制条
+移动录制控制条
+正在开始录制
+正在停止录制
+正在录制
+已标记放大
+欢迎使用 Reel
+欢迎
+录屏
+快捷键
+只需授予一项权限，就能开始录制。
+开始使用
+Reel 正在录制窗口中的一块区域
+允许录屏
+在“系统设置 › 隐私与安全性 › 录屏”中打开 Reel，然后重新打开 Reel。
+打开系统设置
+我已打开
+已打开
+重新启动 Reel
+正在等待你在系统设置中打开…
+Reel 可以录制屏幕了
+Reel 重新打开后，macOS 才会应用此权限。
+会议应用
+浏览器
+记住这个快捷键
+在任意应用中按下它，即可开始区域录制。
+未设置快捷键。
+更改快捷键
+上一步
+下一步
+完成并开始录制
+Reel 使用 FFmpeg 项目（ffmpeg.org）的库，依据 GNU Lesser General Public License 2.1 授权，其中链接的 LAME 也依据同一许可证授权；另使用 libvpx、Opus、dav1d、libaom、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依据下方的 BSD 和 MIT 许可证授权。这些库以共享库的形式随 Reel 一同提供，你可以将其替换为自己的版本，也可以对 Reel 进行逆向工程以调试此类修改。它们的完整源代码，即 FFmpeg 和 LAME 的发布归档以及应用于 FFmpeg 的补丁，附在 Reel 每个 Windows 和 Linux 发布版本中：https://github.com/nsgo-dev/reel-app/releases
+此 Reel 版本未列出任何第三方声明。
+`)
 
-// textsZhHant are the messages without arguments in zh-Hant.
-var textsZhHant = i18n.NewTexts("Reel取消錄影Esc空白鍵長寬比自由已複製還原此電腦無法使用 HEVC，Reel 改用 H.264 錄製錄製意外停止，已錄下的內容已保留。系統不允許 Reel 錄製螢幕。沒有可錄製的顯示器。Reel 無法錄製，因為在此系統上找不到視訊編碼器。好選擇要錄製的內容在任意處拖曳以重新選取在框內拖曳以移動 · 拖曳角落以調整大小選定比例後形狀固定移動指標以醒目標示視窗，點按即可錄影點按螢幕來選擇，或按空白鍵錄影 · 區域錄影 · 螢幕立即開始錄影選項倒數倒數：關閉顯示指標指標：顯示指標：隱藏選擇區域拖曳以選擇區域用來選取區域的螢幕靜止畫面Reel · 正在開始Reel · 正在停止Reel · 正在匯出停止錄影正在匯出設定…結束 Reel停止重錄捨棄錄製區域錄製螢幕錄製視窗打開上一段錄影Reel 快速面板開始錄影錄製內容螢幕視窗區域最近錄影還沒有錄影複製檔案設定結束剛剛昨天Reel 設定一般語言跟隨系統影片影格速率倒數關閉影片編碼錄影時顯示指標將指標錄進影片標示點按位置點按處會出現一個圓圈此系統不支援快速鍵開始／停止錄影標記縮放錄影時放大指標所在位置按下快速鍵無沒有快速鍵移除快速鍵其他 App 正在使用此快速鍵縮放點按時自動縮放在新的錄影中放大點按的位置縮放倍率儲存儲存到預設選擇…將錄影儲存到選擇預設格式GIF 影格速率GIF 尺寸關於致謝Reel 使用的開源軟體查看錄影標題預覽時間軸修剪起點修剪終點拖曳控點來修剪 · 點按軌道來跳轉格式捨棄另存新檔…複製儲存正在匯出已捨棄錄影已複製，可貼到任何地方預覽需要 GStreamer 的 H.264 解碼器：請安裝 gst-libav（在 Debian 和 Ubuntu 上為 gstreamer1.0-libav）。儲存和匯出不受影響。縮放軌道縮放起點縮放終點移除縮放已移除縮放在播放點加入縮放錄影控制項停止並儲存收合顯示錄影控制項移動錄影控制項正在開始錄影正在停止錄影正在錄影已標記縮放歡迎使用 Reel歡迎螢幕錄製快速鍵只要授予一項權限，就能開始錄影。開始使用Reel 正在錄製視窗中的一塊區域允許螢幕錄製在「系統設定 › 隱私權與安全性 › 螢幕錄製」中開啟 Reel，然後重新打開 Reel。打開系統設定我已開啟已開啟重新啟動 Reel正在等待你在系統設定中開啟…Reel 可以錄製螢幕了Reel 重新打開後，macOS 才會套用此權限。會議 App瀏覽器記住這組快速鍵在任何 App 中按下它，即可開始區域錄影。尚未設定快速鍵。更改快速鍵上一步下一步完成並開始錄影Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/reel-app/releases此 Reel 版本未列出任何第三方聲明。",
-	[]uint16{
-		4, 6, 6, 3, 9, 9, 6, 9, 6, 53, 51, 36, 30, 68, 3, 24,
-		33, 55, 27, 54, 39, 16, 16, 12, 12, 6, 15, 12, 15, 15, 12, 21,
-		39, 20, 20, 20, 12, 12, 9, 11, 6, 6, 6, 12, 12, 12, 21, 17,
-		12, 12, 6, 6, 6, 12, 15, 12, 6, 6, 6, 6, 11, 6, 6, 12,
-		6, 12, 6, 6, 12, 9, 12, 21, 18, 30, 18, 9, 21, 12, 33, 15,
-		3, 15, 15, 35, 6, 21, 39, 12, 6, 9, 6, 9, 18, 6, 12, 16,
-		10, 6, 6, 26, 6, 12, 6, 9, 12, 12, 46, 6, 6, 15, 6, 6,
-		12, 15, 33, 150, 12, 12, 12, 12, 15, 24, 15, 15, 6, 21, 21, 18,
-		18, 12, 15, 17, 6, 12, 9, 48, 12, 41, 18, 107, 18, 12, 9, 17,
-		42, 26, 53, 10, 9, 21, 56, 24, 15, 9, 9, 21, 685, 48,
-	})
+// textsZhHant are the messages without arguments in zh-Hant, one a line.
+var textsZhHant = i18n.NewTextLines(`
+Reel
+取消
+錄影
+Esc
+空白鍵
+長寬比
+自由
+已複製
+還原
+此電腦無法使用 HEVC，Reel 改用 H.264 錄製
+錄製意外停止，已錄下的內容已保留。
+系統不允許 Reel 錄製螢幕。
+沒有可錄製的顯示器。
+Reel 無法錄製，因為在此系統上找不到視訊編碼器。
+好
+選擇要錄製的內容
+在任意處拖曳以重新選取
+在框內拖曳以移動 · 拖曳角落以調整大小
+選定比例後形狀固定
+移動指標以醒目標示視窗，點按即可錄影
+點按螢幕來選擇，或按空白鍵
+錄影 · 區域
+錄影 · 螢幕
+立即開始
+錄影選項
+倒數
+倒數：關閉
+顯示指標
+指標：顯示
+指標：隱藏
+選擇區域
+拖曳以選擇區域
+用來選取區域的螢幕靜止畫面
+Reel · 正在開始
+Reel · 正在停止
+Reel · 正在匯出
+停止錄影
+正在匯出
+設定…
+結束 Reel
+停止
+重錄
+捨棄
+錄製區域
+錄製螢幕
+錄製視窗
+打開上一段錄影
+Reel 快速面板
+開始錄影
+錄製內容
+螢幕
+視窗
+區域
+最近錄影
+還沒有錄影
+複製檔案
+設定
+結束
+剛剛
+昨天
+Reel 設定
+一般
+語言
+跟隨系統
+影片
+影格速率
+倒數
+關閉
+影片編碼
+錄影時
+顯示指標
+將指標錄進影片
+標示點按位置
+點按處會出現一個圓圈
+此系統不支援
+快速鍵
+開始／停止錄影
+標記縮放
+錄影時放大指標所在位置
+按下快速鍵
+無
+沒有快速鍵
+移除快速鍵
+其他 App 正在使用此快速鍵
+縮放
+點按時自動縮放
+在新的錄影中放大點按的位置
+縮放倍率
+儲存
+儲存到
+預設
+選擇…
+將錄影儲存到
+選擇
+預設格式
+GIF 影格速率
+GIF 尺寸
+關於
+致謝
+Reel 使用的開源軟體
+查看
+錄影標題
+預覽
+時間軸
+修剪起點
+修剪終點
+拖曳控點來修剪 · 點按軌道來跳轉
+格式
+捨棄
+另存新檔…
+複製
+儲存
+正在匯出
+已捨棄錄影
+已複製，可貼到任何地方
+預覽需要 GStreamer 的 H.264 解碼器：請安裝 gst-libav（在 Debian 和 Ubuntu 上為 gstreamer1.0-libav）。儲存和匯出不受影響。
+縮放軌道
+縮放起點
+縮放終點
+移除縮放
+已移除縮放
+在播放點加入縮放
+錄影控制項
+停止並儲存
+收合
+顯示錄影控制項
+移動錄影控制項
+正在開始錄影
+正在停止錄影
+正在錄影
+已標記縮放
+歡迎使用 Reel
+歡迎
+螢幕錄製
+快速鍵
+只要授予一項權限，就能開始錄影。
+開始使用
+Reel 正在錄製視窗中的一塊區域
+允許螢幕錄製
+在「系統設定 › 隱私權與安全性 › 螢幕錄製」中開啟 Reel，然後重新打開 Reel。
+打開系統設定
+我已開啟
+已開啟
+重新啟動 Reel
+正在等待你在系統設定中開啟…
+Reel 可以錄製螢幕了
+Reel 重新打開後，macOS 才會套用此權限。
+會議 App
+瀏覽器
+記住這組快速鍵
+在任何 App 中按下它，即可開始區域錄影。
+尚未設定快速鍵。
+更改快速鍵
+上一步
+下一步
+完成並開始錄影
+Reel 使用 FFmpeg 專案（ffmpeg.org）的程式庫，依 GNU Lesser General Public License 2.1 授權，其中連結的 LAME 也依同一授權條款授權；另使用 libvpx、Opus、dav1d、libaom、libxml2、Intel 的 libvpl（Windows）和 Cisco 的 OpenH264（Linux），依下方的 BSD 和 MIT 授權條款授權。這些程式庫以共享程式庫的形式隨 Reel 一同提供，你可以將其替換為自己的版本，也可以對 Reel 進行逆向工程以除錯此類修改。它們的完整原始碼，即 FFmpeg 和 LAME 的發行封存檔以及套用於 FFmpeg 的修補程式，附在每個 Windows 和 Linux 版 Reel 發行版本中：https://github.com/nsgo-dev/reel-app/releases
+此 Reel 版本未列出任何第三方聲明。
+`)
 
 // texts returns the messages without arguments in lang, nil for a
 // language the catalog lacks.
@@ -11008,7 +14092,7 @@ func OnboardingFinish(cx *core.Scope) string { return textFor(cx, textOnboarding
 // OnboardingFinish is the package's OnboardingFinish in the language of msgs.
 func (msgs Messages) OnboardingFinish() string { return msgs.text(textOnboardingFinish) }
 
-// NoticesFFmpeg says "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases."
+// NoticesFFmpeg says "Reel uses libraries of the FFmpeg project (ffmpeg.org) under the GNU Lesser General Public License 2.1, with LAME linked into them under the same license, and libvpx, Opus, dav1d, libaom, libxml2, Intel's libvpl (Windows) and Cisco's OpenH264 (Linux) under the BSD and MIT licenses below. The libraries ship beside Reel as shared libraries, which you may replace with versions of your own, and you may reverse engineer Reel to debug such changes. Their complete source, FFmpeg's and LAME's release archives with the patch applied to FFmpeg, is attached to every Reel release for Windows and Linux at https://github.com/nsgo-dev/reel-app/releases."
 // in the language the app shows under cx.
 //
 // The license statement the LGPL 2.1 asks for, at the top of the acknowledgements window on Windows and Linux. Translate it faithfully; keep the project, library and license names, "GNU Lesser General Public License 2.1" and the URL exactly as they are.

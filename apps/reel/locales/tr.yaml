@@ -238,7 +238,7 @@ onboardingFinish: "Bitir ve kayda başla"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir."
+noticesFFmpeg: "Reel, FFmpeg projesinin (ffmpeg.org) kitaplıklarını GNU Lesser General Public License 2.1 kapsamında, bunlara aynı lisansla bağlanmış LAME ile birlikte; libvpx, Opus, dav1d, libaom, libxml2, Intel'in libvpl'ini (Windows) ve Cisco'nun OpenH264'ünü (Linux) ise aşağıdaki BSD ve MIT lisansları kapsamında kullanır. Kitaplıklar Reel'in yanında paylaşılan kitaplıklar olarak gelir; bunları kendi sürümlerinizle değiştirebilir ve bu değişikliklerde hata ayıklamak için Reel'e tersine mühendislik uygulayabilirsiniz. Tam kaynak kodları, yani FFmpeg'e uygulanan yamayla birlikte FFmpeg ve LAME sürüm arşivleri, Windows ve Linux için her Reel sürümüne https://github.com/nsgo-dev/reel-app/releases adresinde eklenmiştir."
 noticesNone: "Reel'in bu derlemesinde üçüncü taraf bildirimi yok."
 
 # ---- NSGo packages ----
@@ -307,6 +307,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{max} yıldız üzerinden {value}"
   listResults: "{n, plural, =0 {Sonuç yok} one {# sonuç} other {# sonuç}}"
+  sheetGrabber: "Sayfa boyutu"
+  editCut: "Kes"
+  editCopy: "Kopyala"
+  editPaste: "Yapıştır"
+  editSelectAll: "Tümünü Seç"
+  splitViewShowSidebar: "Kenar Çubuğunu Göster"
+  splitViewHideSidebar: "Kenar Çubuğunu Gizle"
+  richEditorDetails: "Ayrıntılar"
+  richEditorMoveBlock: "Bloğu taşımak için sürükleyin"
+  resizeHandle: "Yeniden boyutlandır"
+  resizeColumn: "{column} sütununu yeniden boyutlandır"
+  editorFoldLine: "{line}. satırı daralt"
+  editorUnfoldLine: "{line}. satırı genişlet"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Not"
@@ -314,6 +327,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "Önemli"
   alertWarning: "Uyarı"
   alertCaution: "Dikkat"
+  openLink: "Bağlantıyı Aç"
+  copyLink: "Bağlantıyı Kopyala"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "Düzen"
@@ -406,6 +421,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PgUp"
   keyPageDown: "PgDn"
   keySpace: "Boşluk"
+  guidePickerAccessibility: "“Sistem ve Uygulama Korumasını Geçersiz Kılma” bölümünde + düğmesini tıklayın. “Son İsteyenler” altında {app} uygulamasını seçin veya “Uygulama Seç…” seçeneğini tıklayın."
+  guidePickerAppManagement: "“Uygulama Yönetimi” bölümünde {app} uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+  guidePickerBluetooth: "“Bluetooth” bölümünde {app} uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+  guidePickerDeveloperTools: "“Geliştirici Araçları” bölümünde {app} uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+  guidePickerFullDiskAccess: "Gerekirse “Tam Disk Erişimi” bölümünü açın. {app} uygulamasını seçin veya eklemek için + düğmesini tıklayın."
+  guidePickerInputMonitoring: "“Girdi İzleme” bölümünde {app} uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+  guidePickerMediaLibrary: "“Medya ve Apple Music” bölümünde {app} uygulamasını açın. Listede yoksa eklemek için + düğmesini tıklayın."
+  guidePickerScreenRecording: "Ekran kaydı için üstteki listede {app} uygulamasını açın. Eklemek için üstteki + düğmesini kullanın."
+  guidePickerCopy: "Uygulama Yolunu Kopyala"
+  guidePickerCopied: "Kopyalandı"
+  guidePickerFailed: "Kopyalanamadı"
+  guidePickerPaste: "Seçim penceresinde ⇧⌘G tuşlarına basıp yapıştırın."
+  permissionSystemAndAppProtectionOverride: "Sistem ve Uygulama Korumasını Geçersiz Kılma"
+  file: "Dosya"
+  view: "Görüntü"
+  speech: "Konuşma"
+  roleTabPanel: "sekme paneli"
+  stateCurrent: "geçerli"
+  stateCurrentPage: "geçerli sayfa"
+  stateCurrentStep: "geçerli adım"
+  stateCurrentLocation: "geçerli konum"
+  stateCurrentDate: "geçerli tarih"
+  stateCurrentTime: "geçerli saat"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Yeni"
@@ -414,6 +452,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "Bir kerede paylaşmak için çok fazla. Daha az veya daha küçük öğe paylaşın."
   shareDone: "Bitti"
   shareCancel: "Vazgeç"
+  headerBadgeNew: "Yeni öğeler"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "{app} uygulamasının yeni bir sürümü var"

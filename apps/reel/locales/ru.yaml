@@ -238,7 +238,7 @@ onboardingFinish: "Готово, начать запись"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/reel-app/releases."
+noticesFFmpeg: "Reel использует библиотеки проекта FFmpeg (ffmpeg.org) по лицензии GNU Lesser General Public License 2.1, со встроенной в них LAME по той же лицензии, а также libvpx, Opus, dav1d, libaom, libxml2, libvpl от Intel (Windows) и OpenH264 от Cisco (Linux) по лицензиям BSD и MIT, приведённым ниже. Библиотеки поставляются рядом с Reel как общие библиотеки, которые вы можете заменить собственными версиями, и вы можете выполнять обратную разработку Reel для отладки таких изменений. Их полный исходный код — архивы выпусков FFmpeg и LAME с патчем, применённым к FFmpeg, — приложен к каждому выпуску Reel для Windows и Linux на https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "В этой сборке Reel нет уведомлений о стороннем ПО."
 
 # ---- NSGo packages ----
@@ -307,6 +307,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{value} из {max} звёзд"
   listResults: "{n, plural, =0 {Нет результатов} one {# результат} few {# результата} many {# результатов} other {# результата}}"
+  sheetGrabber: "Размер панели"
+  editCut: "Вырезать"
+  editCopy: "Скопировать"
+  editPaste: "Вставить"
+  editSelectAll: "Выбрать все"
+  splitViewShowSidebar: "Показать боковую панель"
+  splitViewHideSidebar: "Скрыть боковую панель"
+  richEditorDetails: "Подробности"
+  richEditorMoveBlock: "Перетащите, чтобы переместить блок"
+  resizeHandle: "Изменить размер"
+  resizeColumn: "Изменить ширину: {column}"
+  editorFoldLine: "Свернуть строку {line}"
+  editorUnfoldLine: "Развернуть строку {line}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Примечание"
@@ -314,6 +327,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "Важно"
   alertWarning: "Предупреждение"
   alertCaution: "Осторожно"
+  openLink: "Открыть ссылку"
+  copyLink: "Скопировать ссылку"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "Правка"
@@ -406,6 +421,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PgUp"
   keyPageDown: "PgDn"
   keySpace: "Пробел"
+  guidePickerAccessibility: "В разделе «Обход защиты системы и приложений» нажмите «+». Выберите {app} в списке «Недавно запрошено» или нажмите «Выбрать приложение…»."
+  guidePickerAppManagement: "Включите {app} в разделе «Управление приложениями». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+  guidePickerBluetooth: "Включите {app} в разделе «Bluetooth». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+  guidePickerDeveloperTools: "Включите {app} в разделе «Инструменты разработчика». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+  guidePickerFullDiskAccess: "При необходимости откройте «Доступ ко всему диску». Выберите {app} или нажмите «+», чтобы добавить приложение."
+  guidePickerInputMonitoring: "Включите {app} в разделе «Мониторинг ввода». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+  guidePickerMediaLibrary: "Включите {app} в разделе «Медиа и Apple Music». Если приложения нет в списке, нажмите «+», чтобы добавить его."
+  guidePickerScreenRecording: "Чтобы записывать экран, включите {app} в верхнем списке. Добавить приложение можно верхней кнопкой «+»."
+  guidePickerCopy: "Скопировать путь к приложению"
+  guidePickerCopied: "Скопировано"
+  guidePickerFailed: "Не удалось скопировать"
+  guidePickerPaste: "В окне выбора нажмите ⇧⌘G и вставьте путь."
+  permissionSystemAndAppProtectionOverride: "Обход защиты системы и приложений"
+  file: "Файл"
+  view: "Вид"
+  speech: "Речь"
+  roleTabPanel: "панель вкладки"
+  stateCurrent: "текущий элемент"
+  stateCurrentPage: "текущая страница"
+  stateCurrentStep: "текущий шаг"
+  stateCurrentLocation: "текущее место"
+  stateCurrentDate: "текущая дата"
+  stateCurrentTime: "текущее время"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Новое"
@@ -414,6 +452,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "Слишком много для одного раза. Поделитесь меньшим числом объектов или объектами поменьше."
   shareDone: "Готово"
   shareCancel: "Отменить"
+  headerBadgeNew: "Новые элементы"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "Доступна новая версия {app}"
