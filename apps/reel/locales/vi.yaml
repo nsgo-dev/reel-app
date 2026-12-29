@@ -236,7 +236,7 @@ onboardingFinish: "Hoàn tất và ghi"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases."
+noticesFFmpeg: "Reel sử dụng các thư viện của dự án FFmpeg (ffmpeg.org) theo GNU Lesser General Public License 2.1, với LAME được liên kết vào chúng theo cùng giấy phép, cùng libvpx, Opus, dav1d, libaom, libxml2, libvpl của Intel (Windows) và OpenH264 của Cisco (Linux) theo các giấy phép BSD và MIT dưới đây. Các thư viện này đi kèm Reel dưới dạng thư viện dùng chung, bạn có thể thay thế chúng bằng phiên bản của riêng mình, và bạn có thể dịch ngược Reel để gỡ lỗi những thay đổi đó. Mã nguồn đầy đủ của chúng, gồm các gói phát hành của FFmpeg và LAME cùng bản vá đã áp dụng cho FFmpeg, được đính kèm trong mọi bản phát hành Reel cho Windows và Linux tại https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Bản dựng Reel này không liệt kê thông báo nào của bên thứ ba."
 
 # ---- NSGo ----
@@ -305,6 +305,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{value}/{max} sao"
   listResults: "{n, plural, =0 {Không có kết quả} other {# kết quả}}"
+  sheetGrabber: "Kích thước trang tính"
+  editCut: "Cắt"
+  editCopy: "Sao chép"
+  editPaste: "Dán"
+  editSelectAll: "Chọn tất cả"
+  splitViewShowSidebar: "Hiển thị thanh bên"
+  splitViewHideSidebar: "Ẩn thanh bên"
+  richEditorDetails: "Chi tiết"
+  richEditorMoveBlock: "Kéo để di chuyển khối"
+  resizeHandle: "Đổi kích cỡ"
+  resizeColumn: "Đổi độ rộng của {column}"
+  editorFoldLine: "Thu gọn dòng {line}"
+  editorUnfoldLine: "Mở rộng dòng {line}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Ghi chú"
@@ -312,6 +325,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "Quan trọng"
   alertWarning: "Cảnh báo"
   alertCaution: "Thận trọng"
+  openLink: "Mở liên kết"
+  copyLink: "Sao chép liên kết"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "Sửa"
@@ -404,6 +419,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PgUp"
   keyPageDown: "PgDn"
   keySpace: "Dấu cách"
+  guidePickerAccessibility: "Trong “Ghi đè biện pháp bảo vệ hệ thống & ứng dụng”, bấm +. Chọn {app} trong “Đã yêu cầu gần đây” hoặc bấm “Chọn ứng dụng…”."
+  guidePickerAppManagement: "Bật {app} trong “Quản lý ứng dụng”. Nếu không có trong danh sách, bấm + để thêm."
+  guidePickerBluetooth: "Bật {app} trong “Bluetooth”. Nếu không có trong danh sách, bấm + để thêm."
+  guidePickerDeveloperTools: "Bật {app} trong “Công cụ dành cho nhà phát triển”. Nếu không có trong danh sách, bấm + để thêm."
+  guidePickerFullDiskAccess: "Mở “Toàn quyền truy cập ổ đĩa” nếu cần. Chọn {app} hoặc bấm + để thêm."
+  guidePickerInputMonitoring: "Bật {app} trong “Giám sát đầu vào”. Nếu không có trong danh sách, bấm + để thêm."
+  guidePickerMediaLibrary: "Bật {app} trong “Phương tiện & Apple Music”. Nếu không có trong danh sách, bấm + để thêm."
+  guidePickerScreenRecording: "Để ghi màn hình, bật {app} trong danh sách phía trên. Dùng dấu + phía trên để thêm."
+  guidePickerCopy: "Sao chép đường dẫn ứng dụng"
+  guidePickerCopied: "Đã sao chép"
+  guidePickerFailed: "Không sao chép được"
+  guidePickerPaste: "Trong cửa sổ chọn, nhấn ⇧⌘G rồi dán."
+  permissionSystemAndAppProtectionOverride: "Ghi đè biện pháp bảo vệ hệ thống & ứng dụng"
+  file: "Tệp"
+  view: "Xem"
+  speech: "Giọng nói"
+  roleTabPanel: "bảng thẻ"
+  stateCurrent: "hiện tại"
+  stateCurrentPage: "trang hiện tại"
+  stateCurrentStep: "bước hiện tại"
+  stateCurrentLocation: "vị trí hiện tại"
+  stateCurrentDate: "ngày hiện tại"
+  stateCurrentTime: "giờ hiện tại"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Mới"
@@ -412,6 +450,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "Nội dung quá nhiều để chia sẻ một lần. Hãy chia sẻ ít mục hơn hoặc mục nhỏ hơn."
   shareDone: "Xong"
   shareCancel: "Hủy"
+  headerBadgeNew: "Mục mới"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "Đã có phiên bản mới của {app}"

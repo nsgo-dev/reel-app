@@ -236,7 +236,7 @@ onboardingFinish: "Selesai dan rekam"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases."
+noticesFFmpeg: "Reel menggunakan pustaka dari proyek FFmpeg (ffmpeg.org) di bawah GNU Lesser General Public License 2.1, dengan LAME yang ditautkan ke dalamnya di bawah lisensi yang sama, serta libvpx, Opus, dav1d, libaom, libxml2, libvpl dari Intel (Windows), dan OpenH264 dari Cisco (Linux) di bawah lisensi BSD dan MIT berikut. Pustaka-pustaka ini disertakan bersama Reel sebagai pustaka bersama (shared library) yang boleh Anda ganti dengan versi Anda sendiri, dan Anda boleh merekayasa balik Reel untuk men-debug perubahan tersebut. Kode sumber lengkapnya, yaitu arsip rilis FFmpeg dan LAME beserta patch yang diterapkan pada FFmpeg, dilampirkan pada setiap rilis Reel untuk Windows dan Linux di https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Build Reel ini tidak mencantumkan pemberitahuan pihak ketiga."
 
 # ---- NSGo ----
@@ -305,6 +305,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{value} dari {max} bintang"
   listResults: "{n, plural, =0 {Tidak ada hasil} other {# hasil}}"
+  sheetGrabber: "Ukuran lembar"
+  editCut: "Potong"
+  editCopy: "Salin"
+  editPaste: "Tempel"
+  editSelectAll: "Pilih Semua"
+  splitViewShowSidebar: "Tampilkan Bar Samping"
+  splitViewHideSidebar: "Sembunyikan Bar Samping"
+  richEditorDetails: "Detail"
+  richEditorMoveBlock: "Seret untuk memindahkan blok"
+  resizeHandle: "Ubah ukuran"
+  resizeColumn: "Ubah lebar {column}"
+  editorFoldLine: "Lipat baris {line}"
+  editorUnfoldLine: "Bentangkan baris {line}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Catatan"
@@ -312,6 +325,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "Penting"
   alertWarning: "Peringatan"
   alertCaution: "Hati-hati"
+  openLink: "Buka Tautan"
+  copyLink: "Salin Tautan"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "Edit"
@@ -404,6 +419,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PgUp"
   keyPageDown: "PgDn"
   keySpace: "Spasi"
+  guidePickerAccessibility: "Di “Pengabaian Perlindungan Sistem & App”, klik +. Pilih {app} di bawah “Baru Diminta” atau klik “Pilih App…”."
+  guidePickerAppManagement: "Aktifkan {app} di “Manajemen App”. Jika tidak ada, klik + untuk menambahkannya."
+  guidePickerBluetooth: "Aktifkan {app} di “Bluetooth”. Jika tidak ada, klik + untuk menambahkannya."
+  guidePickerDeveloperTools: "Aktifkan {app} di “Alat Pengembang”. Jika tidak ada, klik + untuk menambahkannya."
+  guidePickerFullDiskAccess: "Buka “Akses Disk Penuh” jika perlu. Pilih {app} atau klik + untuk menambahkannya."
+  guidePickerInputMonitoring: "Aktifkan {app} di “Pemantauan Input”. Jika tidak ada, klik + untuk menambahkannya."
+  guidePickerMediaLibrary: "Aktifkan {app} di “Media & Apple Music”. Jika tidak ada, klik + untuk menambahkannya."
+  guidePickerScreenRecording: "Untuk merekam layar, aktifkan {app} di daftar atas. Gunakan + di bagian atas untuk menambahkannya."
+  guidePickerCopy: "Salin Jalur App"
+  guidePickerCopied: "Disalin"
+  guidePickerFailed: "Gagal Menyalin"
+  guidePickerPaste: "Di jendela pemilih, tekan ⇧⌘G lalu tempel."
+  permissionSystemAndAppProtectionOverride: "Pengabaian Perlindungan Sistem & App"
+  file: "File"
+  view: "Lihat"
+  speech: "Ucapan"
+  roleTabPanel: "panel tab"
+  stateCurrent: "saat ini"
+  stateCurrentPage: "halaman saat ini"
+  stateCurrentStep: "langkah saat ini"
+  stateCurrentLocation: "lokasi saat ini"
+  stateCurrentDate: "tanggal saat ini"
+  stateCurrentTime: "waktu saat ini"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Baru"
@@ -412,6 +450,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "Terlalu banyak untuk dibagikan sekaligus. Bagikan lebih sedikit item atau item yang lebih kecil."
   shareDone: "Selesai"
   shareCancel: "Batal"
+  headerBadgeNew: "Item baru"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "Versi baru {app} tersedia"

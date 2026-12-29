@@ -238,7 +238,7 @@ onboardingFinish: "Zakończ i nagraj"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/reel-app/releases."
+noticesFFmpeg: "Reel korzysta z bibliotek projektu FFmpeg (ffmpeg.org) na licencji GNU Lesser General Public License 2.1, z dołączonym do nich LAME na tej samej licencji, a także z libvpx, Opus, dav1d, libaom, libxml2, libvpl firmy Intel (Windows) i OpenH264 firmy Cisco (Linux) na licencjach BSD i MIT podanych poniżej. Biblioteki są dostarczane obok Reel jako biblioteki współdzielone, które możesz zastąpić własnymi wersjami, i możesz poddawać Reel inżynierii wstecznej, by debugować takie zmiany. Ich pełny kod źródłowy, czyli archiwa wydań FFmpeg i LAME wraz z łatką zastosowaną do FFmpeg, jest dołączony do każdego wydania Reel dla Windows i Linuksa pod adresem https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Ta kompilacja Reel nie zawiera informacji o oprogramowaniu innych firm."
 
 # ---- NSGo packages ----
@@ -307,6 +307,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{value} z {max} gwiazdek"
   listResults: "{n, plural, =0 {Brak wyników} one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}"
+  sheetGrabber: "Rozmiar arkusza"
+  editCut: "Wytnij"
+  editCopy: "Kopiuj"
+  editPaste: "Wklej"
+  editSelectAll: "Zaznacz wszystko"
+  splitViewShowSidebar: "Pokaż pasek boczny"
+  splitViewHideSidebar: "Ukryj pasek boczny"
+  richEditorDetails: "Szczegóły"
+  richEditorMoveBlock: "Przeciągnij, aby przenieść blok"
+  resizeHandle: "Zmień rozmiar"
+  resizeColumn: "Zmień szerokość: {column}"
+  editorFoldLine: "Zwiń wiersz {line}"
+  editorUnfoldLine: "Rozwiń wiersz {line}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Uwaga"
@@ -314,6 +327,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "Ważne"
   alertWarning: "Ostrzeżenie"
   alertCaution: "Przestroga"
+  openLink: "Otwórz łącze"
+  copyLink: "Kopiuj łącze"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "Edycja"
@@ -406,6 +421,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PgUp"
   keyPageDown: "PgDn"
   keySpace: "Spacja"
+  guidePickerAccessibility: "W panelu „Obejście ochrony systemowej i aplikacji” kliknij +. Wybierz {app} w „Ostatnie prośby” lub kliknij „Wybierz aplikację…”."
+  guidePickerAppManagement: "Włącz {app} w panelu „Zarządzanie aplikacjami”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+  guidePickerBluetooth: "Włącz {app} w panelu „Bluetooth”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+  guidePickerDeveloperTools: "Włącz {app} w panelu „Narzędzia deweloperskie”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+  guidePickerFullDiskAccess: "W razie potrzeby otwórz „Pełny dostęp do dysku”. Wybierz {app} lub kliknij +, aby dodać aplikację."
+  guidePickerInputMonitoring: "Włącz {app} w panelu „Monitorowanie wprowadzania”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+  guidePickerMediaLibrary: "Włącz {app} w panelu „Multimedia i Apple Music”. Jeśli nie ma jej na liście, kliknij +, aby ją dodać."
+  guidePickerScreenRecording: "Aby nagrywać ekran, włącz {app} na górnej liście. Użyj górnego +, aby dodać aplikację."
+  guidePickerCopy: "Kopiuj ścieżkę aplikacji"
+  guidePickerCopied: "Skopiowano"
+  guidePickerFailed: "Nie udało się skopiować"
+  guidePickerPaste: "W oknie wyboru naciśnij ⇧⌘G i wklej ścieżkę."
+  permissionSystemAndAppProtectionOverride: "Obejście ochrony systemowej i aplikacji"
+  file: "Plik"
+  view: "Widok"
+  speech: "Mowa"
+  roleTabPanel: "panel karty"
+  stateCurrent: "bieżące"
+  stateCurrentPage: "bieżąca strona"
+  stateCurrentStep: "bieżący krok"
+  stateCurrentLocation: "bieżące miejsce"
+  stateCurrentDate: "bieżąca data"
+  stateCurrentTime: "bieżąca godzina"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Nowe"
@@ -414,6 +452,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "To za dużo naraz. Udostępnij mniej elementów albo mniejsze."
   shareDone: "Gotowe"
   shareCancel: "Anuluj"
+  headerBadgeNew: "Nowe elementy"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "Dostępna jest nowa wersja {app}"

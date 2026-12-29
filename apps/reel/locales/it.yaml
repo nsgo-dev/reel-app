@@ -236,7 +236,7 @@ onboardingFinish: "Termina e registra"
 
 # ---- Acknowledgements ----
 
-noticesFFmpeg: "Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases."
+noticesFFmpeg: "Reel usa librerie del progetto FFmpeg (ffmpeg.org) con licenza GNU Lesser General Public License 2.1, a cui è collegato LAME con la stessa licenza, e libvpx, Opus, dav1d, libaom, libxml2, libvpl di Intel (Windows) e OpenH264 di Cisco (Linux) con le licenze BSD e MIT riportate di seguito. Le librerie sono distribuite insieme a Reel come librerie condivise, che puoi sostituire con versioni tue, e puoi effettuare il reverse engineering di Reel per eseguire il debug di tali modifiche. Il loro codice sorgente completo, gli archivi delle versioni di FFmpeg e LAME con la patch applicata a FFmpeg, è allegato a ogni versione di Reel per Windows e Linux su https://github.com/nsgo-dev/reel-app/releases."
 noticesNone: "Questa build di Reel non elenca avvisi di terze parti."
 
 # ---- NSGo ----
@@ -305,6 +305,19 @@ github.com/nsgo-dev/nsgo/base/locales:
   calendarDay: "{d, date, ::yMMMMEEEEd}"
   ratingValue: "{value} stelle su {max}"
   listResults: "{n, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}"
+  sheetGrabber: "Dimensioni del pannello"
+  editCut: "Taglia"
+  editCopy: "Copia"
+  editPaste: "Incolla"
+  editSelectAll: "Seleziona tutto"
+  splitViewShowSidebar: "Mostra barra laterale"
+  splitViewHideSidebar: "Nascondi barra laterale"
+  richEditorDetails: "Dettagli"
+  richEditorMoveBlock: "Trascina per spostare il blocco"
+  resizeHandle: "Ridimensiona"
+  resizeColumn: "Ridimensiona {column}"
+  editorFoldLine: "Comprimi la riga {line}"
+  editorUnfoldLine: "Espandi la riga {line}"
 
 github.com/nsgo-dev/nsgo/base/textview/locales:
   alertNote: "Nota"
@@ -312,6 +325,8 @@ github.com/nsgo-dev/nsgo/base/textview/locales:
   alertImportant: "Importante"
   alertWarning: "Avviso"
   alertCaution: "Attenzione"
+  openLink: "Apri link"
+  copyLink: "Copia link"
 
 github.com/nsgo-dev/nsgo/desktop/locales:
   edit: "Composizione"
@@ -404,6 +419,29 @@ github.com/nsgo-dev/nsgo/desktop/locales:
   keyPageUp: "PagSu"
   keyPageDown: "PagGiù"
   keySpace: "Spazio"
+  guidePickerAccessibility: "In “Ignora protezioni di sistema e app”, fai clic su +. Seleziona {app} in “Richieste recenti” o fai clic su “Scegli app…”."
+  guidePickerAppManagement: "Attiva {app} in “Gestione app”. Se non c’è, fai clic su + per aggiungerla."
+  guidePickerBluetooth: "Attiva {app} in “Bluetooth”. Se non c’è, fai clic su + per aggiungerla."
+  guidePickerDeveloperTools: "Attiva {app} in “Strumenti di sviluppo”. Se non c’è, fai clic su + per aggiungerla."
+  guidePickerFullDiskAccess: "Apri “Accesso completo al disco” se necessario. Seleziona {app} o fai clic su + per aggiungerla."
+  guidePickerInputMonitoring: "Attiva {app} in “Monitoraggio input”. Se non c’è, fai clic su + per aggiungerla."
+  guidePickerMediaLibrary: "Attiva {app} in “Media e Apple Music”. Se non c’è, fai clic su + per aggiungerla."
+  guidePickerScreenRecording: "Per registrare lo schermo, attiva {app} nell’elenco in alto. Usa il + in alto per aggiungerla."
+  guidePickerCopy: "Copia percorso app"
+  guidePickerCopied: "Copiato"
+  guidePickerFailed: "Copia non riuscita"
+  guidePickerPaste: "Nella finestra di selezione, premi ⇧⌘G e incolla."
+  permissionSystemAndAppProtectionOverride: "Ignora protezioni di sistema e app"
+  file: "File"
+  view: "Vista"
+  speech: "Voce"
+  roleTabPanel: "pannello"
+  stateCurrent: "attuale"
+  stateCurrentPage: "pagina attuale"
+  stateCurrentStep: "passaggio attuale"
+  stateCurrentLocation: "posizione attuale"
+  stateCurrentDate: "data attuale"
+  stateCurrentTime: "ora attuale"
 
 github.com/nsgo-dev/nsgo/mobile/locales:
   tabBadgeNew: "Nuovo"
@@ -412,6 +450,7 @@ github.com/nsgo-dev/nsgo/mobile/locales:
   shareTooLarge: "È troppo da condividere in una volta. Condividi meno elementi o elementi più piccoli."
   shareDone: "Fine"
   shareCancel: "Annulla"
+  headerBadgeNew: "Nuovi elementi"
 
 github.com/nsgo-dev/nsgo/updater/locales:
   updateAvailable: "È disponibile una nuova versione di {app}"

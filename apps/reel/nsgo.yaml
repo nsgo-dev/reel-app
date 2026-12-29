@@ -28,6 +28,10 @@ updates:
 release:
   github: nsgo-dev/reel-app
 
+# macOS packages are signed ad hoc unless -sign names an identity, as a release's workflow does; NSGo leaves them unsigned without either, and an unsigned copy cannot update itself.
+sign:
+  identity: "-"
+
 dev:
   # native: this machine's backend; web: the browser; ios: a connected iPhone; ios_simulator; android: a connected device or emulator.
   target: native

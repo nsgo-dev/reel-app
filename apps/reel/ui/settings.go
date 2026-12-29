@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/desktop"
@@ -292,6 +294,8 @@ func hotKeyField(cx *core.Scope, tr locales.Messages, p prefsEditor, pause func(
 	}
 	ref := &core.Ref{}
 	current := func() string { return get(p.c.Settings()) }
+	// Every layout types a letter at KeyA, which tells the ones without Latin letters.
+	otherLetters := core.NewMemo(cx, func() bool { return otherScript(core.KeyCodeLabel(cx, "KeyA")) })
 	return core.View{Style: core.Style{Direction: core.Row, AlignItems: core.AlignCenter, Gap: 4}, Children: []core.Node{
 		core.View{
 			TestID: id, Ref: ref, Role: core.RoleButton, HitSlop: hitSlop(0, 30),
@@ -329,7 +333,7 @@ func hotKeyField(cx *core.Scope, tr locales.Messages, p prefsEditor, pause func(
 					recording.Set(false)
 					p.update(func(s *settings.Settings) { set(s, "") })
 				default:
-					if key := hotKeyOf(k); key != "" {
+					if key := hotKeyOf(k, otherLetters.GetUntracked()); key != "" {
 						recording.Set(false)
 						p.update(func(s *settings.Settings) { set(s, key) })
 					}
@@ -352,12 +356,13 @@ func hotKeyField(cx *core.Scope, tr locales.Messages, p prefsEditor, pause func(
 	}}
 }
 
-// hotKeyOf returns the shortcut a key press makes in NSGo's key syntax ("mod+shift+6"), or "" for a press that makes none: a modifier alone, or a key without Command, Control or Option other than a function key.
-func hotKeyOf(k core.KeyEvent) string {
+// hotKeyOf returns the shortcut a key press makes in NSGo's key syntax ("mod+shift+6"), or "" for a press that makes none: a modifier alone, or a key without Command, Control or Option other than a function key. otherLetters is whether the keyboard layout types letters of another script than Latin.
+func hotKeyOf(k core.KeyEvent, otherLetters bool) string {
 	switch k.Key {
 	case "", "shift", "ctrl", "alt", "meta":
 		return ""
 	}
+	k.Key = latinKey(k, otherLetters)
 	m := k.Modifiers
 	if !m.Platform && !m.Control && !m.Alt && !isFunctionKey(k.Key) {
 		return ""
@@ -372,6 +377,28 @@ func hotKeyOf(k core.KeyEvent) string {
 		}
 	}
 	return strings.Join(append(parts, k.Key), "+")
+}
+
+// latinKey is k's key, or on a layout of another script's letters the Latin letter or digit a US keyboard has there, as global shortcuts register only those: "k" for a Russian "л", and "q" for the "/" Hebrew types at KeyQ.
+func latinKey(k core.KeyEvent, otherLetters bool) string {
+	if letter, ok := strings.CutPrefix(k.Code, "Key"); ok && (otherScript(k.Key) || otherLetters && isPunctuation(k.Key)) {
+		return strings.ToLower(letter)
+	}
+	if digit, ok := strings.CutPrefix(k.Code, "Digit"); ok && otherScript(k.Key) {
+		return digit
+	}
+	return k.Key
+}
+
+// otherScript reports whether key types a character of another script than Latin, such as Cyrillic.
+func otherScript(key string) bool {
+	r, _ := utf8.DecodeRuneInString(key)
+	return r >= utf8.RuneSelf && r != utf8.RuneError && !unicode.In(r, unicode.Latin, unicode.Common, unicode.Inherited)
+}
+
+// isPunctuation reports whether key is one ASCII punctuation mark or symbol.
+func isPunctuation(key string) bool {
+	return len(key) == 1 && (unicode.IsPunct(rune(key[0])) || unicode.IsSymbol(rune(key[0])))
 }
 
 // isFunctionKey reports whether key is F1 to F20, which make a shortcut alone.

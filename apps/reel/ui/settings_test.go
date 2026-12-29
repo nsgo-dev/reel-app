@@ -6,6 +6,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
+	"github.com/nsgo-dev/reel-app/apps/reel/locales"
 	"github.com/nsgo-dev/reel-app/apps/reel/recorder"
 	"github.com/nsgo-dev/reel-app/apps/reel/settings"
 )
@@ -149,19 +150,56 @@ func TestShortcutFieldPausesTheShortcut(t *testing.T) {
 
 func TestHotKeyOf(t *testing.T) {
 	for _, c := range []struct {
-		k    core.KeyEvent
-		want string
+		k            core.KeyEvent
+		otherLetters bool
+		want         string
 	}{
-		{core.KeyEvent{Key: "6", Modifiers: core.Modifiers{Platform: true, Shift: true}}, "mod+shift+6"},
-		{core.KeyEvent{Key: "r", Modifiers: core.Modifiers{Control: true, Alt: true}}, "ctrl+alt+r"},
-		{core.KeyEvent{Key: "f5"}, "f5"},
-		{core.KeyEvent{Key: "a", Modifiers: core.Modifiers{Shift: true}}, ""},
-		{core.KeyEvent{Key: "shift", Modifiers: core.Modifiers{Platform: true, Shift: true}}, ""},
-		{core.KeyEvent{Key: "f99"}, ""},
+		{core.KeyEvent{Key: "6", Modifiers: core.Modifiers{Platform: true, Shift: true}}, false, "mod+shift+6"},
+		{core.KeyEvent{Key: "r", Modifiers: core.Modifiers{Control: true, Alt: true}}, false, "ctrl+alt+r"},
+		{core.KeyEvent{Key: "f5"}, false, "f5"},
+		{core.KeyEvent{Key: "a", Modifiers: core.Modifiers{Shift: true}}, false, ""},
+		{core.KeyEvent{Key: "shift", Modifiers: core.Modifiers{Platform: true, Shift: true}}, false, ""},
+		{core.KeyEvent{Key: "f99"}, false, ""},
+		{core.KeyEvent{Key: "л", Code: "KeyK", Modifiers: core.Modifiers{Control: true}}, true, "ctrl+k"},
+		{core.KeyEvent{Key: "ๅ", Code: "Digit1", Modifiers: core.Modifiers{Control: true}}, true, "ctrl+1"},
+		{core.KeyEvent{Key: "/", Code: "KeyQ", Modifiers: core.Modifiers{Control: true}}, true, "ctrl+q"},
+		{core.KeyEvent{Key: "k", Code: "KeyV", Modifiers: core.Modifiers{Control: true}}, false, "ctrl+k"},
+		{core.KeyEvent{Key: "'", Code: "KeyQ", Modifiers: core.Modifiers{Control: true}}, false, "ctrl+'"},
 	} {
-		if got := hotKeyOf(c.k); got != c.want {
-			t.Errorf("hotKeyOf(%+v) = %q, want %q", c.k, got, c.want)
+		if got := hotKeyOf(c.k, c.otherLetters); got != c.want {
+			t.Errorf("hotKeyOf(%+v, %v) = %q, want %q", c.k, c.otherLetters, got, c.want)
 		}
+	}
+}
+
+// TestShortcutFieldOnOtherLayouts records shortcuts on layouts without Latin letters, whose own letters no platform registers.
+func TestShortcutFieldOnOtherLayouts(t *testing.T) {
+	if nsgotest.Target() != "" {
+		t.Skip("names the keys of a layout headless")
+	}
+	for _, l := range []struct {
+		name, code, want string
+		keys             map[string]string
+	}{
+		{"Russian", "KeyK", "ctrl+k", map[string]string{"KeyA": "ф", "KeyK": "л"}},
+		{"Hebrew", "KeyQ", "ctrl+q", map[string]string{"KeyA": "ש", "KeyQ": "/"}},
+		{"Dvorak", "KeyQ", "ctrl+'", map[string]string{"KeyA": "a", "KeyQ": "'"}},
+	} {
+		t.Run(l.name, func(t *testing.T) {
+			var c *Controller
+			// The field alone, as only the main window takes keys by position.
+			app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
+				c = NewController(cx, Deps{})
+				return hotKeyField(cx, locales.For(cx), prefsEditor{c}, nil, "hotkey", func(s settings.Settings) string { return s.HotKey }, func(s *settings.Settings, key string) { s.HotKey = key })
+			}, nsgotest.Environment(core.Environment{OS: core.OSWindows, Idiom: core.IdiomDesktop, KeyCodeNames: l.keys}), nsgotest.Storage(shotStorage(t)))
+			app.Press("id:hotkey")
+			app.KeyCodeDown("ControlLeft")
+			app.KeyCode(l.code)
+			app.KeyCodeUp("ControlLeft")
+			if got := c.prefs.GetUntracked().HotKey; got != l.want {
+				t.Errorf("shortcut = %q, want %q", got, l.want)
+			}
+		})
 	}
 }
 
