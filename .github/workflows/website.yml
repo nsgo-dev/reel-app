@@ -29,7 +29,7 @@ concurrency:
 jobs:
   build:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     # configure-pages reads the repository's Pages settings through the API, which needs pages: read.
     permissions:
       contents: read

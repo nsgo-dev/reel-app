@@ -27,11 +27,11 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - macos-latest
+          - blacksmith-6vcpu-macos-26
           - windows-latest
-          - ubuntu-latest
-    # The repository variables LINUX_RUNNER=cirun-linux-qq and WINDOWS_RUNNER=cirun-windows move the Linux and Windows legs to GCP Spot VMs defined in nsgo-dev/.cirun, outside the organization's shared hosted runners (the Windows image runs the runner in a logged-on desktop session); fork pull requests get no repository variables and keep matrix.os.
-    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || matrix.os == 'windows-latest' && vars.WINDOWS_RUNNER && format('{0}--{1}', vars.WINDOWS_RUNNER, github.run_id) || matrix.os }}
+          - blacksmith-4vcpu-ubuntu-2404
+    # The Linux and macOS legs, as this workflow's other Linux and macOS jobs, run on Blacksmith's machines, outside the organization's shared hosted runners. The repository variable WINDOWS_RUNNER=cirun-windows moves the Windows leg to a GCP Spot VM defined in nsgo-dev/.cirun (the image runs the runner in a logged-on desktop session); fork pull requests get no repository variables and keep windows-latest.
+    runs-on: ${{ matrix.os == 'windows-latest' && vars.WINDOWS_RUNNER && format('{0}--{1}', vars.WINDOWS_RUNNER, github.run_id) || matrix.os }}
     defaults:
       run:
         working-directory: apps/reel
@@ -65,7 +65,7 @@ jobs:
 
   cross-vet:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: macos-latest
+    runs-on: blacksmith-6vcpu-macos-26
     defaults:
       run:
         working-directory: apps/reel
@@ -83,8 +83,7 @@ jobs:
   # Captures a real X server (Xvfb) and a real PipeWire stream on Linux: the MIT-SHM, RandR, XFixes and XInput 2 bindings, and the SPA pods and stream callbacks the portal recorder uses, fed by a GStreamer test source. It also records a second of Xvfb through the FFmpeg encoder the app links in and probes the file. The ScreenCast portal itself needs a desktop session and is checked by hand.
   integration-linux:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    # LINUX_RUNNER=cirun-linux-qq moves this job to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep ubuntu-latest.
-    runs-on: ${{ vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || 'ubuntu-latest' }}
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     defaults:
       run:
         working-directory: apps/reel
@@ -127,10 +126,9 @@ jobs:
         include:
           - os: windows-latest
             target: windows_x64
-          - os: ubuntu-latest
+          - os: blacksmith-2vcpu-ubuntu-2404
             target: linux_x64
-    # LINUX_RUNNER=cirun-linux-qq moves the Linux leg to a GCP Spot VM defined in nsgo-dev/.cirun, outside the organization's shared hosted runners; fork pull requests get no repository variables and keep matrix.os.
-    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.LINUX_RUNNER && format('{0}--{1}', vars.LINUX_RUNNER, github.run_id) || matrix.os }}
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         shell: bash
@@ -162,7 +160,7 @@ jobs:
   # The release tooling: the FFmpeg libraries' one source, the re-runnable publish step and the release workflow's wiring that keeps a tag whose checks fail from publishing.
   tools:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: ShellCheck
